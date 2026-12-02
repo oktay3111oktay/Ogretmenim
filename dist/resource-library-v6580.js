@@ -433,52 +433,73 @@ if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventL
 
 function auditPanel(anchor){
  const section=document.createElement('section');section.className='card';
- section.innerHTML='<h2>Kaynak ve soru bankası kalite kontrolü</h2><p>Yapısal denetim, içerik doğrulaması değildir. Grafik anlamı ve kazanım kapsamı ayrıca kontrol edilmelidir.</p><button id="qa-bank">Tüm derslerin soru bankalarını denetle</button><button id="qa-pdf">Tüm tanımlı PDF kaynaklarını tara</button><p id="qa-status" aria-live="polite"></p><div id="qa-results"></div>';
+ section.innerHTML='<h2>Kaynak ve soru bankası kalite kontrolü</h2><p>Yapısal denetim, içerik doğrulaması değildir. Grafik anlamı ve kazanım kapsamı ayrıca kontrol edilmelidir.</p><div class="qa-actions-v6642"><div><h3>📚 PDF kaynak denetimi</h3><p>Dosya erişimini, tüm sayfaların okunmasını ve görsel işaretlerini denetler.</p><button id="qa-pdf">PDF kaynaklarını tara</button></div><div><h3>📝 Soru bankası denetimi</h3><p>Soru ve seçenek yapısını, tekrarları, kaynak doğrulamasını ve PDF tarama durumunu karşılaştırır.</p><button id="qa-bank">Soru bankalarını denetle</button></div></div><p id="qa-status" aria-live="polite"></p><div id="qa-results"></div>';
  anchor.after(section);
  const status=section.querySelector('#qa-status'),results=section.querySelector('#qa-results');
+ if(!document.getElementById('qa-style-v6642')){const s=document.createElement('style');s.id='qa-style-v6642';s.textContent='.qa-actions-v6642{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0}.qa-actions-v6642>div{padding:16px;border:1px solid #8199bd66;border-radius:16px;background:#53678b20;display:flex;flex-direction:column;gap:8px}.qa-actions-v6642 h3,.qa-actions-v6642 p{margin:0}.qa-actions-v6642 button{margin-top:auto;padding:12px;background:#245b99;color:white}.qa-actions-v6642>div:nth-child(2) button{background:#23785a}.qa-table-v6642{width:100%;border-collapse:collapse;font-size:13px;color:#233854}.qa-table-v6642 th,.qa-table-v6642 td{border:1px solid #c9d3e2;padding:8px;text-align:right;vertical-align:top}.qa-table-v6642 th:first-child,.qa-table-v6642 td:first-child{text-align:left}.qa-table-v6642 th{background:#dce7f5}.qa-table-v6642 tbody tr:nth-child(even){background:#e8edf5}.qa-table-v6642 .bad{color:#a51e2d;font-weight:700}.qa-table-v6642 .good{color:#176b43}.qa-table-v6642 .unknown{color:#8b550d}.qa-details-v6642{padding:10px 0;border-bottom:1px solid #aab8cd}';document.head.append(s)}
+
  const records=()=>state.pdfAuditV6641||(state.pdfAuditV6641={});
+ function nameFor(src){return src.originalName||src.name}
  function render(){
   results.replaceChildren();
   for(const src of lib.STATIC){
    const a=records()[src.originalName],d=document.createElement('details');
    d.innerHTML='<summary>'+esc(src.name)+' — '+esc(a?(a.error?'Erişim/işleme hatası':a.read+'/'+a.total+' sayfa metni; '+a.visual+' görsel işareti; içerik onayı bekliyor'):'Henüz taranmadı')+'</summary>';
    const p=document.createElement('p');p.textContent=a?.error|| (a?'Okunamayan sayfalar: '+(a.unread.join(', ')||'yok')+'. Grafik anlamı doğrulanmadı.':'Tam sayfa kapsamı bilinmiyor.');d.append(p);
-   const b=document.createElement('button');b.textContent='Bu PDF’yi tara';b.onclick=()=>scan([src]);d.append(b);
+   const b=document.createElement('button');b.textContent='Bu PDF’yi tara';b.onclick=()=>scan([src]);d.append(b); const local=document.createElement('button');local.textContent='Orijinal PDF seç ve tara';local.style.margin='8px';local.onclick=()=>{if(busy)return;const f=document.createElement('input');f.type='file';f.accept='.pdf,application/pdf';f.onchange=()=>{if(f.files[0]&&confirm('Seçtiğin dosya gerçekten '+nameFor(src)+' kaynağı mı?'))scan([src],f.files[0])};f.click()};d.append(local);
    if(a&&!a.error){const v=document.createElement('button');v.textContent='Sayfa metinlerini incele';v.onclick=async()=>{try{const f=await v622GetFile('audit-v6641:'+src.originalName);const pages=JSON.parse(await f.text());const m=v622Modal(src.name,'<p>Otomatik metin çıkarımı; görseller ve içerik henüz doğrulanmadı.</p>');for(const p of pages){const d=document.createElement('details');d.innerHTML='<summary>Sayfa '+p.n+'</summary><pre style="white-space:pre-wrap"></pre>';d.querySelector('pre').textContent=p.error||p.text||'Metin bulunamadı';m.querySelector('.v622-source-panel').append(d)}}catch(e){alert(e.message)}};d.append(v)}
    results.append(d);
   }
  }
- async function scan(sources){
+ async function scan(sources,localFile=null){
   if(busy)return;busy=true;
   try{for(const src of sources){
    const name=src.originalName;
    try{
-    const url=lib.DOWNLOADS[name];if(!url)throw Error('PDF bağlantısı yok');
+    let blob=localFile;
+    if(!blob){const url=lib.DOWNLOADS[name];if(!url)throw Error('PDF bağlantısı yok');
     status.textContent=src.name+' indiriliyor…';
     const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);
-    const blob=await response.blob();
+    blob=await response.blob();}
+    if(localFile&&src.fileHash){const fp=await lib.fingerprint({name},blob);if(fp.fileHash!==src.fileHash)throw Error('Seçilen dosya kayıtlı orijinalin parmak iziyle eşleşmiyor.');}
+
     const pages=await analyze(blob,'PDF',(n,total)=>{status.textContent=src.name+' · '+n+'/'+total});
     await v622PutFile('audit-v6641:'+name,new Blob([JSON.stringify(pages)],{type:'application/json'}));
     const unread=pages.filter(p=>p.error||!p.text.trim()).map(p=>p.n);
-    records()[name]={total:pages.length,read:pages.length-unread.length,visual:pages.filter(p=>p.visual).length,unread,date:new Date().toISOString()};
+    records()[name]={total:pages.length,read:pages.length-unread.length,visual:pages.filter(p=>p.visual).length,unread,local:!!localFile,date:new Date().toISOString()};
    }catch(e){records()[name]={error:String(e.message||e),date:new Date().toISOString()}}
    persist();render();
   }status.textContent='Tarama bitti. Erişilemeyen ve okunamayan sayfaları kontrol et.'}catch(e){status.textContent=e.message}finally{busy=false}
  }
  section.querySelector('#qa-pdf').onclick=()=>scan(lib.STATIC);
  section.querySelector('#qa-bank').onclick=()=>{
-  const m=v622Modal('Soru bankası yapısal denetimi','<p>Doğru seçeneğin bulunması, tekrarlar ve kaynak izlenebilirliği kontrol edilir. Bilimsel doğruluk ve PDF ile anlamsal uyum henüz doğrulanmaz.</p>');
-  const pane=m.querySelector('.v622-source-panel');
+  const m=v622Modal('Soru bankası ve PDF kaynak denetimi','<p>PDF erişim hatası ile soru bankası erişim hatası farklıdır. Tekrarlar, aynı soru metnini ifade eder; otomatik silinmez. Sayfa onayı, bilimsel doğruluk veya tam kazanım kapsamının otomatik kanıtı değildir.</p>');
+  const pane=m.querySelector('.v622-source-panel'),wrap=document.createElement('div');wrap.style.overflowX='auto';pane.append(wrap);
+  const headers=['Ders','Konu','Soru kaydı','Yapısal hata','Tekrar','Sayfa onayı yok','Boş konu','Soru erişim hatası','PDF erişim/işleme hatası','Taranmamış PDF','Okunamayan sayfa'];
+  const table=document.createElement('table');table.className='qa-table-v6642';table.innerHTML='<thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody></tbody>';wrap.append(table);
+  const totals=Array(10).fill(0);
+  function append(name,nums,summary=false){const tr=document.createElement('tr');const h=document.createElement('td');h.textContent=name;if(summary)h.style.fontWeight='bold';tr.append(h);nums.forEach((v,i)=>{const td=document.createElement('td');td.textContent=String(v);if(i>=2)td.className=v?(i===8?'unknown':'bad'):'good';if(summary)td.style.fontWeight='bold';tr.append(td)});table.tBodies[0].append(tr)}
   for(const [c,ts] of Object.entries(topics)){
-   let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Set();
+   let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Map(),findings=[];
    for(let t=0;t<ts.length;t++){
-    let rows=[];try{rows=[...v622AllQuestions(c,t),...(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[])]}catch(e){errors++;continue}
+    let rows=[];try{rows=[...v622AllQuestions(c,t),...(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[])]}catch(e){errors++;findings.push('Konu '+(t+1)+': '+e.message);continue}
     if(!rows.length)empty++;
-    for(const q of rows){total++;const p=norm(q?.prompt);if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer)))invalid++;if(seen.has(p))duplicates++;seen.add(p);if(!q.sourceRef?.verifiedByUser)unverified++}
+    for(const q of rows){total++;const p=norm(q?.prompt),label=ts[t]?.[0]||'Konu '+(t+1);
+     if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer))){invalid++;findings.push('Yapısal hata · '+label+' · '+(q?.prompt||'(boş soru)')+' · Cevap: '+(q?.answer||'')+' · Seçenekler: '+(q?.options||[]).join(' / '))}
+     if(seen.has(p)){duplicates++;findings.push('Tekrar · '+label+' / '+seen.get(p)+' · '+q.prompt)}else seen.set(p,label);
+     if(!q.sourceRef?.verifiedByUser)unverified++;
+    }
    }
-   const d=document.createElement('p');d.textContent=c+': '+ts.length+' konu · '+total+' soru kaydı · '+invalid+' yapısal hata · '+duplicates+' tekrar · '+unverified+' sayfa doğrulaması yok · '+empty+' boş konu · '+errors+' erişim hatası';pane.append(d);
+   let pdfErrors=0,notScanned=0,unread=0;
+   for(const src of lib.STATIC.filter(s=>s.course===c)){const a=records()[src.originalName];if(!a){notScanned++;continue}if(a.error){pdfErrors++;findings.push('PDF · '+src.name+' · '+a.error)}else unread+=(a.unread||[]).length}
+   for(const [k,items] of Object.entries(state.materials||{}))if(k.startsWith(c+'|'))for(const x of items){if(x.kind!=='PDF')continue;if(!x.reviewV6640)notScanned++;else unread+=Math.max(0,x.reviewV6640.total-x.reviewV6640.read)}
+   const nums=[ts.length,total,invalid,duplicates,unverified,empty,errors,pdfErrors,notScanned,unread];nums.forEach((n,i)=>totals[i]+=n);append(c,nums);
+   const d=document.createElement('details');d.className='qa-details-v6642';const summary=document.createElement('summary');summary.textContent=c+' · '+findings.length+' ayrıntılı bulgu';d.append(summary);
+   for(const item of findings){const p=document.createElement('p');p.textContent=item;d.append(p)}pane.append(d);
   }
+  append('TOPLAM',totals,true);
  };
+
  render();
 }
 
