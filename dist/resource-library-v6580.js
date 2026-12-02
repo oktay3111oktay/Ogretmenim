@@ -328,7 +328,7 @@ function library(){
  const head=document.querySelector('.resource-head-v6580');if(!head)return;
  const panel=document.createElement('section');panel.className='card';
  panel.innerHTML='<h2>📎 Kaynak yükleme ve onay</h2><p>Dosyalar tüm sayfalarıyla okunur. Grafiklerin anlamı otomatik doğrulanmaz; görsel soruları elle ekleyebilirsin.</p><button class="primary" id="sr-upload">Dosya seç ve yükle</button><p id="sr-progress" aria-live="polite"></p><div id="sr-list"></div>';
- head.after(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
+ head.after(panel); auditPanel(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
  const list=panel.querySelector('#sr-list');
  function row(title,desc,action,fn){const d=document.createElement('div');d.style.cssText='padding:12px 0;border-bottom:1px solid #829bc455';d.innerHTML='<b>'+esc(title)+'</b><p>'+esc(desc)+'</p>';const b=document.createElement('button');b.textContent=action;b.onclick=fn;d.append(b);list.append(d)}
  pending().forEach(x=>row(x.name,'Onay bekliyor · '+x.read+'/'+x.total+' sayfa metni okundu · '+x.count+' aday soru','İncele / onayla',()=>review(x)));
@@ -343,7 +343,7 @@ async function stage(file,name,kind,legacyId=null,legacyKey=null){
   if(!legacyId)await v622PutFile(id,file);
   const pages=await analyze(file,kind,(n,total)=>{const el=document.getElementById('sr-progress');if(el)el.textContent=name+' · sayfa '+n+'/'+total;});
   const text=pages.map(p=>p.text).join('\n'),item={id,blobId:legacyId||id,name,kind,legacyId,legacyKey,total:pages.length,read:pages.filter(p=>!p.error&&p.text.trim()).length,visual:pages.filter(p=>p.visual).length,count:0};
-  await lib.fingerprint(item,file);const pick=v622GetSuggest(name,text);
+  await lib.fingerprint({...item,text},file).then(fp=>{item.fileHash=fp.fileHash;item.contentHash=fp.contentHash;item.topicSignature=fp.topicSignature;item.originalName=fp.originalName});const pick=v622GetSuggest(name,text);
   item.c=pick?.c||'Matematik';item.i=pick?.i||0;
   const qs=candidates(pages);item.count=qs.length;
   await v622PutFile(id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));
@@ -366,13 +366,13 @@ async function review(x){
  qs.forEach(add);$('#sr-add').onclick=()=>add({});
  $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
  $('#sr-ok').onclick=()=>{
- const courseName=c.value,t=+i.value,k=key(courseName,t),existing=baseQuestions(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
+ const courseName=c.value,t=+i.value,k=key(courseName,t),existing=v622AllQuestions(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
  for(const d of modal.querySelectorAll('.sr-question')){const f=s=>d.querySelector(s);if(!f('.sr-checked').checked)continue;
  const prompt=f('.sr-prompt').value.trim(),answer=f('.sr-answer').value.trim(),wrong=f('.sr-wrong').value.split('\n').map(s=>s.trim()).filter(Boolean),page=+f('.sr-page').value,explain=f('.sr-explain').value.trim();
  if(!prompt||!answer||wrong.length!==3||new Set([answer,...wrong].map(norm)).size!==4||!Number.isInteger(page)||page<1||page>x.total||!explain)return alert('İşaretli her soru için dört farklı seçenek, açıklama ve geçerli sayfa gerekli.');
  if(seen.has(norm(prompt))){duplicates++;continue}seen.add(norm(prompt));
  const options=[answer,...wrong];const shift=approved.length%4;options.push(...options.splice(0,shift));
- approved.push({prompt,answer,options,explain,source:'uploaded',id:x.id+'-q'+approved.length,page});
+ approved.push({prompt,answer,options,explain,source:'uploaded',sourceRef:{file:x.name,page,verifiedByUser:true},id:x.id+'-q'+approved.length,page});
  }
  const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
  const prepared=old?{ok:true,name:old.name,family:old.family,originalName:old.originalName}:lib.prepareImport(x,courseName,t,x.name);
@@ -393,10 +393,62 @@ v622AllQuestions=function(c,t){
 };
 const input=document.getElementById('v622-global-file');
 if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){if(f.size>15*1024*1024){alert(f.name+' 15 MB sınırını aşıyor');continue}const kind=/\.pdf$/i.test(f.name)||f.type==='application/pdf'?'PDF':f.type.startsWith('image/')||/\.(png|jpe?g|webp)$/i.test(f.name)?'fotoğraf':'metin';await stage(f,f.name,kind)}})}
-const originalLibrary=openResourceLibraryV6580;
+
+function auditPanel(anchor){
+ const section=document.createElement('section');section.className='card';
+ section.innerHTML='<h2>Kaynak ve soru bankası kalite kontrolü</h2><p>Yapısal denetim, içerik doğrulaması değildir. Grafik anlamı ve kazanım kapsamı ayrıca kontrol edilmelidir.</p><button id="qa-bank">Tüm derslerin soru bankalarını denetle</button><button id="qa-pdf">Tüm tanımlı PDF kaynaklarını tara</button><p id="qa-status" aria-live="polite"></p><div id="qa-results"></div>';
+ anchor.after(section);
+ const status=section.querySelector('#qa-status'),results=section.querySelector('#qa-results');
+ const records=()=>state.pdfAuditV6641||(state.pdfAuditV6641={});
+ function render(){
+  results.replaceChildren();
+  for(const src of lib.STATIC){
+   const a=records()[src.originalName],d=document.createElement('details');
+   d.innerHTML='<summary>'+esc(src.name)+' — '+esc(a?(a.error?'Erişim/işleme hatası':a.read+'/'+a.total+' sayfa metni; '+a.visual+' görsel işareti; içerik onayı bekliyor'):'Henüz taranmadı')+'</summary>';
+   const p=document.createElement('p');p.textContent=a?.error|| (a?'Okunamayan sayfalar: '+(a.unread.join(', ')||'yok')+'. Grafik anlamı doğrulanmadı.':'Tam sayfa kapsamı bilinmiyor.');d.append(p);
+   const b=document.createElement('button');b.textContent='Bu PDF’yi tara';b.onclick=()=>scan([src]);d.append(b);
+   if(a&&!a.error){const v=document.createElement('button');v.textContent='Sayfa metinlerini incele';v.onclick=async()=>{try{const f=await v622GetFile('audit-v6641:'+src.originalName);const pages=JSON.parse(await f.text());const m=v622Modal(src.name,'<p>Otomatik metin çıkarımı; görseller ve içerik henüz doğrulanmadı.</p>');for(const p of pages){const d=document.createElement('details');d.innerHTML='<summary>Sayfa '+p.n+'</summary><pre style="white-space:pre-wrap"></pre>';d.querySelector('pre').textContent=p.error||p.text||'Metin bulunamadı';m.querySelector('.v622-source-panel').append(d)}}catch(e){alert(e.message)}};d.append(v)}
+   results.append(d);
+  }
+ }
+ async function scan(sources){
+  if(busy)return;busy=true;
+  try{for(const src of sources){
+   const name=src.originalName;
+   try{
+    const url=lib.DOWNLOADS[name];if(!url)throw Error('PDF bağlantısı yok');
+    status.textContent=src.name+' indiriliyor…';
+    const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);
+    const blob=await response.blob();
+    const pages=await analyze(blob,'PDF',(n,total)=>{status.textContent=src.name+' · '+n+'/'+total});
+    await v622PutFile('audit-v6641:'+name,new Blob([JSON.stringify(pages)],{type:'application/json'}));
+    const unread=pages.filter(p=>p.error||!p.text.trim()).map(p=>p.n);
+    records()[name]={total:pages.length,read:pages.length-unread.length,visual:pages.filter(p=>p.visual).length,unread,date:new Date().toISOString()};
+   }catch(e){records()[name]={error:String(e.message||e),date:new Date().toISOString()}}
+   persist();render();
+  }status.textContent='Tarama bitti. Erişilemeyen ve okunamayan sayfaları kontrol et.'}catch(e){status.textContent=e.message}finally{busy=false}
+ }
+ section.querySelector('#qa-pdf').onclick=()=>scan(lib.STATIC);
+ section.querySelector('#qa-bank').onclick=()=>{
+  const m=v622Modal('Soru bankası yapısal denetimi','<p>Doğru seçeneğin bulunması, tekrarlar ve kaynak izlenebilirliği kontrol edilir. Bilimsel doğruluk ve PDF ile anlamsal uyum henüz doğrulanmaz.</p>');
+  const pane=m.querySelector('.v622-source-panel');
+  for(const [c,ts] of Object.entries(topics)){
+   let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Set();
+   for(let t=0;t<ts.length;t++){
+    let rows=[];try{rows=[...v622AllQuestions(c,t),...(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[])]}catch(e){errors++;continue}
+    if(!rows.length)empty++;
+    for(const q of rows){total++;const p=norm(q?.prompt);if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer)))invalid++;if(seen.has(p))duplicates++;seen.add(p);if(!q.sourceRef?.verifiedByUser)unverified++}
+   }
+   const d=document.createElement('p');d.textContent=c+': '+ts.length+' konu · '+total+' soru kaydı · '+invalid+' yapısal hata · '+duplicates+' tekrar · '+unverified+' sayfa doğrulaması yok · '+empty+' boş konu · '+errors+' erişim hatası';pane.append(d);
+  }
+ };
+ render();
+}
+
+const originalLibrary=window.openResourceLibraryV6580;
 window.openResourceLibraryV6580=function(){return library()};
 function patchHome(){for(const b of document.querySelectorAll('.v651-pdf-tool,.v651-meb-tool')){b.onclick=library;if(b.classList.contains('v651-pdf-tool'))b.textContent='📎 Kaynak yükle ve onayla'}}
 const priorHome=home;window.home=home=function(){const r=priorHome.apply(this,arguments);patchHome();setTimeout(patchHome,0);return r};
-window.openCentralResourcesV651=openCentralResourcesV651=library;
+window.openCentralResourcesV651=library;
 patchHome();
 })();
