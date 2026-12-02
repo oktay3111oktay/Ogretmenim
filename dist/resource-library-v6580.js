@@ -342,7 +342,6 @@ function library(){
   const actions=make(dest,x.name,(dup?'Mükerrer: '+dup.name:ready?'Onaya hazır':x.read!==x.total?'Eksik sayfa metni · kontrol gerekli':!x.count?'Yeni soru bulunamadı · kontrol gerekli':'İçerik kontrolü bekliyor')+' · '+x.read+'/'+x.total+' sayfa · '+(x.readyV6642?.approved?.length??x.count)+' soru · '+(x.fileHash?'Dosya parmak izi var':'Parmak izi yok'));
   btn(actions,'İncele',()=>review(x));if(ready)btn(actions,'ONAY',()=>publishSource(x),true);
  }
- const rows=lib.collect();
  for(const section of document.querySelectorAll('.resource-course-v6580')){
   const group=section.querySelector('.resource-group-v6580:last-child');if(group){const count=group.querySelector('h3 span');if(count)count.textContent=group.querySelectorAll('.resource-row-v6580').length;if(group.querySelector('.resource-row-v6580'))group.querySelector('p.muted')?.remove()}
  }
@@ -361,9 +360,9 @@ function publishSource(x){
  const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
  const prepared=old?{ok:true,name:old.name,family:old.family,originalName:old.originalName}:lib.prepareImport(x,courseName,t,x.name);
  if(!prepared.ok)return alert(prepared.message);
- const existing=new Set(baseQuestions(courseName,t).map(q=>norm(q.prompt)));
+ const existing=new Set(actualBank(courseName,t).map(q=>norm(q.prompt)));
  for(const item of state.materials[k]||[])if(item!==old)for(const q of item.approvedQuestionsV6640||[])existing.add(norm(q.prompt));
- const fresh=approved.filter(q=>!existing.has(norm(q.prompt)));
+ const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t}));
  if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. İnceleme ekranında yeni soru hazırla.');
  const {readyV6642,...meta}=x;
  const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:fresh,reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
@@ -402,7 +401,7 @@ async function review(x){
  (x.readyV6642?.approved||qs).forEach(add);$('#sr-add').onclick=()=>add({});
  $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
  $('#sr-ok').onclick=()=>{
- const courseName=c.value,t=+i.value,k=key(courseName,t),existing=v622AllQuestions(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
+ const courseName=c.value,t=+i.value,k=key(courseName,t),existing=questionPool(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
  for(const d of modal.querySelectorAll('.sr-question')){const f=s=>d.querySelector(s);if(!f('.sr-checked').checked)continue;
  const prompt=f('.sr-prompt').value.trim(),answer=f('.sr-answer').value.trim(),wrong=f('.sr-wrong').value.split('\n').map(s=>s.trim()).filter(Boolean),page=+f('.sr-page').value,explain=f('.sr-explain').value.trim();
  if(!prompt||!answer||wrong.length!==3||new Set([answer,...wrong].map(norm)).size!==4||!Number.isInteger(page)||page<1||page>x.total||!explain)return alert('İşaretli her soru için dört farklı seçenek, açıklama ve geçerli sayfa gerekli.');
@@ -424,12 +423,41 @@ async function review(x){
  }catch(e){alert(e.message)}
 }
 const baseQuestions=v622AllQuestions;
+function sourceBank(c,t){return (state.materials[key(c,t)]||[]).flatMap(x=>(x.approvedQuestionsV6640||[]).map(q=>({...q,c,t,sourceCourseId:c,sourceTopicId:t})));}
+function actualBank(c,t){const lang=window.__DURU_LANGUAGE_V6550_TEST__,rel=window.__DURU_RELIGION_V6560__,core=window.__DURU_CORE_V6570__,tr=window.__DURU_TURKISH_V6520_TEST__;if(['Almanca','İngilizce'].includes(c)&&lang?.bank)return lang.bank(c,t);if(['Din Kültürü','Peygamberimizin Hayatı'].includes(c)&&rel?.bank)return rel.bank(c,t);if(['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c)&&core?.normalBank)return core.normalBank(c,t);if(c==='Türkçe'&&tr?.item)return tr.item(t)?.topicQuestions||[];return baseQuestions(c,t);}
+function questionPool(c,t){return [...actualBank(c,t),...sourceBank(c,t)];}
 v622AllQuestions=function(c,t){
  const added=(state.materials[key(c,t)]||[]).flatMap(x=>x.approvedQuestionsV6640||[]),seen=new Set();
  return [...added,...baseQuestions(c,t)].filter(q=>{const p=norm(q.prompt);if(seen.has(p))return false;seen.add(p);return true});
 };
+// Include approved sources in the actual topic-specific question selectors without altering completed tests.
+const priorMake=makeQuestion;
+window.makeQuestion=makeQuestion=function(c,t,n){
+ const rows=sourceBank(c,t),num=Number(n)||0;
+ if(rows.length&&num%5===0)return {...rows[Math.abs(Math.floor(num/5))%rows.length],options:[...rows[Math.abs(Math.floor(num/5))%rows.length].options]};
+ return priorMake.apply(this,arguments);
+};
+const priorSession=startSession;
+window.startSession=startSession=function(qs,kind,keys){
+ if(!Array.isArray(qs)||!['normal','extra','general'].includes(kind)||savedTestV617()||state.pendingSession)return priorSession.apply(this,arguments);
+ const list=qs.slice();
+ // Keep test lengths and existing progression; insert one approved source question per eligible topic.
+ for(const k of keys||[]){
+  const at=String(k).lastIndexOf('|'),c=String(k).slice(0,at),t=Number(String(k).slice(at+1));
+  const bank=sourceBank(c,t);if(!bank.length)continue;
+  const used=new Set(list.map(q=>norm(q.prompt)));
+  let choices=bank.filter(q=>!used.has(norm(q.prompt)));
+  if(kind==='extra'){const history=state.normalQuestionHistoryV651?.[k]||[];const ids=new Set(Array.isArray(history)?history.map(h=>typeof h==='string'?h:h?.id):[]);choices=choices.filter(q=>!ids.has(q.id)&&!ids.has(q._v651id));}
+  if(!choices.length)continue;
+  const slot=list.findIndex(q=>q.c===c&&Number(q.t)===t&&!q.sourceRef?.verifiedByUser);
+  if(slot>=0){const n=Number(state.coreBankAttemptsV6570?.[k]||0);list[slot]={...choices[n%choices.length],options:[...choices[n%choices.length].options]}}
+ }
+ return priorSession.call(this,list,kind,keys);
+};
 const input=document.getElementById('v622-global-file');
-if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){if(f.size>15*1024*1024){alert(f.name+' 15 MB sınırını aşıyor');continue}const kind=/\.pdf$/i.test(f.name)||f.type==='application/pdf'?'PDF':f.type.startsWith('image/')||/\.(png|jpe?g|webp)$/i.test(f.name)?'fotoğraf':'metin';await stage(f,f.name,kind)}})}
+async function intake(e){const files=[...e.target.files||[]];e.target.value='';if(busy)return alert('Önce devam eden taramayı bitir.');for(const f of files){if(!/\.(pdf|png|jpe?g|webp|txt|md)$/i.test(f.name)&&!f.type.startsWith('image/')){alert('Desteklenmeyen dosya: '+f.name);continue}const kind=/\.pdf$/i.test(f.name)||f.type==='application/pdf'?'PDF':f.type.startsWith('image/')||/\.(png|jpe?g|webp)$/i.test(f.name)?'fotoğraf':'metin';await stage(f,f.name,kind)}}
+if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventListener('change',intake)}
+window.handleCourseFiles=handleCourseFiles=intake;
 
 function auditPanel(anchor){
  const section=document.createElement('section');section.className='card';
@@ -482,10 +510,10 @@ function auditPanel(anchor){
   for(const [c,ts] of Object.entries(topics)){
    let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Map(),findings=[];
    for(let t=0;t<ts.length;t++){
-    let rows=[];try{rows=[...v622AllQuestions(c,t),...(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[])]}catch(e){errors++;findings.push('Konu '+(t+1)+': '+e.message);continue}
+    let rows=[];try{rows=[...questionPool(c,t),...(c==='Türkçe'?(window.__DURU_TURKISH_V6520_TEST__?.schoolParts?.(t)||[]).flat():(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[]))]}catch(e){errors++;findings.push('Konu '+(t+1)+': '+e.message);continue}
     if(!rows.length)empty++;
     for(const q of rows){total++;const p=norm(q?.prompt),label=ts[t]?.[0]||'Konu '+(t+1);
-     if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer))){invalid++;findings.push('Yapısal hata · '+label+' · '+(q?.prompt||'(boş soru)')+' · Cevap: '+(q?.answer||'')+' · Seçenekler: '+(q?.options||[]).join(' / '))}
+     if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer))){invalid++;findings.push('Yapısal hata · '+label+' · '+(q?.prompt||'(boş soru)')+' · Cevap: '+(q?.answer||'')+' · Seçenekler: '+(Array.isArray(q?.options)?q.options:[]).join(' / '))}
      if(seen.has(p)){duplicates++;findings.push('Tekrar · '+label+' / '+seen.get(p)+' · '+q.prompt)}else seen.set(p,label);
      if(!q.sourceRef?.verifiedByUser)unverified++;
     }
