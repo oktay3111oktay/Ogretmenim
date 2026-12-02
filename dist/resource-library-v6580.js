@@ -323,19 +323,55 @@ function candidates(pages){
  }
  return out;
 }
+function duplicateCheck(x){
+ const same=y=>!!((x.fileHash&&y.fileHash===x.fileHash)||(x.contentHash&&y.contentHash===x.contentHash));
+ return lib.collect().find(y=>(!x.legacyId||y.blobId!==x.legacyId)&&same(y))||pending().find(y=>y!==x&&same(y))||null;
+}
 function library(){
  originalLibrary();
  const head=document.querySelector('.resource-head-v6580');if(!head)return;
  const panel=document.createElement('section');panel.className='card';
- panel.innerHTML='<h2>📎 Kaynak yükleme ve onay</h2><p>Dosyalar tüm sayfalarıyla okunur. Grafiklerin anlamı otomatik doğrulanmaz; görsel soruları elle ekleyebilirsin.</p><button class="primary" id="sr-upload">Dosya seç ve yükle</button><p id="sr-progress" aria-live="polite"></p><div id="sr-list"></div>';
- head.after(panel); auditPanel(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
- const list=panel.querySelector('#sr-list');
- function row(title,desc,action,fn){const d=document.createElement('div');d.style.cssText='padding:12px 0;border-bottom:1px solid #829bc455';d.innerHTML='<b>'+esc(title)+'</b><p>'+esc(desc)+'</p>';const b=document.createElement('button');b.textContent=action;b.onclick=fn;d.append(b);list.append(d)}
- pending().forEach(x=>row(x.name,'Onay bekliyor · '+x.read+'/'+x.total+' sayfa metni okundu · '+x.count+' aday soru','İncele / onayla',()=>review(x)));
+ panel.innerHTML='<h2>📎 Kaynak yükle</h2><p>Yeni dosyalar aşağıdaki derslerin okul kaynaklarında taslak olarak görünür. Onaylanana kadar testlere eklenmez.</p><button class="primary" id="sr-upload">Dosya seç ve yükle</button><p id="sr-progress" aria-live="polite"></p>';
+ head.after(panel);auditPanel(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
+ const target=c=>[...document.querySelectorAll('.resource-course-v6580')].find(d=>d.dataset.course===c)?.querySelector('.resource-group-v6580:last-child');
+ const make=(parent,name,desc)=>{const d=document.createElement('div');d.className='resource-row-v6580';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('small');sub.textContent=desc;info.append(title,sub);const actions=document.createElement('span');actions.className='resource-actions-v6590';actions.style.flexWrap='wrap';d.append(info,actions);parent.append(d);return actions};
+ const btn=(parent,label,fn,primary=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';b.onclick=fn;parent.append(b)};
+ for(const x of pending()){
+  const dest=target(x.c)||target('Matematik');if(!dest)continue;
+  const dup=duplicateCheck(x),ready=!!x.fileHash&&!!x.readyV6642&&!dup&&x.read===x.total&&x.total>0&&x.readyV6642.approved?.length>0;
+  const actions=make(dest,x.name,(dup?'Mükerrer: '+dup.name:ready?'Onaya hazır':x.read!==x.total?'Eksik sayfa metni · kontrol gerekli':!x.count?'Yeni soru bulunamadı · kontrol gerekli':'İçerik kontrolü bekliyor')+' · '+x.read+'/'+x.total+' sayfa · '+(x.readyV6642?.approved?.length??x.count)+' soru · '+(x.fileHash?'Dosya parmak izi var':'Parmak izi yok'));
+  btn(actions,'İncele',()=>review(x));if(ready)btn(actions,'ONAY',()=>publishSource(x),true);
+ }
+ const rows=lib.collect();
+ for(const section of document.querySelectorAll('.resource-course-v6580')){
+  const group=section.querySelector('.resource-group-v6580:last-child');if(group){const count=group.querySelector('h3 span');if(count)count.textContent=group.querySelectorAll('.resource-row-v6580').length;if(group.querySelector('.resource-row-v6580'))group.querySelector('p.muted')?.remove()}
+ }
  Object.entries(state.materials||{}).forEach(([k,items])=>items.forEach((x,j)=>{
-  if(x.reviewV6640){const a=x.reviewV6640;row(x.name,'Onaylandı · '+a.read+'/'+a.total+' sayfa · '+a.count+' aday · '+a.duplicates+' tekrar · '+(x.approvedQuestionsV6640||[]).length+' test sorusu','Kaynağı aç',()=>v622ViewSource(k.slice(0,k.lastIndexOf('|')),Number(k.slice(k.lastIndexOf('|')+1)),j));}
-  else if(x.blobId&&!pending().some(y=>y.legacyId===x.blobId))row(x.name,'Eski kaynak · tam sayfa analizi doğrulanmadı','Yeniden analiz et',async()=>{if(busy)return;try{const f=await v622GetFile(x.blobId);if(!f)throw Error('Dosya bu cihazda bulunamadı');await stage(f,x.originalName||x.name,x.kind,x.blobId,k)}catch(e){alert(e.message)}});
+  const dest=target(k.slice(0,k.lastIndexOf('|')));if(!dest)return;
+  const existing=[...dest.querySelectorAll('.resource-row-v6580')].find(d=>d.querySelector('strong')?.textContent===x.name);
+  if(!existing)return;
+  if(x.reviewV6640){const a=x.reviewV6640,small=existing.querySelector('small');if(small)small.textContent=(small.textContent||'')+' · '+a.read+'/'+a.total+' sayfa · '+(x.approvedQuestionsV6640||[]).length+' onaylı soru';}
+  else if(x.blobId&&!pending().some(y=>y.legacyId===x.blobId))btn(existing.querySelector('.resource-actions-v6590')||existing,'Yeniden analiz et',async()=>{if(busy)return;try{const f=await v622GetFile(x.blobId);if(!f)throw Error('Dosya bu cihazda bulunamadı');await stage(f,x.originalName||x.name,x.kind,x.blobId,k)}catch(e){alert(e.message)}});
  }));
+}
+function publishSource(x){
+ const draft=x.readyV6642;if(!draft||!draft.approved?.length||x.read!==x.total||!x.total||!x.fileHash)return alert('Tüm kontroller tamamlanmadı.');
+ const dup=duplicateCheck(x);if(dup)return alert('Mükerrer kaynak: '+dup.name);
+ const {courseName,t,part,approved,duplicates}=draft,k=key(courseName,t);
+ const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
+ const prepared=old?{ok:true,name:old.name,family:old.family,originalName:old.originalName}:lib.prepareImport(x,courseName,t,x.name);
+ if(!prepared.ok)return alert(prepared.message);
+ const existing=new Set(baseQuestions(courseName,t).map(q=>norm(q.prompt)));
+ for(const item of state.materials[k]||[])if(item!==old)for(const q of item.approvedQuestionsV6640||[])existing.add(norm(q.prompt));
+ const fresh=approved.filter(q=>!existing.has(norm(q.prompt)));
+ if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. İnceleme ekranında yeni soru hazırla.');
+ const {readyV6642,...meta}=x;
+ const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:fresh,reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
+ const previous=state.materials,prevPending=pending().slice();
+ state.materials={...previous};if(old)state.materials[x.legacyKey]=(previous[x.legacyKey]||[]).filter(a=>a!==old);
+ state.materials[k]=[...(state.materials[k]||[]),item];pending().splice(pending().indexOf(x),1);
+ try{persist()}catch(e){state.materials=previous;state.sourceReviewV6640=prevPending;return alert('Kayıt başarısız: '+e.message)}
+ v622CloseModal();library();
 }
 async function stage(file,name,kind,legacyId=null,legacyKey=null){
  if(busy)return;busy=true;const id=v622UniqueId();
@@ -345,7 +381,7 @@ async function stage(file,name,kind,legacyId=null,legacyKey=null){
   const text=pages.map(p=>p.text).join('\n'),item={id,blobId:legacyId||id,name,kind,legacyId,legacyKey,total:pages.length,read:pages.filter(p=>!p.error&&p.text.trim()).length,visual:pages.filter(p=>p.visual).length,count:0};
   await lib.fingerprint({...item,text},file).then(fp=>{item.fileHash=fp.fileHash;item.contentHash=fp.contentHash;item.topicSignature=fp.topicSignature;item.originalName=fp.originalName});const pick=v622GetSuggest(name,text);
   item.c=pick?.c||'Matematik';item.i=pick?.i||0;
-  const qs=candidates(pages);item.count=qs.length;
+  const qs=candidates(pages);item.count=qs.length; if(legacyKey){const p=legacyKey.lastIndexOf('|');item.c=legacyKey.slice(0,p);item.i=Number(legacyKey.slice(p+1));}
   await v622PutFile(id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));
   pending().push(item);try{persist()}catch(e){pending().pop();throw e}
  }catch(e){alert('Kaynak işlenemedi: '+e.message)}finally{busy=false;library()}
@@ -355,7 +391,7 @@ async function review(x){
  try{
  const blob=await v622GetFile(x.id+'-analysis');if(!blob)throw Error('Analiz kaydı bulunamadı');
  const {pages,qs}=JSON.parse(await blob.text());
- const modal=v622Modal('Kaynak kontrolü','<p>'+esc(x.name)+'</p><p>Toplam: '+x.total+' · Metni okunan: '+x.read+' · Görsel/çizim işareti: '+x.visual+' · Aday: '+qs.length+'</p><p>Grafik anlamı doğrulanmadı. Okunamayan sayfaları ve tüm soruları kontrol et.</p><label>Ders <select id="sr-c"></select></label><label>Konu / kazanım <select id="sr-i"></select></label><label>Anlatım sayfası <select id="sr-part"></select></label><details><summary>Sayfa metinleri ve hatalar</summary><div id="sr-pages"></div></details><button id="sr-original">Orijinal dosyayı aç</button><h3>Soru kontrolü</h3><p>Yalnızca işaretlenen, dört farklı seçeneği ve doğru cevabı bulunan sorular eklenir.</p><div id="sr-qs"></div><button id="sr-add">Elle soru ekle</button><button class="primary" id="sr-ok">Onayla ve sisteme ekle</button><button id="sr-reject">Reddet</button>');
+ const modal=v622Modal('Kaynak kontrolü','<p>'+esc(x.name)+'</p><p>Toplam: '+x.total+' · Metni okunan: '+x.read+' · Görsel/çizim işareti: '+x.visual+' · Aday: '+qs.length+'</p><p>Grafik anlamı doğrulanmadı. Okunamayan sayfaları ve tüm soruları kontrol et.</p><label>Ders <select id="sr-c"></select></label><label>Konu / kazanım <select id="sr-i"></select></label><label>Anlatım sayfası <select id="sr-part"></select></label><details><summary>Sayfa metinleri ve hatalar</summary><div id="sr-pages"></div></details><button id="sr-original">Orijinal dosyayı aç</button><h3>Soru kontrolü</h3><p>Yalnızca işaretlenen, dört farklı seçeneği ve doğru cevabı bulunan sorular eklenir.</p><div id="sr-qs"></div><button id="sr-add">Elle soru ekle</button><label><input type="checkbox" id="sr-content-ok"> Tüm sayfaları, görselleri, kazanım eşleşmesini ve seçili soruların doğruluğunu kontrol ettim.</label><button class="primary" id="sr-ok">Kontrolleri kaydet</button><button id="sr-reject">Reddet</button>');
  const $=s=>modal.querySelector(s),c=$('#sr-c'),i=$('#sr-i'),part=$('#sr-part');
  c.innerHTML=Object.keys(topics).map(k=>'<option>'+esc(k)+'</option>').join('');c.value=x.c;
  const parts=()=>{part.innerHTML=v623PageOptions(c.value,+i.value,0)};
@@ -363,7 +399,7 @@ async function review(x){
  for(const p of pages){const d=document.createElement('details');d.innerHTML='<summary>Sayfa '+p.n+(p.error?' · Hata':!p.text.trim()?' · Metin yok':'')+'</summary><pre style="white-space:pre-wrap"></pre>';d.querySelector('pre').textContent=p.error||p.text;$('#sr-pages').append(d)}
  $('#sr-original').onclick=async()=>{const f=await v622GetFile(x.blobId);if(!f)return alert('Dosya bulunamadı');const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),120000)};
  const add=q=>{const d=document.createElement('div');d.className='sr-question';d.style.cssText='border:1px solid #829bc455;padding:10px;margin:8px 0';d.innerHTML='<label><input type="checkbox" class="sr-checked"> Bu soruyu onayla</label><label>Sayfa <input class="sr-page" type="number" min="1" max="'+x.total+'"></label><label>Soru <textarea class="sr-prompt"></textarea></label><label>Doğru cevap <input class="sr-answer"></label><label>Üç yanlış seçenek (her satıra bir tane)<textarea class="sr-wrong"></textarea></label><label>Açıklama <textarea class="sr-explain"></textarea></label>';const f=s=>d.querySelector(s);f('.sr-page').value=q.page||1;f('.sr-prompt').value=q.prompt||'';f('.sr-answer').value=q.answer||'';f('.sr-wrong').value=(q.options||[]).filter(a=>a!==q.answer).join('\n');f('.sr-explain').value=q.explain||'';$('#sr-qs').append(d)};
- qs.forEach(add);$('#sr-add').onclick=()=>add({});
+ (x.readyV6642?.approved||qs).forEach(add);$('#sr-add').onclick=()=>add({});
  $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
  $('#sr-ok').onclick=()=>{
  const courseName=c.value,t=+i.value,k=key(courseName,t),existing=v622AllQuestions(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
@@ -374,14 +410,15 @@ async function review(x){
  const options=[answer,...wrong];const shift=approved.length%4;options.push(...options.splice(0,shift));
  approved.push({prompt,answer,options,explain,source:'uploaded',sourceRef:{file:x.name,page,verifiedByUser:true},id:x.id+'-q'+approved.length,page});
  }
+ if(x.read!==x.total||!x.total)return alert('Bütün sayfaların metni okunmadan onaya hazır olamaz.');
+ if(!x.fileHash)return alert('Dosya parmak izi yok; yeniden analiz gerekli.');
+ if(!$('#sr-content-ok').checked)return alert('İçerik ve görsel kontrolünü tamamla.');
+ if(!approved.length)return alert('En az bir farklı, doğrulanmış yeni test sorusu gerekli.');
+ const dup=duplicateCheck(x);if(dup)return alert('Mükerrer kaynak: '+dup.name);
  const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
- const prepared=old?{ok:true,name:old.name,family:old.family,originalName:old.originalName}:lib.prepareImport(x,courseName,t,x.name);
- if(!prepared.ok)return alert(prepared.message);
- const item={...x,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:+part.value,text:'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:approved,reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:qs.length,duplicates}};
- const previous=state.materials,prevPending=pending().slice();
- state.materials={...previous};if(old)state.materials[x.legacyKey]=(previous[x.legacyKey]||[]).filter(a=>a!==old);
- state.materials[k]=[...(state.materials[k]||[]),item];pending().splice(pending().indexOf(x),1);
- try{persist()}catch(e){state.materials=previous;state.sourceReviewV6640=prevPending;return alert('Kayıt başarısız: '+e.message)}
+ const prepared=old?{ok:true}:lib.prepareImport(x,courseName,t,x.name);if(!prepared.ok)return alert(prepared.message);
+ const prior={...x};x.c=courseName;x.i=t;x.readyV6642={courseName,t,part:+part.value,approved,duplicates};
+ try{persist()}catch(e){Object.assign(x,prior);if(!prior.readyV6642)delete x.readyV6642;return alert('Kayıt başarısız: '+e.message)}
  v622CloseModal();library();
  };
  }catch(e){alert(e.message)}
