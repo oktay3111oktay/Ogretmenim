@@ -278,3 +278,125 @@
   window.home = home = function() { const result = beforeHome.apply(this, arguments); setTimeout(patchHome, 0); patchHome(); return result; };
   patchHome();
 })();
+
+/* V6.64: staged source review; full-page extraction; approved source questions. */
+(()=>{
+'use strict';
+const lib=window.__DURU_RESOURCE_LIBRARY_V6580__;
+const pending=()=>state.sourceReviewV6640||(state.sourceReviewV6640=[]);
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr');
+let busy=false;
+async function analyze(file,kind,progress){
+ const pages=[];
+ if(kind==='PDF'){
+  await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  try{for(let n=1;n<=pdf.numPages;n++){
+   progress(n,pdf.numPages);let text='',error='',visual=false;
+   try{const p=await pdf.getPage(n),tc=await p.getTextContent();text=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('');
+    const ops=await p.getOperatorList();visual=ops.fnArray.some(x=>[pdfjsLib.OPS.paintImageXObject,pdfjsLib.OPS.paintInlineImageXObject,pdfjsLib.OPS.constructPath].includes(x));
+    if(text.trim().length<45){const v=p.getViewport({scale:1.5}),canvas=document.createElement('canvas');canvas.width=v.width;canvas.height=v.height;await p.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;text=await recognizeImage(canvas);canvas.width=canvas.height=0;}
+    p.cleanup();
+   }catch(e){error=String(e.message||e)}
+   pages.push({n,text,error,visual});
+  }}finally{await pdf.destroy()}
+ }else{progress(1,1);try{pages.push({n:1,text:kind==='fotoğraf'?await recognizeImage(file):await file.text(),visual:kind==='fotoğraf',error:''})}catch(e){pages.push({n:1,text:'',visual:kind==='fotoğraf',error:String(e.message||e)})}}
+ return pages;
+}
+function candidates(pages){
+ const out=[],seen=new Set();
+ for(const p of pages){
+  const chunks=p.text.split(/\n+|(?<=[.!?])\s+/);
+  for(const line of chunks){
+   for(const q of v622SourceStudyCards(line)){
+    if(seen.has(norm(q.prompt)))continue;seen.add(norm(q.prompt));
+    out.push({...q,page:p.n,options:[]});
+   }
+  }
+ }
+ const answers=[...new Set(out.map(q=>q.answer))];
+ for(const q of out){
+  const a=Number(q.answer);
+  const wrong=/^\d+$/.test(q.answer)?[a+1,a+2,a+3].map(String):answers.filter(x=>norm(x)!==norm(q.answer)).slice(0,3);
+  if(wrong.length===3)q.options=[q.answer,...wrong];
+ }
+ return out;
+}
+function library(){
+ originalLibrary();
+ const head=document.querySelector('.resource-head-v6580');if(!head)return;
+ const panel=document.createElement('section');panel.className='card';
+ panel.innerHTML='<h2>📎 Kaynak yükleme ve onay</h2><p>Dosyalar tüm sayfalarıyla okunur. Grafiklerin anlamı otomatik doğrulanmaz; görsel soruları elle ekleyebilirsin.</p><button class="primary" id="sr-upload">Dosya seç ve yükle</button><p id="sr-progress" aria-live="polite"></p><div id="sr-list"></div>';
+ head.after(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
+ const list=panel.querySelector('#sr-list');
+ function row(title,desc,action,fn){const d=document.createElement('div');d.style.cssText='padding:12px 0;border-bottom:1px solid #829bc455';d.innerHTML='<b>'+esc(title)+'</b><p>'+esc(desc)+'</p>';const b=document.createElement('button');b.textContent=action;b.onclick=fn;d.append(b);list.append(d)}
+ pending().forEach(x=>row(x.name,'Onay bekliyor · '+x.read+'/'+x.total+' sayfa metni okundu · '+x.count+' aday soru','İncele / onayla',()=>review(x)));
+ Object.entries(state.materials||{}).forEach(([k,items])=>items.forEach((x,j)=>{
+  if(x.reviewV6640){const a=x.reviewV6640;row(x.name,'Onaylandı · '+a.read+'/'+a.total+' sayfa · '+a.count+' aday · '+a.duplicates+' tekrar · '+(x.approvedQuestionsV6640||[]).length+' test sorusu','Kaynağı aç',()=>v622ViewSource(k.slice(0,k.lastIndexOf('|')),Number(k.slice(k.lastIndexOf('|')+1)),j));}
+  else if(x.blobId&&!pending().some(y=>y.legacyId===x.blobId))row(x.name,'Eski kaynak · tam sayfa analizi doğrulanmadı','Yeniden analiz et',async()=>{if(busy)return;try{const f=await v622GetFile(x.blobId);if(!f)throw Error('Dosya bu cihazda bulunamadı');await stage(f,x.originalName||x.name,x.kind,x.blobId,k)}catch(e){alert(e.message)}});
+ }));
+}
+async function stage(file,name,kind,legacyId=null,legacyKey=null){
+ if(busy)return;busy=true;const id=v622UniqueId();
+ try{
+  if(!legacyId)await v622PutFile(id,file);
+  const pages=await analyze(file,kind,(n,total)=>{const el=document.getElementById('sr-progress');if(el)el.textContent=name+' · sayfa '+n+'/'+total;});
+  const text=pages.map(p=>p.text).join('\n'),item={id,blobId:legacyId||id,name,kind,legacyId,legacyKey,total:pages.length,read:pages.filter(p=>!p.error&&p.text.trim()).length,visual:pages.filter(p=>p.visual).length,count:0};
+  await lib.fingerprint(item,file);const pick=v622GetSuggest(name,text);
+  item.c=pick?.c||'Matematik';item.i=pick?.i||0;
+  const qs=candidates(pages);item.count=qs.length;
+  await v622PutFile(id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));
+  pending().push(item);try{persist()}catch(e){pending().pop();throw e}
+ }catch(e){alert('Kaynak işlenemedi: '+e.message)}finally{busy=false;library()}
+}
+async function review(x){
+ if(busy)return;
+ try{
+ const blob=await v622GetFile(x.id+'-analysis');if(!blob)throw Error('Analiz kaydı bulunamadı');
+ const {pages,qs}=JSON.parse(await blob.text());
+ const modal=v622Modal('Kaynak kontrolü','<p>'+esc(x.name)+'</p><p>Toplam: '+x.total+' · Metni okunan: '+x.read+' · Görsel/çizim işareti: '+x.visual+' · Aday: '+qs.length+'</p><p>Grafik anlamı doğrulanmadı. Okunamayan sayfaları ve tüm soruları kontrol et.</p><label>Ders <select id="sr-c"></select></label><label>Konu / kazanım <select id="sr-i"></select></label><label>Anlatım sayfası <select id="sr-part"></select></label><details><summary>Sayfa metinleri ve hatalar</summary><div id="sr-pages"></div></details><button id="sr-original">Orijinal dosyayı aç</button><h3>Soru kontrolü</h3><p>Yalnızca işaretlenen, dört farklı seçeneği ve doğru cevabı bulunan sorular eklenir.</p><div id="sr-qs"></div><button id="sr-add">Elle soru ekle</button><button class="primary" id="sr-ok">Onayla ve sisteme ekle</button><button id="sr-reject">Reddet</button>');
+ const $=s=>modal.querySelector(s),c=$('#sr-c'),i=$('#sr-i'),part=$('#sr-part');
+ c.innerHTML=Object.keys(topics).map(k=>'<option>'+esc(k)+'</option>').join('');c.value=x.c;
+ const parts=()=>{part.innerHTML=v623PageOptions(c.value,+i.value,0)};
+ const fill=()=>{v622FillTopics(i,c.value,c.value===x.c?x.i:0);parts()};c.onchange=fill;i.onchange=parts;fill();
+ for(const p of pages){const d=document.createElement('details');d.innerHTML='<summary>Sayfa '+p.n+(p.error?' · Hata':!p.text.trim()?' · Metin yok':'')+'</summary><pre style="white-space:pre-wrap"></pre>';d.querySelector('pre').textContent=p.error||p.text;$('#sr-pages').append(d)}
+ $('#sr-original').onclick=async()=>{const f=await v622GetFile(x.blobId);if(!f)return alert('Dosya bulunamadı');const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),120000)};
+ const add=q=>{const d=document.createElement('div');d.className='sr-question';d.style.cssText='border:1px solid #829bc455;padding:10px;margin:8px 0';d.innerHTML='<label><input type="checkbox" class="sr-checked"> Bu soruyu onayla</label><label>Sayfa <input class="sr-page" type="number" min="1" max="'+x.total+'"></label><label>Soru <textarea class="sr-prompt"></textarea></label><label>Doğru cevap <input class="sr-answer"></label><label>Üç yanlış seçenek (her satıra bir tane)<textarea class="sr-wrong"></textarea></label><label>Açıklama <textarea class="sr-explain"></textarea></label>';const f=s=>d.querySelector(s);f('.sr-page').value=q.page||1;f('.sr-prompt').value=q.prompt||'';f('.sr-answer').value=q.answer||'';f('.sr-wrong').value=(q.options||[]).filter(a=>a!==q.answer).join('\n');f('.sr-explain').value=q.explain||'';$('#sr-qs').append(d)};
+ qs.forEach(add);$('#sr-add').onclick=()=>add({});
+ $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
+ $('#sr-ok').onclick=()=>{
+ const courseName=c.value,t=+i.value,k=key(courseName,t),existing=baseQuestions(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
+ for(const d of modal.querySelectorAll('.sr-question')){const f=s=>d.querySelector(s);if(!f('.sr-checked').checked)continue;
+ const prompt=f('.sr-prompt').value.trim(),answer=f('.sr-answer').value.trim(),wrong=f('.sr-wrong').value.split('\n').map(s=>s.trim()).filter(Boolean),page=+f('.sr-page').value,explain=f('.sr-explain').value.trim();
+ if(!prompt||!answer||wrong.length!==3||new Set([answer,...wrong].map(norm)).size!==4||!Number.isInteger(page)||page<1||page>x.total||!explain)return alert('İşaretli her soru için dört farklı seçenek, açıklama ve geçerli sayfa gerekli.');
+ if(seen.has(norm(prompt))){duplicates++;continue}seen.add(norm(prompt));
+ const options=[answer,...wrong];const shift=approved.length%4;options.push(...options.splice(0,shift));
+ approved.push({prompt,answer,options,explain,source:'uploaded',id:x.id+'-q'+approved.length,page});
+ }
+ const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
+ const prepared=old?{ok:true,name:old.name,family:old.family,originalName:old.originalName}:lib.prepareImport(x,courseName,t,x.name);
+ if(!prepared.ok)return alert(prepared.message);
+ const item={...x,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:+part.value,text:'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:approved,reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:qs.length,duplicates}};
+ const previous=state.materials,prevPending=pending().slice();
+ state.materials={...previous};if(old)state.materials[x.legacyKey]=(previous[x.legacyKey]||[]).filter(a=>a!==old);
+ state.materials[k]=[...(state.materials[k]||[]),item];pending().splice(pending().indexOf(x),1);
+ try{persist()}catch(e){state.materials=previous;state.sourceReviewV6640=prevPending;return alert('Kayıt başarısız: '+e.message)}
+ v622CloseModal();library();
+ };
+ }catch(e){alert(e.message)}
+}
+const baseQuestions=v622AllQuestions;
+v622AllQuestions=function(c,t){
+ const added=(state.materials[key(c,t)]||[]).flatMap(x=>x.approvedQuestionsV6640||[]),seen=new Set();
+ return [...added,...baseQuestions(c,t)].filter(q=>{const p=norm(q.prompt);if(seen.has(p))return false;seen.add(p);return true});
+};
+const input=document.getElementById('v622-global-file');
+if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){if(f.size>15*1024*1024){alert(f.name+' 15 MB sınırını aşıyor');continue}const kind=/\.pdf$/i.test(f.name)||f.type==='application/pdf'?'PDF':f.type.startsWith('image/')||/\.(png|jpe?g|webp)$/i.test(f.name)?'fotoğraf':'metin';await stage(f,f.name,kind)}})}
+const originalLibrary=openResourceLibraryV6580;
+window.openResourceLibraryV6580=function(){return library()};
+function patchHome(){for(const b of document.querySelectorAll('.v651-pdf-tool,.v651-meb-tool')){b.onclick=library;if(b.classList.contains('v651-pdf-tool'))b.textContent='📎 Kaynak yükle ve onayla'}}
+const priorHome=home;window.home=home=function(){const r=priorHome.apply(this,arguments);patchHome();setTimeout(patchHome,0);return r};
+window.openCentralResourcesV651=openCentralResourcesV651=library;
+patchHome();
+})();
