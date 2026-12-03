@@ -1,0 +1,53 @@
+const { chromium } = require('playwright');
+const { PDFDocument, StandardFonts } = require('pdf-lib');
+const assert = require('node:assert/strict');
+(async()=>{
+ const pdf=await PDFDocument.create(),font=await pdf.embedFont(StandardFonts.Helvetica);
+ for(let i=1;i<=15;i++){const p=pdf.addPage();p.drawText('Matematik geometri pergel cetvel - synthetic QA page '+i+' for full text extraction.',{x:35,y:750,size:10,font});p.drawText('123456 + '+(789000+i)+' = '+(912456+i)+'.',{x:35,y:720,size:12,font});}
+ const buffer=Buffer.from(await pdf.save());
+ const browser=await chromium.launch({headless:true});
+ try{
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ const errors=[],dialogs=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',async d=>{dialogs.push(d.message());await d.accept()});
+ await page.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;if(!sessionStorage.getItem('qa-seeded')){sessionStorage.setItem('qa-seeded','1');localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,badges:['first'],collection:{'QA':true},materials:{},migrations:{mathOfficialV67:true}}));}});
+ await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',r=>r.fulfill({path:require.resolve('pdfjs-dist/build/pdf.min.js'),contentType:'application/javascript'}));
+ await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',r=>r.fulfill({path:require.resolve('pdfjs-dist/build/pdf.worker.min.js'),contentType:'application/javascript'}));
+ const base=process.env.QA_URL||'http://localhost:8765';
+ await page.goto(base,{waitUntil:'domcontentloaded',timeout:120000});
+ await page.waitForSelector('.v651-meb-tool',{timeout:60000});await page.click('.v651-meb-tool');
+ await page.waitForSelector('#qa-retry');console.log('PASS library and retry controls');
+ const file={name:'qa-15-pages.pdf',mimeType:'application/pdf',buffer};
+ await page.locator('#v622-global-file').setInputFiles(file);
+ await page.waitForFunction(()=>state.sourceReviewV6640?.some(x=>x.name==='qa-15-pages.pdf'),null,{timeout:120000});
+ const draft=page.locator('.resource-row-v6580').filter({hasText:'qa-15-pages.pdf'});
+ assert.match(await draft.innerText(),/15\/15/);assert.equal(await draft.getByRole('button',{name:'ONAY',exact:true}).count(),0);
+ assert.equal(await draft.getByRole('button',{name:'İncele',exact:true}).evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(180, 35, 54)');
+ await draft.getByRole('button',{name:'İncele',exact:true}).click();
+ await page.waitForSelector('#sr-content-ok');assert.equal(await page.locator('#sr-pages>details').count(),15);console.log('PASS 15-page upload and review gate');
+ await page.selectOption('#sr-c','Matematik');await page.selectOption('#sr-i','0');await page.click('#sr-add');
+ const q=page.locator('.sr-question').last();await q.locator('.sr-page').fill('15');await q.locator('.sr-prompt').fill('QA 15. sayfa: 123456 + 789015 işleminin sonucu?');await q.locator('.sr-answer').fill('912471');await q.locator('.sr-wrong').fill('912470\n912472\n912473');await q.locator('.sr-explain').fill('123456 + 789015 = 912471.');await q.locator('.sr-checked').check();
+ await page.locator('#sr-content-ok').check();await page.click('#sr-ok');
+ await draft.getByRole('button',{name:'ONAY',exact:true}).waitFor();await draft.getByRole('button',{name:'ONAY',exact:true}).click();
+ await page.waitForFunction(()=>Object.values(state.materials).flat().some(x=>x.originalName==='qa-15-pages.pdf'&&x.approvedQuestionsV6640?.length),null,{timeout:15000});
+ assert.equal(await page.evaluate(()=>v622AllQuestions('Matematik',0).some(q=>q.prompt.startsWith('QA 15. sayfa'))),true);
+ assert.equal(await page.evaluate(()=>makeQuestion('Matematik',0,0).prompt.startsWith('QA 15. sayfa')),true);
+ console.log('PASS approved question is in topic question selection');
+ await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('.v651-meb-tool');await page.click('.v651-meb-tool');
+ assert.equal(await page.locator('.resource-row-v6580').filter({hasText:'qa-15-pages.pdf'}).getByRole('button',{name:'ONAY',exact:true}).count(),0);
+ assert.equal(await page.evaluate(()=>state.points),321);
+ await page.locator('#v622-global-file').setInputFiles({...file,name:'qa-duplicate.pdf'});
+ await page.waitForFunction(()=>state.sourceReviewV6640?.some(x=>x.name==='qa-duplicate.pdf'),null,{timeout:120000});
+ const dup=page.locator('.resource-row-v6580').filter({hasText:'qa-duplicate.pdf'});assert.match(await dup.innerText(),/Mükerrer/);assert.equal(await dup.getByRole('button',{name:'ONAY',exact:true}).count(),0);console.log('PASS persistence and duplicate detection');
+ const url=await page.evaluate(()=>window.__DURU_RESOURCE_LIBRARY_V6580__.DOWNLOADS['matematik5-1.pdf']);
+ let fail=true;await page.route(url,r=>r.fulfill(fail?{status:404,body:'not found',headers:{'access-control-allow-origin':'*'}}:{status:200,body:buffer,contentType:'application/pdf',headers:{'access-control-allow-origin':'*'}}));
+ const source=page.locator('#qa-results>details').filter({has:page.locator('summary').filter({hasText:'Matematik MEB-1 —'})});
+ await source.getByRole('button',{name:'Bu PDF’yi tara',exact:true}).click();
+ await page.waitForFunction(()=>state.pdfAuditV6641?.['matematik5-1.pdf']?.error);
+ assert.match(await source.innerText(),/HTTP 404/);fail=false;
+ await source.getByRole('button',{name:'Yeniden denetle',exact:true}).click();
+ await page.waitForFunction(()=>state.pdfAuditV6641?.['matematik5-1.pdf']?.resolved===true,null,{timeout:120000});
+ assert.match(await source.innerText(),/Düzeltildi/);assert.equal(await page.evaluate(()=>state.pdfAuditV6641['matematik5-1.pdf'].history[0].error),'HTTP 404');console.log('PASS HTTP failure, retry, resolution and history (controlled fixture)');
+ await page.click('#qa-bank');await page.waitForSelector('.qa-table-v6642');assert.equal(await page.locator('.qa-table-v6642 tbody tr').count(),9);
+ assert.deepEqual(errors,[]);console.log('PASS audit table, no uncaught browser errors');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
