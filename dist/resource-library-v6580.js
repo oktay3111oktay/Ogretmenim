@@ -556,7 +556,16 @@ function auditPanel(anchor){
 
 const originalLibrary=window.openResourceLibraryV6580;
 window.openResourceLibraryV6580=function(){return library()};
-function patchHome(){for(const b of document.querySelectorAll('.v651-pdf-tool,.v651-meb-tool')){b.onclick=library;if(b.classList.contains('v651-pdf-tool'))b.textContent='📎 Kaynak yükle ve onayla'}}
+function patchHome(){
+ const buttons=[...document.querySelectorAll('.v651-meb-tool,.v651-pdf-tool')];
+ const keep=buttons.find(b=>b.classList.contains('v651-meb-tool'))||buttons[0];
+ if(!keep)return;
+ keep.classList.add('v651-meb-tool','v651-pdf-tool');
+ keep.textContent='📚 Kütüphaneye Dosya Yükle';
+ keep.title='Kaynak kütüphanesi, dosya yükleme, onay ve kalite denetimi';
+ keep.onclick=library;
+ for(const b of buttons)if(b!==keep)b.remove();
+}
 const priorHome=home;window.home=home=function(){const r=priorHome.apply(this,arguments);patchHome();setTimeout(patchHome,0);return r};
 window.openCentralResourcesV651=library;
 patchHome();
