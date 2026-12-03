@@ -459,6 +459,22 @@ async function intake(e){const files=[...e.target.files||[]];e.target.value='';i
 if(input){const fresh=input.cloneNode();input.replaceWith(fresh);fresh.addEventListener('change',intake)}
 window.handleCourseFiles=handleCourseFiles=intake;
 
+// Explicitly reviewed orthography questions: case is part of the tested skill.
+const caseReviewedV6647=[{"prompt":"Hangi cümle doğru büyük harfle başlamıştır?","answer":"Bugün parka gittik.","options":["Bugün parka gittik.","bugün parka gittik.","BUGÜN parka gittik.","buGün parka gittik."]},{"prompt":"Hangi kişi adı doğru yazılmıştır?","answer":"Mustafa Kemal Atatürk","options":["Mustafa Kemal Atatürk","mustafa Kemal Atatürk","Mustafa kemal atatürk","mustafa kemal atatürk"]},{"prompt":"Hangi kurum adı doğru yazılmıştır?","answer":"Türk Dil Kurumu","options":["Türk Dil Kurumu","Türk dil kurumu","türk Dil Kurumu","Türk dil Kurumu"]},{"prompt":"Hangi dil adı doğru yazılmıştır?","answer":"Türkçe","options":["Türkçe","türkçe","TÜrkçe","tÜRKÇE"]},{"prompt":"Belirli bir tarihi bildiren doğru yazım hangisidir?","answer":"29 Ekim 1923","options":["29 Ekim 1923","29 ekim 1923","29 EKİM 1923","29 eKim 1923"]},{"prompt":"Genel zaman bildiren doğru kullanım hangisidir?","answer":"Her yaz temmuz ayında yüzeriz.","options":["Her yaz temmuz ayında yüzeriz.","Her yaz Temmuz ayında yüzeriz.","Her Yaz temmuz ayında yüzeriz.","Her yaz TEMMUZ ayında yüzeriz."]},{"prompt":"Hangi gezegen adı doğru yazılmıştır?","answer":"Mars","options":["Mars","mars","mArs","MARS gezegeni her durumda böyle yazılır"]},{"prompt":"Yalnız yön bildiren doğru kullanım hangisidir?","answer":"Kuzeye doğru yürüdük.","options":["Kuzeye doğru yürüdük.","kuzeye doğru yürüdük.","KUZEYE doğru yürüdük.","KuzeyE doğru yürüdük."]},{"prompt":"Hangi bayram adı doğru yazılmıştır?","answer":"Cumhuriyet Bayramı","options":["Cumhuriyet Bayramı","Cumhuriyet bayramı","cumhuriyet Bayramı","cumhuriyet bayramı"]},{"prompt":"Hangi tarihî dönem adı doğru yazılmıştır?","answer":"Kurtuluş Savaşı","options":["Kurtuluş Savaşı","Kurtuluş savaşı","kurtuluş Savaşı","kurtuluş savaşı"]}];
+const exactOptionV6647=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');
+function isReviewedCaseV6647(q,c){
+ if(c!=='Türkçe'||!Array.isArray(q?.options))return false;
+ return caseReviewedV6647.some(x=>exactOptionV6647(q.prompt)===exactOptionV6647(x.prompt)&&exactOptionV6647(q.answer)===exactOptionV6647(x.answer)&&JSON.stringify(q.options.map(exactOptionV6647).sort())===JSON.stringify(x.options.map(exactOptionV6647).sort()));
+}
+function structuralIssueV6647(q,c){
+ if(!norm(q?.prompt))return 'Soru metni boş';
+ if(!Array.isArray(q.options)||q.options.length!==4)return 'Dört seçenek bulunmuyor';
+ if(q.options.some(a=>!exactOptionV6647(a)))return 'Boş seçenek var';
+ const normalize=isReviewedCaseV6647(q,c)?exactOptionV6647:norm;
+ if(new Set(q.options.map(normalize)).size!==4)return 'Aynı anlama gelen veya tekrarlanan seçenek';
+ if(q.options.filter(a=>exactOptionV6647(a)===exactOptionV6647(q.answer)).length!==1)return 'Doğru cevap seçeneklerde tekil olarak bulunmuyor';
+ return '';
+}
 function auditPanel(anchor){
  const section=document.createElement('section');section.className='card';
  section.innerHTML='<h2>Kaynak ve soru bankası kalite kontrolü</h2><p>Yapısal denetim, içerik doğrulaması değildir. Grafik anlamı ve kazanım kapsamı ayrıca kontrol edilmelidir.</p><div class="qa-actions-v6642"><div><h3>📚 PDF kaynak denetimi</h3><p>Yalnızca Öğretmenim’e yüklenen PDF’lerin yerel orijinallerini ve bütün sayfalarını denetler. İnternet üzerindeki PDF bağlantılarını taramaz.</p><button id="qa-pdf">Yüklenmiş PDF’leri tara</button></div><div><h3>📝 Soru bankası denetimi</h3><p>Soru ve seçenek yapısını, tekrarları, kaynak doğrulamasını ve PDF tarama durumunu karşılaştırır.</p><button id="qa-bank">Soru bankalarını denetle</button></div></div><p id="qa-status" aria-live="polite"></p><button id="qa-retry" style="margin:8px 0">Hatalı kaynakları yeniden denetle</button><div id="qa-results"></div>';
@@ -516,26 +532,37 @@ function auditPanel(anchor){
  section.querySelector('#qa-bank').onclick=()=>{
   const m=v622Modal('Soru bankası ve PDF kaynak denetimi','<p>PDF erişim hatası ile soru bankası erişim hatası farklıdır. Tekrarlar, aynı soru metnini ifade eder; otomatik silinmez. Sayfa onayı, bilimsel doğruluk veya tam kazanım kapsamının otomatik kanıtı değildir.</p>');
   const pane=m.querySelector('.v622-source-panel'),wrap=document.createElement('div');wrap.style.overflowX='auto';pane.append(wrap);
-  const headers=['Ders','Konu','Soru kaydı','Yapısal hata','Tekrar','Sayfa onayı yok','Boş konu','Soru erişim hatası','Yerel PDF hatası','Taranmamış yüklü PDF','Okunamayan sayfa'];
+  const headers=['Ders','Konu','Soru kaydı','Yapısal hata','Giderilen yapısal bulgu','Tekrar','Sayfa onayı yok','Boş konu','Soru erişim hatası','Yerel PDF hatası','Taranmamış yüklü PDF','Okunamayan sayfa'];
   const table=document.createElement('table');table.className='qa-table-v6642';table.innerHTML='<thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody></tbody>';wrap.append(table);
-  const totals=Array(10).fill(0);
-  function append(name,nums,summary=false){const tr=document.createElement('tr');const h=document.createElement('td');h.textContent=name;if(summary)h.style.fontWeight='bold';tr.append(h);nums.forEach((v,i)=>{const td=document.createElement('td');td.textContent=String(v);if(i>=2)td.className=v?(i===8?'unknown':'bad'):'good';if(summary)td.style.fontWeight='bold';tr.append(td)});table.tBodies[0].append(tr)}
+  const totals=Array(11).fill(0);
+  function append(name,nums,summary=false){const tr=document.createElement('tr');const h=document.createElement('td');h.textContent=name;if(summary)h.style.fontWeight='bold';tr.append(h);nums.forEach((v,i)=>{const td=document.createElement('td');td.textContent=String(v);if(i>=2)td.className=i===3?'good':v?(i===9?'unknown':'bad'):'good';if(summary)td.style.fontWeight='bold';tr.append(td)});table.tBodies[0].append(tr)}
   for(const [c,ts] of Object.entries(topics)){
-   let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Map(),findings=[];
+   let total=0,invalid=0,duplicates=0,unverified=0,empty=0,errors=0;const seen=new Map(),findings=[],resolved=[];
    for(let t=0;t<ts.length;t++){
     let rows=[];try{rows=[...questionPool(c,t),...(c==='Türkçe'?(window.__DURU_TURKISH_V6520_TEST__?.schoolParts?.(t)||[]).flat():(window.__DURU_V651_TEST__?.schoolQuestions?.(c,t)||[]))]}catch(e){errors++;findings.push('Konu '+(t+1)+': '+e.message);continue}
     if(!rows.length)empty++;
     for(const q of rows){total++;const p=norm(q?.prompt),label=ts[t]?.[0]||'Konu '+(t+1);
-     if(!p||!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(norm)).size!==q.options.length||!q.options.some(a=>norm(a)===norm(q.answer))){invalid++;findings.push('Yapısal hata · '+label+' · '+(q?.prompt||'(boş soru)')+' · Cevap: '+(q?.answer||'')+' · Seçenekler: '+(Array.isArray(q?.options)?q.options:[]).join(' / '))}
+     const problem=structuralIssueV6647(q,c);
+     if(problem){invalid++;findings.push('Yapısal hata · '+problem+' · '+label+' · '+(q?.prompt||'(boş soru)')+' · Cevap: '+(q?.answer||'')+' · Seçenekler: '+(Array.isArray(q?.options)?q.options:[]).join(' / '))}
+     else if(isReviewedCaseV6647(q,c))resolved.push({id:'TR:'+q.prompt+'|'+(q.id||label),title:q.prompt,note:'Denetim kuralı düzeltildi: büyük/küçük harf bu yazım sorusunda ölçülen özelliktir. Seçenekler değiştirilmedi.'});
+     else if(c==='Almanca'&&q.id==='LANG-DE-00-03'&&q.answer==='Ben …-im'&&!problem)resolved.push({id:q.id,title:q.prompt,note:'Soru düzeltildi: eski “Ben / ben” tekrarının yerine dört farklı seçenek eklendi. Ich bin karşılığı ve açıklaması düzeltildi.'});
+
      if(seen.has(p)){duplicates++;findings.push('Tekrar · '+label+' / '+seen.get(p)+' · '+q.prompt)}else seen.set(p,label);
      if(!q.sourceRef?.verifiedByUser)unverified++;
     }
    }
    let pdfErrors=0,notScanned=0,unread=0;
    for(const src of sources().filter(s=>s.course===c)){const a=records()[src.id];if(!a){notScanned++;continue}if(a.error){pdfErrors++;findings.push('Yerel PDF · '+src.name+' · '+a.error)}else unread+=(a.unread||[]).length}
-   const nums=[ts.length,total,invalid,duplicates,unverified,empty,errors,pdfErrors,notScanned,unread];nums.forEach((n,i)=>totals[i]+=n);append(c,nums);
+   const nums=[ts.length,total,invalid,resolved.length,duplicates,unverified,empty,errors,pdfErrors,notScanned,unread];nums.forEach((n,i)=>totals[i]+=n);append(c,nums);
    const d=document.createElement('details');d.className='qa-details-v6642';const summary=document.createElement('summary');summary.textContent=c+' · '+findings.length+' ayrıntılı bulgu';d.append(summary);
    for(const item of findings){const p=document.createElement('p');p.textContent=item;d.append(p)}pane.append(d);
+   if(resolved.length){
+    const done=document.createElement('details');done.className='qa-details-v6642';const h=document.createElement('summary');h.style.color='#176b43';h.textContent=c+' · '+resolved.length+' giderilmiş yapısal bulgu';done.append(h);
+    const ack=state.structuralReviewV6647||(state.structuralReviewV6647={});
+    for(const item of resolved){const row=document.createElement('div');row.style.cssText='padding:9px 0;border-bottom:1px solid #aab8cd';const p=document.createElement('p');p.textContent='✓ '+item.title+' — '+item.note;row.append(p);
+     const btn=document.createElement('button');btn.textContent=ack[item.id]?'Kontrol edildi / onaylandı':'Kontrol ve onay';btn.disabled=!!ack[item.id];btn.onclick=()=>{ack[item.id]=new Date().toISOString();try{persist();btn.disabled=true;btn.textContent='Kontrol edildi / onaylandı'}catch(e){delete ack[item.id];alert(e.message)}};row.append(btn);done.append(row)}
+    pane.append(done);
+   }
   }
   append('TOPLAM',totals,true);
  };
