@@ -41,6 +41,7 @@ const assert = require('node:assert/strict');
  const url=await page.evaluate(()=>window.__DURU_RESOURCE_LIBRARY_V6580__.DOWNLOADS['matematik5-1.pdf']);
  let fail=true;await page.route(url,r=>r.fulfill(fail?{status:404,body:'not found',headers:{'access-control-allow-origin':'*'}}:{status:200,body:buffer,contentType:'application/pdf',headers:{'access-control-allow-origin':'*'}}));
  const source=page.locator('#qa-results>details').filter({has:page.locator('summary').filter({hasText:'Matematik MEB-1 —'})});
+ await source.locator(':scope > summary').click();
  await source.getByRole('button',{name:'Bu PDF’yi tara',exact:true}).click();
  await page.waitForFunction(()=>state.pdfAuditV6641?.['matematik5-1.pdf']?.error);
  assert.match(await source.innerText(),/HTTP 404/);fail=false;
@@ -48,6 +49,10 @@ const assert = require('node:assert/strict');
  await page.waitForFunction(()=>state.pdfAuditV6641?.['matematik5-1.pdf']?.resolved===true,null,{timeout:120000});
  assert.match(await source.innerText(),/Düzeltildi/);assert.equal(await page.evaluate(()=>state.pdfAuditV6641['matematik5-1.pdf'].history[0].error),'HTTP 404');console.log('PASS HTTP failure, retry, resolution and history (controlled fixture)');
  await page.click('#qa-bank');await page.waitForSelector('.qa-table-v6642');assert.equal(await page.locator('.qa-table-v6642 tbody tr').count(),9);
+ await page.evaluate(()=>v622CloseModal());
+ await page.evaluate(()=>startQuiz('Matematik',0,'normal'));
+ await page.waitForFunction(()=>session?.qs?.some(q=>q.prompt.startsWith('QA 15. sayfa')),null,{timeout:15000});
+ console.log('PASS approved source question in an actual normal quiz');
  assert.deepEqual(errors,[]);console.log('PASS audit table, no uncaught browser errors');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
