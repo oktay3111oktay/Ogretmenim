@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
  await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',r=>r.fulfill({path:require.resolve('pdfjs-dist/build/pdf.worker.min.js'),contentType:'application/javascript'}));
  const base=process.env.QA_URL||'http://localhost:8765';
  await page.goto(base,{waitUntil:'domcontentloaded',timeout:120000});
- await page.waitForSelector('.v651-meb-tool',{timeout:60000});await page.click('.v651-meb-tool');
+ await page.waitForSelector('.v651-meb-tool',{timeout:60000});await page.waitForFunction(()=>{const b=document.querySelectorAll('.v651-meb-tool,.v651-pdf-tool');return b.length===1&&b[0].textContent.includes('Kütüphaneye Dosya Yükle')});console.log('PASS one unified library entry');await page.click('.v651-meb-tool');
  await page.waitForSelector('#qa-retry');console.log('PASS library and retry controls');
  const file={name:'qa-15-pages.pdf',mimeType:'application/pdf',buffer};
  await page.locator('#v622-global-file').setInputFiles(file);
