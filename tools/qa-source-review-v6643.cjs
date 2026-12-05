@@ -25,7 +25,7 @@ const assert = require('node:assert/strict');
  assert.ok(initial.count>=15,'All pages must contribute arithmetic candidates');
  const originalKey=initial.id;
  await draft.getByRole('button',{name:initial.readyV6642?'Ayrıntılar':'İncele',exact:true}).click();
- await page.waitForSelector('#sr-pages');assert.equal(await page.locator('#sr-pages>details').count(),15);
+ await page.waitForSelector('#sr-pages',{state:'attached'});assert.equal(await page.locator('#sr-pages>details').count(),15);
  assert.equal(await page.locator('.sr-question input[type=checkbox]').count(),0);
  await page.selectOption('#sr-c','Matematik');await page.selectOption('#sr-i','0');await page.click('#sr-map');
  await draft.getByRole('button',{name:'ONAY',exact:true}).waitFor();
