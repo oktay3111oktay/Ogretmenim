@@ -304,28 +304,92 @@ async function analyze(file,kind,progress){
  }else{progress(1,1);try{pages.push({n:1,text:kind==='fotoğraf'?await recognizeImage(file):await file.text(),visual:kind==='fotoğraf',error:''})}catch(e){pages.push({n:1,text:'',visual:kind==='fotoğraf',error:String(e.message||e)})}}
  return pages;
 }
-function candidates(pages){
- const out=[],seen=new Set();
+function candidates(pages,courseName){
+ const out=[],seen=new Set(),terms=[];
+ const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
+ function add(p,prompt,answer,wrong,explain,rule){
+  const opts=[answer,...wrong].map(clean);if(!prompt||!answer||opts.length!==4||new Set(opts.map(norm)).size!==4||seen.has(norm(prompt)))return;
+  seen.add(norm(prompt));out.push({prompt,answer:opts[0],options:opts,explain,page:p.n,rule});
+ }
+ const numerical=(p,expression,result,evidence)=>{if(!Number.isSafeInteger(result)||Math.abs(result)>1e9)return;const wrong=[result+1,result-1,result+10].map(String);add(p,expression+' işleminin sonucu kaçtır?',String(result),wrong,expression+' = '+result+' (kaynak s. '+p.n+').', 'checked-arithmetic')};
+ const geo=[
+  ['pergel',/pergel.{0,130}(?:çember|daire)|(?:çember|daire).{0,130}pergel/,'Çember çizmek için hangi geometrik araç kullanılır?','Pergel',['Cetvel','Gönye','Açıölçer'],'Pergel, sabit yarıçaplı çember çizmek için kullanılır.'],
+  ['cetvel',/cetvel.{0,100}(?:uzunlu[ğk]|ölç|doğru parçası)|(?:uzunlu[ğk]|doğru parçası).{0,100}cetvel/,'Bir doğru parçasının uzunluğunu ölçmek için hangi araç kullanılır?','Cetvel',['Pergel','Gönye','Açıölçer'],'Cetvel üzerindeki uzunluk birimleriyle ölçüm yapılır.'],
+  ['açıölçer',/(?:açıölçer|açı ölçer|iletki).{0,100}(?:açı|derece|ölç)|(?:açı|derece).{0,100}(?:açıölçer|açı ölçer|iletki)/,'Bir açının derece cinsinden ölçüsünü bulmak için hangi araç kullanılır?','Açıölçer (iletki)',['Cetvel','Pergel','Silgi'],'Açıölçer, açının derece cinsinden ölçüsünü belirler.'],
+  ['gönye',/gönye.{0,100}(?:dik|90)|(?:dik|90).{0,100}gönye/,'Dik açı çizmek için özellikle hangi geometrik çizim aracı kullanılır?','Gönye',['Pergel','Silgi','Metre'],'Gönyenin dik açısı, dik çizimler yapmayı sağlar.'],
+  ['yarıçap',/yarıçap.{0,120}(?:merkez|çember)|(?:merkez|çember).{0,120}yarıçap/,'Çemberin merkezinden çember üzerindeki bir noktaya çizilen doğru parçasına ne denir?','Yarıçap',['Çap','Teğet','Yay'],'Yarıçap, merkez ile çember üzerindeki nokta arasındaki doğru parçasıdır.'],
+  ['çap',/(?:çap.{0,100}yarıçap|yarıçap.{0,100}çap)/,'Bir çemberin çapı yarıçapının kaç katıdır?','2',['1','3','4'],'Çap, iki yarıçap uzunluğuna eşittir.'],
+  ['dik açı',/dik açı.{0,70}90|90.{0,70}dik açı/,'Dik açının ölçüsü kaç derecedir?','90',['45','180','360'],'Dik açı 90 derecedir.'],
+  ['doğru açı',/doğru açı.{0,70}180|180.{0,70}doğru açı/,'Doğru açının ölçüsü kaç derecedir?','180',['90','45','360'],'Doğru açı 180 derecedir.']
+ ];
  for(const p of pages){
-  const chunks=p.text.split(/\n+|(?<=[.!?])\s+/);
-  for(const line of chunks){
-   for(const q of v622SourceStudyCards(line)){
-    if(seen.has(norm(q.prompt)))continue;seen.add(norm(q.prompt));
-    out.push({...q,page:p.n,options:[]});
+  if(p.error||!p.text.trim())continue;
+  const txt=clean(p.text),lower=norm(txt);
+  for(const [_,rx,prompt,answer,wrong,explain] of geo)if(courseName==='Matematik'&&rx.test(lower))add(p,prompt,answer,wrong,explain+' Kaynak s. '+p.n+'.','geometry-text');
+  if(courseName==='Matematik'){
+   for(const m of txt.matchAll(/(?<![\d.,])(\d{1,7})\s*([+×*−–-]|÷)\s*(\d{1,7})\s*=\s*(\d{1,9})(?![\d.,])/g)){
+    const a=+m[1],b=+m[3],op=m[2],r=op==='+'?a+b:op==='×'||op==='*'?a*b:op==='÷'?a/b:a-b;
+    if(r===+m[4])numerical(p,m[1]+' '+op+' '+m[3],r,m[0]);
+   }
+   // Explicit textual angle measures: only unambiguous numeric evidence, never infer from an image.
+   for(const m of txt.matchAll(/(?:ölçüsü|ölçüsünde|ölçüsündeki)\s+(\d{1,3})\s*(?:°|derece)/gi)){
+    const n=+m[1];if(n>0&&n<180&&n!==90)add(p,n+'° ölçüsündeki açı hangi tür açıdır?',n<90?'Dar açı':'Geniş açı',n<90?['Geniş açı','Dik açı','Doğru açı']:['Dar açı','Dik açı','Doğru açı'],n+'° '+(n<90?'90°’den küçüktür.':'90° ile 180° arasındadır.')+' Kaynak s. '+p.n+'.','checked-angle');
    }
   }
+  for(const line of p.text.split(/\n+|(?<=[.!?])\s+/)){
+   for(const q of v622SourceStudyCards(line)){if(/^\d+$/.test(q.answer)){const n=+q.answer;add(p,q.prompt,q.answer,[n+1,n-1,n+10].map(String),q.explain,'checked-arithmetic')}else terms.push({p,...q});}
+   const s=clean(line),m=s.match(/^([\p{L}][\p{L}\s-]{1,45})\s*[:=]\s*([\p{L}][^?!]{12,180})[.]?$/u);
+   if(m&&m[1].split(' ').length<=5&&!/\b(?:soru|cevap|etkinlik|örnek|sayfa|not|test)\b/i.test(m[1])&&!m[2].includes('...'))terms.push({p,prompt:'Kaynakta “'+m[2].replace(/\.$/,'')+'” açıklaması hangi kavram için verilmiştir?',answer:m[1],explain:s});
+  }
  }
- const answers=[...new Set(out.map(q=>q.answer))];
- for(const q of out){
-  const a=Number(q.answer);
-  const wrong=/^\d+$/.test(q.answer)?[a+1,a+2,a+3].map(String):answers.filter(x=>norm(x)!==norm(q.answer)).slice(0,3);
-  if(wrong.length===3)q.options=[q.answer,...wrong];
- }
+ const answers=[...new Map(terms.map(q=>[norm(q.answer),q.answer])).values()];
+ for(const q of terms){const wrong=answers.filter(x=>norm(x)!==norm(q.answer)&&!norm(q.prompt).includes(norm(x))).slice(0,3);if(wrong.length===3)add(q.p,q.prompt,q.answer,wrong,q.explain,'explicit-definition')}
  return out;
 }
 function duplicateCheck(x){
  const same=y=>!!((x.fileHash&&y.fileHash===x.fileHash)||(x.contentHash&&y.contentHash===x.contentHash));
- return lib.collect().find(y=>(!x.legacyId||y.blobId!==x.legacyId)&&same(y))||pending().find(y=>y!==x&&same(y))||null;
+ return lib.collect().find(y=>(!x.legacyId||y.blobId!==x.legacyId)&&same(y))||pending().slice(0,pending().indexOf(x)<0?pending().length:pending().indexOf(x)).find(y=>y!==x&&same(y))||null;
+}
+async function linkLegacy(x){
+ if(x.legacyId)return;
+ if(!x.fileHash)return;
+ for(const [k,items] of Object.entries(state.materials||{}))for(const old of items||[]){
+  if(!old.blobId)continue;
+  let hash=old.fileHash;
+  if(!hash){try{const f=await v622GetFile(old.blobId);if(f)hash=(await lib.fingerprint({name:old.name},f)).fileHash}catch(_){}}
+  if(hash&&hash===x.fileHash){
+   x.legacyId=old.blobId;x.legacyKey=k;x.name=old.name;
+   const at=k.lastIndexOf('|');x.c=k.slice(0,at);x.i=Number(k.slice(at+1));return;
+  }
+ }
+}
+function autoPrepare(x,pages){
+ const valid=topics[x.c]?.[x.i],txt=pages.map(p=>p.text).join('\n');
+ const qs=candidates(pages,x.c);x.count=qs.length;x.autoVersion=6648;
+ delete x.readyV6642;
+ const mapped=!!valid&&(!!x.legacyId||!!x.mappingConfirmed||v622GetSuggest(x.originalName||x.name,txt)?.score>=12);
+ const existing=new Set(questionPool(x.c,x.i).map(q=>norm(q.prompt)));
+ const approved=[];let duplicates=0;
+ for(const q of qs){
+  if(existing.has(norm(q.prompt))){duplicates++;continue}
+  existing.add(norm(q.prompt));const options=q.options.slice(),shift=approved.length%4;options.push(...options.splice(0,shift));
+  approved.push({...q,options,id:x.id+'-q'+approved.length,source:'uploaded',sourceRef:{file:x.originalName||x.name,page:q.page,verification:'rule-checked',verifiedByUser:false}});
+ }
+ x.autoInfo={mapped,duplicates,newCount:approved.length,visualUnverified:x.visual>0};
+ if(mapped&&x.fileHash&&x.total>0&&x.read===x.total&&!duplicateCheck(x)&&approved.length){
+  x.readyV6642={courseName:x.c,t:x.i,part:v623GuessPage(x.c,x.i,null,txt),approved,duplicates};
+ }
+ return qs;
+}
+async function refreshDrafts(){
+ if(busy)return;const list=pending().filter(x=>x.autoVersion!==6648);if(!list.length)return;
+ busy=true;
+ try{for(const x of list){try{
+  const saved=await v622GetFile(x.id+'-analysis');if(!saved)throw Error('Analiz kaydı bulunamadı.');
+  const {pages}=JSON.parse(await saved.text());if(!Array.isArray(pages)||pages.length!==x.total)throw Error('Sayfa kaydı eksik.');
+  await linkLegacy(x);const qs=autoPrepare(x,pages);
+  await v622PutFile(x.id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));delete x.autoError;persist();
+ }catch(e){x.autoError=String(e.message||e);x.autoVersion=6648;delete x.readyV6642;persist()}}}finally{busy=false;library()}
 }
 function library(){
  originalLibrary();
@@ -335,12 +399,15 @@ function library(){
  head.after(panel);auditPanel(panel);panel.querySelector('#sr-upload').onclick=()=>v622ChooseFiles();
  const target=c=>[...document.querySelectorAll('.resource-course-v6580')].find(d=>d.dataset.course===c)?.querySelector('.resource-group-v6580:last-child');
  const make=(parent,name,desc)=>{const d=document.createElement('div');d.className='resource-row-v6580';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('small');sub.textContent=desc;info.append(title,sub);const actions=document.createElement('span');actions.className='resource-actions-v6590';actions.style.flexWrap='wrap';d.append(info,actions);parent.append(d);return actions};
- const btn=(parent,label,fn,primary=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';if(/İncele|Yeniden analiz/.test(label)){b.style.setProperty('background','#b42336','important');b.style.setProperty('color','#fff','important');}b.onclick=fn;parent.append(b)};
+ const btn=(parent,label,fn,primary=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(primary){b.className='primary';b.style.setProperty('background','#237b58','important');b.style.setProperty('color','#fff','important');}if(/İncele|Yeniden analiz/.test(label)){b.style.setProperty('background','#b42336','important');b.style.setProperty('color','#fff','important');}b.onclick=fn;parent.append(b)};
  for(const x of pending()){
   const dest=target(x.c)||target('Matematik');if(!dest)continue;
   const dup=duplicateCheck(x),ready=!!x.fileHash&&!!x.readyV6642&&!dup&&x.read===x.total&&x.total>0&&x.readyV6642.approved?.length>0;
-  const actions=make(dest,x.name,(dup?'Mükerrer: '+dup.name:ready?'Onaya hazır':x.read!==x.total?'Eksik sayfa metni · kontrol gerekli':!x.count?'Yeni soru bulunamadı · kontrol gerekli':'İçerik kontrolü bekliyor')+' · '+x.read+'/'+x.total+' sayfa · '+(x.readyV6642?.approved?.length??x.count)+' soru · '+(x.fileHash?'Dosya parmak izi var':'Parmak izi yok'));
-  btn(actions,'İncele',()=>review(x));if(ready)btn(actions,'ONAY',()=>publishSource(x),true);
+  const oldRow=x.legacyId?[...dest.querySelectorAll('.resource-row-v6580')].find(d=>d.querySelector('strong')?.textContent===x.name):null;
+  const actions=oldRow?(oldRow.querySelector('.resource-actions-v6590')||oldRow):make(dest,x.name,(dup?'Mükerrer: '+dup.name:ready?'Onaya hazır':x.read!==x.total?'Eksik sayfa metni · kontrol gerekli':!x.count?'Yeni soru bulunamadı · kontrol gerekli':'İçerik kontrolü bekliyor')+' · '+x.read+'/'+x.total+' sayfa · '+(x.readyV6642?.approved?.length??x.count)+' soru · '+(x.fileHash?'Dosya parmak izi var':'Parmak izi yok'));
+  if(oldRow){const s=oldRow.querySelector('small');if(s)s.textContent=(x.originalName||x.name)+' · '+x.read+'/'+x.total+' sayfa · '+(x.autoInfo?.newCount??x.count)+' yeni soru · '+(ready?'Onaya hazır':dup?'Mükerrer':'Kontrol gerekli')}
+  if(!oldRow&&x.autoError){const d=actions.parentElement.querySelector('small');if(d)d.textContent+=' · '+x.autoError;}
+  btn(actions,ready?'Ayrıntılar':'İncele',()=>review(x));if(ready)btn(actions,'ONAY',()=>publishSource(x),true);
  }
  for(const section of document.querySelectorAll('.resource-course-v6580')){
   const group=section.querySelector('.resource-group-v6580:last-child');if(group){const count=group.querySelector('h3 span');if(count)count.textContent=group.querySelectorAll('.resource-row-v6580').length;if(group.querySelector('.resource-row-v6580'))group.querySelector('p.muted')?.remove()}
@@ -352,6 +419,7 @@ function library(){
   if(x.reviewV6640){const a=x.reviewV6640,small=existing.querySelector('small');if(small)small.textContent=(small.textContent||'')+' · '+a.read+'/'+a.total+' sayfa · '+(x.approvedQuestionsV6640||[]).length+' onaylı soru';}
   else if(x.blobId&&!pending().some(y=>y.legacyId===x.blobId))btn(existing.querySelector('.resource-actions-v6590')||existing,'Yeniden analiz et',async()=>{if(busy)return;try{const f=await v622GetFile(x.blobId);if(!f)throw Error('Dosya bu cihazda bulunamadı');await stage(f,x.originalName||x.name,x.kind,x.blobId,k)}catch(e){alert(e.message)}});
  }));
+ if(!busy&&pending().some(x=>x.autoVersion!==6648))void refreshDrafts();
 }
 function publishSource(x){
  const draft=x.readyV6642;if(!draft||!draft.approved?.length||x.read!==x.total||!x.total||!x.fileHash)return alert('Tüm kontroller tamamlanmadı.');
@@ -365,7 +433,7 @@ function publishSource(x){
  const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t}));
  if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. İnceleme ekranında yeni soru hazırla.');
  const {readyV6642,...meta}=x;
- const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:fresh,reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
+ const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:old?.text||'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:[...(old?.approvedQuestionsV6640||[]),...fresh].filter((q,i,a)=>a.findIndex(v=>norm(v.prompt)===norm(q.prompt))===i),reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
  const previous=state.materials,prevPending=pending().slice();
  state.materials={...previous};if(old)state.materials[x.legacyKey]=(previous[x.legacyKey]||[]).filter(a=>a!==old);
  state.materials[k]=[...(state.materials[k]||[]),item];pending().splice(pending().indexOf(x),1);
@@ -380,7 +448,8 @@ async function stage(file,name,kind,legacyId=null,legacyKey=null){
   const text=pages.map(p=>p.text).join('\n'),item={id,blobId:legacyId||id,name,kind,legacyId,legacyKey,total:pages.length,read:pages.filter(p=>!p.error&&p.text.trim()).length,visual:pages.filter(p=>p.visual).length,count:0};
   await lib.fingerprint({...item,text},file).then(fp=>{item.fileHash=fp.fileHash;item.contentHash=fp.contentHash;item.topicSignature=fp.topicSignature;item.originalName=fp.originalName});const pick=v622GetSuggest(name,text);
   item.c=pick?.c||'Matematik';item.i=pick?.i||0;
-  const qs=candidates(pages);item.count=qs.length; if(legacyKey){const p=legacyKey.lastIndexOf('|');item.c=legacyKey.slice(0,p);item.i=Number(legacyKey.slice(p+1));}
+  if(legacyKey){const p=legacyKey.lastIndexOf('|');item.c=legacyKey.slice(0,p);item.i=Number(legacyKey.slice(p+1));}
+  await linkLegacy(item);const qs=autoPrepare(item,pages);
   await v622PutFile(id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));
   pending().push(item);try{persist()}catch(e){pending().pop();throw e}
  }catch(e){alert('Kaynak işlenemedi: '+e.message)}finally{busy=false;library()}
@@ -399,7 +468,7 @@ async function review(x){
  $('#sr-original').onclick=async()=>{const f=await v622GetFile(x.blobId);if(!f)return alert('Dosya bulunamadı');const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),120000)};
  const add=q=>{const d=document.createElement('div');d.className='sr-question';d.style.cssText='border:1px solid #829bc455;padding:10px;margin:8px 0';d.innerHTML='<label><input type="checkbox" class="sr-checked"> Bu soruyu onayla</label><label>Sayfa <input class="sr-page" type="number" min="1" max="'+x.total+'"></label><label>Soru <textarea class="sr-prompt"></textarea></label><label>Doğru cevap <input class="sr-answer"></label><label>Üç yanlış seçenek (her satıra bir tane)<textarea class="sr-wrong"></textarea></label><label>Açıklama <textarea class="sr-explain"></textarea></label>';const f=s=>d.querySelector(s);f('.sr-page').value=q.page||1;f('.sr-prompt').value=q.prompt||'';f('.sr-answer').value=q.answer||'';f('.sr-wrong').value=(q.options||[]).filter(a=>a!==q.answer).join('\n');f('.sr-explain').value=q.explain||'';$('#sr-qs').append(d)};
  (x.readyV6642?.approved||qs).forEach(add);$('#sr-add').onclick=()=>add({});
- $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
+ $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId||x.blobId!==x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
  $('#sr-ok').onclick=()=>{
  const courseName=c.value,t=+i.value,k=key(courseName,t),existing=questionPool(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
  for(const d of modal.querySelectorAll('.sr-question')){const f=s=>d.querySelector(s);if(!f('.sr-checked').checked)continue;
