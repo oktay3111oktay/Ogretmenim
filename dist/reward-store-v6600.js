@@ -323,7 +323,7 @@
 
   function shopMarkup(store) {
     const groups=[...new Set(CATALOG.map(item=>item.group))];
-    return sushiAdventureMarkup(store)+groups.map(group=>`<section class="reward-group-v6600"><h2>${group==='Hareketli Oyunlar'?'🎮':group==='Saklama ve Bulma'?'🔎':group==='Kutu Oyunları'?'🎲':'👨‍👩‍👧'} ${esc(group)}</h2><div class="reward-grid-v6600">${CATALOG.filter(item=>item.group===group).map(item=>cardMarkup(item,store)).join('')}</div></section>`).join('');
+    return groups.map(group=>`<section class="reward-group-v6600"><h2>${group==='Hareketli Oyunlar'?'🎮':group==='Saklama ve Bulma'?'🔎':group==='Kutu Oyunları'?'🎲':'👨‍👩‍👧'} ${esc(group)}</h2><div class="reward-grid-v6600">${CATALOG.filter(item=>item.group===group).map(item=>cardMarkup(item,store)).join('')}</div></section>`).join('')+sushiAdventureMarkup(store);
   }
 
   function openStore(tab='shop') {
