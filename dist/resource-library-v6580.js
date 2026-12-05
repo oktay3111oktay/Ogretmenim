@@ -403,9 +403,9 @@ function library(){
  for(const x of pending()){
   const dest=target(x.c)||target('Matematik');if(!dest)continue;
   const dup=duplicateCheck(x),ready=!!x.fileHash&&!!x.readyV6642&&!dup&&x.read===x.total&&x.total>0&&x.readyV6642.approved?.length>0;
-  const oldRow=x.legacyId?[...dest.querySelectorAll('.resource-row-v6580')].find(d=>d.querySelector('strong')?.textContent===x.name):null;
+  const oldRow=x.legacyId?[...document.querySelectorAll('.resource-row-v6580')].find(d=>d.querySelector('strong')?.textContent===x.name):null;
   const actions=oldRow?(oldRow.querySelector('.resource-actions-v6590')||oldRow):make(dest,x.name,(dup?'Mükerrer: '+dup.name:ready?'Onaya hazır':x.read!==x.total?'Eksik sayfa metni · kontrol gerekli':!x.count?'Yeni soru bulunamadı · kontrol gerekli':'İçerik kontrolü bekliyor')+' · '+x.read+'/'+x.total+' sayfa · '+(x.readyV6642?.approved?.length??x.count)+' soru · '+(x.fileHash?'Dosya parmak izi var':'Parmak izi yok'));
-  if(oldRow){const s=oldRow.querySelector('small');if(s)s.textContent=(x.originalName||x.name)+' · '+x.read+'/'+x.total+' sayfa · '+(x.autoInfo?.newCount??x.count)+' yeni soru · '+(ready?'Onaya hazır':dup?'Mükerrer':'Kontrol gerekli')}
+  if(oldRow){const s=oldRow.querySelector('small');if(s)s.textContent=(x.originalName||x.name)+' · '+x.read+'/'+x.total+' sayfa · '+(x.autoInfo?.newCount??x.count)+' yeni soru · '+(topics[x.c]?.[x.i]?.[0]||'Konu belirsiz')+' · '+(ready?'Onaya hazır':dup?'Mükerrer':'Kontrol gerekli')}
   if(!oldRow&&x.autoError){const d=actions.parentElement.querySelector('small');if(d)d.textContent+=' · '+x.autoError;}
   btn(actions,ready?'Ayrıntılar':'İncele',()=>review(x));if(ready)btn(actions,'ONAY',()=>publishSource(x),true);
  }
@@ -430,8 +430,8 @@ function publishSource(x){
  if(!prepared.ok)return alert(prepared.message);
  const existing=new Set(actualBank(courseName,t).map(q=>norm(q.prompt)));
  for(const item of state.materials[k]||[])if(item!==old)for(const q of item.approvedQuestionsV6640||[])existing.add(norm(q.prompt));
- const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t}));
- if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. İnceleme ekranında yeni soru hazırla.');
+ const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t,sourceRef:{...q.sourceRef,sourceApproved:true}}));
+ if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. Kaynak incelemesinden yeniden analiz et.');
  const {readyV6642,...meta}=x;
  const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:old?.text||'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:[...(old?.approvedQuestionsV6640||[]),...fresh].filter((q,i,a)=>a.findIndex(v=>norm(v.prompt)===norm(q.prompt))===i),reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
  const previous=state.materials,prevPending=pending().slice();
@@ -457,38 +457,21 @@ async function stage(file,name,kind,legacyId=null,legacyKey=null){
 async function review(x){
  if(busy)return;
  try{
- const blob=await v622GetFile(x.id+'-analysis');if(!blob)throw Error('Analiz kaydı bulunamadı');
+ const blob=await v622GetFile(x.id+'-analysis');if(!blob)throw Error('Analiz kaydı bulunamadı. Yeniden analiz gerekli.');
  const {pages,qs}=JSON.parse(await blob.text());
- const modal=v622Modal('Kaynak kontrolü','<p>'+esc(x.name)+'</p><p>Toplam: '+x.total+' · Metni okunan: '+x.read+' · Görsel/çizim işareti: '+x.visual+' · Aday: '+qs.length+'</p><p>Grafik anlamı doğrulanmadı. Okunamayan sayfaları ve tüm soruları kontrol et.</p><label>Ders <select id="sr-c"></select></label><label>Konu / kazanım <select id="sr-i"></select></label><label>Anlatım sayfası <select id="sr-part"></select></label><details><summary>Sayfa metinleri ve hatalar</summary><div id="sr-pages"></div></details><button id="sr-original">Orijinal dosyayı aç</button><h3>Soru kontrolü</h3><p>Yalnızca işaretlenen, dört farklı seçeneği ve doğru cevabı bulunan sorular eklenir.</p><div id="sr-qs"></div><button id="sr-add">Elle soru ekle</button><label><input type="checkbox" id="sr-content-ok"> Tüm sayfaları, görselleri, kazanım eşleşmesini ve seçili soruların doğruluğunu kontrol ettim.</label><button class="primary" id="sr-ok">Kontrolleri kaydet</button><button id="sr-reject">Reddet</button>');
- const $=s=>modal.querySelector(s),c=$('#sr-c'),i=$('#sr-i'),part=$('#sr-part');
+ const info=x.autoInfo||{},ready=!!x.readyV6642;
+ const modal=v622Modal('Kaynak incelemesi','<p><strong>'+esc(x.name)+'</strong></p><p>Okunan sayfa: '+x.read+'/'+x.total+' · Üretilen: '+x.count+' · Tekrar: '+(info.duplicates||0)+' · Yeni test sorusu: '+(info.newCount||0)+'</p><p>'+esc(duplicateCheck(x)?'Mükerrer kaynak; yeni kayıt açılmaz.':ready?'Kurallarla denetlenen metin soruları nihai kaynak onayına hazır.':!info.mapped?'Ders ve konu eşleşmesi kesin değil. Gerekirse eşleşmeyi düzelt.':'Yeni, güvenli soru üretilemedi veya sayfa analizi eksik.')+'</p><p>Görsel/çizim işareti: '+x.visual+'. Grafiklerin anlamı otomatik doğrulanmaz; yalnızca metin ve açık hesaplama temelli sorular hazırlanır.</p><label>Ders <select id="sr-c"></select></label><label>Konu / kazanım <select id="sr-i"></select></label><button id="sr-map">Ders / konu eşleşmesini düzelt</button><button id="sr-original">Orijinal dosyayı aç</button><details><summary>Sayfa metinleri ve hatalar</summary><div id="sr-pages"></div></details><details open><summary>Otomatik hazırlanan sorular</summary><div id="sr-qs"></div></details><div class="row" style="gap:8px;flex-wrap:wrap"><button id="sr-retry">Orijinal PDF’yi yeniden analiz et</button><button id="sr-reject">Taslağı kaldır</button></div>');
+ const $=s=>modal.querySelector(s),c=$('#sr-c'),i=$('#sr-i');
  c.innerHTML=Object.keys(topics).map(k=>'<option>'+esc(k)+'</option>').join('');c.value=x.c;
- const parts=()=>{part.innerHTML=v623PageOptions(c.value,+i.value,0)};
- const fill=()=>{v622FillTopics(i,c.value,c.value===x.c?x.i:0);parts()};c.onchange=fill;i.onchange=parts;fill();
+ const fill=()=>v622FillTopics(i,c.value,c.value===x.c?x.i:0);c.onchange=fill;fill();
  for(const p of pages){const d=document.createElement('details');d.innerHTML='<summary>Sayfa '+p.n+(p.error?' · Hata':!p.text.trim()?' · Metin yok':'')+'</summary><pre style="white-space:pre-wrap"></pre>';d.querySelector('pre').textContent=p.error||p.text;$('#sr-pages').append(d)}
+ const display=x.readyV6642?.approved||qs||[];
+ for(const q of display){const d=document.createElement('div');d.className='sr-question';d.style.cssText='border:1px solid #829bc455;padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent='Sayfa '+q.page+' · '+q.prompt;d.append(p);for(const opt of q.options||[]){const p=document.createElement('p');p.textContent=(opt===q.answer?'✓ ':'')+opt;if(opt===q.answer)p.style.color='#176b43';d.append(p)}const e=document.createElement('small');e.textContent=q.explain||'';d.append(e);$('#sr-qs').append(d)}
+ if(!display.length)$('#sr-qs').textContent='Güvenilir metin veya hesaplama kuralıyla yeni soru çıkarılamadı. Görselden tahminî soru üretilmez.';
  $('#sr-original').onclick=async()=>{const f=await v622GetFile(x.blobId);if(!f)return alert('Dosya bulunamadı');const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),120000)};
- const add=q=>{const d=document.createElement('div');d.className='sr-question';d.style.cssText='border:1px solid #829bc455;padding:10px;margin:8px 0';d.innerHTML='<label><input type="checkbox" class="sr-checked"> Bu soruyu onayla</label><label>Sayfa <input class="sr-page" type="number" min="1" max="'+x.total+'"></label><label>Soru <textarea class="sr-prompt"></textarea></label><label>Doğru cevap <input class="sr-answer"></label><label>Üç yanlış seçenek (her satıra bir tane)<textarea class="sr-wrong"></textarea></label><label>Açıklama <textarea class="sr-explain"></textarea></label>';const f=s=>d.querySelector(s);f('.sr-page').value=q.page||1;f('.sr-prompt').value=q.prompt||'';f('.sr-answer').value=q.answer||'';f('.sr-wrong').value=(q.options||[]).filter(a=>a!==q.answer).join('\n');f('.sr-explain').value=q.explain||'';$('#sr-qs').append(d)};
- (x.readyV6642?.approved||qs).forEach(add);$('#sr-add').onclick=()=>add({});
- $('#sr-reject').onclick=async()=>{if(!confirm('Kaynak taslağı reddedilsin mi?'))return;pending().splice(pending().indexOf(x),1);persist();await v622DeleteFile(x.id+'-analysis');if(!x.legacyId||x.blobId!==x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
- $('#sr-ok').onclick=()=>{
- const courseName=c.value,t=+i.value,k=key(courseName,t),existing=questionPool(courseName,t),seen=new Set(existing.map(q=>norm(q.prompt))),approved=[];let duplicates=0;
- for(const d of modal.querySelectorAll('.sr-question')){const f=s=>d.querySelector(s);if(!f('.sr-checked').checked)continue;
- const prompt=f('.sr-prompt').value.trim(),answer=f('.sr-answer').value.trim(),wrong=f('.sr-wrong').value.split('\n').map(s=>s.trim()).filter(Boolean),page=+f('.sr-page').value,explain=f('.sr-explain').value.trim();
- if(!prompt||!answer||wrong.length!==3||new Set([answer,...wrong].map(norm)).size!==4||!Number.isInteger(page)||page<1||page>x.total||!explain)return alert('İşaretli her soru için dört farklı seçenek, açıklama ve geçerli sayfa gerekli.');
- if(seen.has(norm(prompt))){duplicates++;continue}seen.add(norm(prompt));
- const options=[answer,...wrong];const shift=approved.length%4;options.push(...options.splice(0,shift));
- approved.push({prompt,answer,options,explain,source:'uploaded',sourceRef:{file:x.name,page,verifiedByUser:true},id:x.id+'-q'+approved.length,page});
- }
- if(x.read!==x.total||!x.total)return alert('Bütün sayfaların metni okunmadan onaya hazır olamaz.');
- if(!x.fileHash)return alert('Dosya parmak izi yok; yeniden analiz gerekli.');
- if(!$('#sr-content-ok').checked)return alert('İçerik ve görsel kontrolünü tamamla.');
- if(!approved.length)return alert('En az bir farklı, doğrulanmış yeni test sorusu gerekli.');
- const dup=duplicateCheck(x);if(dup)return alert('Mükerrer kaynak: '+dup.name);
- const old=x.legacyId?Object.values(state.materials).flat().find(a=>a.blobId===x.legacyId):null;
- const prepared=old?{ok:true}:lib.prepareImport(x,courseName,t,x.name);if(!prepared.ok)return alert(prepared.message);
- const prior={...x};x.c=courseName;x.i=t;x.readyV6642={courseName,t,part:+part.value,approved,duplicates};
- try{persist()}catch(e){Object.assign(x,prior);if(!prior.readyV6642)delete x.readyV6642;return alert('Kayıt başarısız: '+e.message)}
- v622CloseModal();library();
- };
+ $('#sr-map').onclick=async()=>{try{x.c=c.value;x.i=+i.value;x.mappingConfirmed=true;const next=autoPrepare(x,pages);await v622PutFile(x.id+'-analysis',new Blob([JSON.stringify({pages,qs:next})],{type:'application/json'}));persist();v622CloseModal();library()}catch(e){alert(e.message)}};
+ $('#sr-retry').onclick=async()=>{if(busy)return;busy=true;try{const f=await v622GetFile(x.blobId);if(!f)throw Error('Orijinal dosya bulunamadı.');v622CloseModal();const pages=await analyze(f,x.kind,(n,total)=>{const el=document.getElementById('sr-progress');if(el)el.textContent=x.name+' · '+n+'/'+total});x.total=pages.length;x.read=pages.filter(p=>!p.error&&p.text.trim()).length;x.visual=pages.filter(p=>p.visual).length;const fp=await lib.fingerprint({name:x.originalName||x.name,text:pages.map(p=>p.text).join('\n')},f);x.fileHash=fp.fileHash;x.contentHash=fp.contentHash;x.topicSignature=fp.topicSignature;await linkLegacy(x);const qs=autoPrepare(x,pages);await v622PutFile(x.id+'-analysis',new Blob([JSON.stringify({pages,qs})],{type:'application/json'}));delete x.autoError;persist()}catch(e){x.autoError=String(e.message||e);delete x.readyV6642;persist();alert(e.message)}finally{busy=false;library()}};
+ $('#sr-reject').onclick=async()=>{if(!confirm('Yalnızca inceleme taslağı kaldırılsın mı? Eski onaylı kaynak korunur.'))return;const pos=pending().indexOf(x);if(pos<0)return;pending().splice(pos,1);try{persist()}catch(e){pending().splice(pos,0,x);return alert(e.message)}await v622DeleteFile(x.id+'-analysis');if(!x.legacyId||x.blobId!==x.legacyId)await v622DeleteFile(x.blobId);v622CloseModal();library()};
  }catch(e){alert(e.message)}
 }
 const baseQuestions=v622AllQuestions;
