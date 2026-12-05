@@ -354,7 +354,7 @@ async function linkLegacy(x){
  if(x.legacyId)return;
  if(!x.fileHash)return;
  for(const [k,items] of Object.entries(state.materials||{}))for(const old of items||[]){
-  if(!old.blobId)continue;
+  if(!old.blobId||old.reviewV6640)continue;
   let hash=old.fileHash;
   if(!hash){try{const f=await v622GetFile(old.blobId);if(f)hash=(await lib.fingerprint({name:old.name},f)).fileHash}catch(_){}}
   if(hash&&hash===x.fileHash){
@@ -501,7 +501,7 @@ window.startSession=startSession=function(qs,kind,keys){
   let choices=bank.filter(q=>!used.has(norm(q.prompt)));
   if(kind==='extra'){const history=state.normalQuestionHistoryV651?.[k]||[];const ids=new Set(Array.isArray(history)?history.map(h=>typeof h==='string'?h:h?.id):[]);choices=choices.filter(q=>!ids.has(q.id)&&!ids.has(q._v651id));}
   if(!choices.length)continue;
-  const slot=list.findIndex(q=>q.c===c&&Number(q.t)===t&&!q.sourceRef?.verifiedByUser);
+  const slot=list.findIndex(q=>q.c===c&&Number(q.t)===t&&!q.sourceRef?.sourceApproved&&!q.sourceRef?.verifiedByUser);
   if(slot>=0){const n=Number(state.coreBankAttemptsV6570?.[k]||0);list[slot]={...choices[n%choices.length],options:[...choices[n%choices.length].options]}}
  }
  return priorSession.call(this,list,kind,keys);
