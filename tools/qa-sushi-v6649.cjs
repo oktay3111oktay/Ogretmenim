@@ -14,6 +14,7 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('.sushi-adventure-v6649').innerText(),/JIE’de Sushi Keyfi/);
  assert.equal((await page.locator('.sushi-adventure-v6649').innerText()).includes('🐷'),false);
  assert.equal(await page.locator('.sushi-goal-v6649').count(),2);
+ assert.equal(await page.evaluate(()=>{const shop=document.querySelector('.reward-store-v6600'),groups=[...shop.querySelectorAll('.reward-group-v6600')],adventure=shop.querySelector('.sushi-adventure-v6649');return groups.length>0&&shop.lastElementChild===adventure&&groups.at(-1).nextElementSibling===adventure&&groups.at(-1).textContent.includes('JIE’de Sushi Keyfi')}),true,'Sushi adventure must follow the final family rewards group');
  console.log('PASS approved local illustrations, JIE title, jar and dynamic goals');
  const result=await page.evaluate(()=>{
  const a=window.__DURU_REWARD_STORE_V6600_TEST__,s=a.ensureStore(false).store,h=a.CATALOG.find(x=>x.id==='evde-sushi'),r=a.CATALOG.find(x=>x.id==='restoranda-sushi');
