@@ -48,7 +48,7 @@
     const hadStore = !!(reward[STORE_FIELD] && typeof reward[STORE_FIELD] === 'object');
     let store = reward[STORE_FIELD] && typeof reward[STORE_FIELD] === 'object' ? reward[STORE_FIELD] : {};
     let changed = reward[STORE_FIELD] !== store;
-    store.version = 6600;
+    store.version = 6649;
     store.balance = Math.max(0,Number(store.balance)||0);
     store.inventory = store.inventory && typeof store.inventory === 'object' ? store.inventory : {};
     store.sushiQueue = Array.isArray(store.sushiQueue) ? store.sushiQueue : [];
@@ -226,11 +226,11 @@
    d.correct=d.correct||{};d.courses=d.courses||{};
    const claim=(id,points,label)=>{if(s.claims[id])return;s.claims[id]={points,label,date:nowIso()};earned.push({id,points,label});credit(store,points);store.daily.points=round(store.daily.points+points);addTransaction(store,'sushi-bonus',points,'',label)};
    for(const id of Object.keys(meta.uniqueCorrect||{}))d.correct[id]=true;
-   if(meta.correct>0){d.worked=true;for(const k of active.keys||[]){const c=String(k).slice(0,String(k).lastIndexOf('|'));if(c)d.courses[c]=true}if(!Object.keys(d.courses).length)d.courses[displayCourse(active)]=true}
+   if(meta.correct>0){d.worked=true;if(['normal','extra','school'].includes(active.kind)){const subjects=[...new Set((active.keys||[]).map(k=>String(k).slice(0,String(k).lastIndexOf('|'))).filter(Boolean))];if(subjects.length===1)d.courses[subjects[0]]=true;else if(!subjects.length&&active.qs?.[0]?.c)d.courses[active.qs[0].c]=true}}
    if(Object.keys(d.correct).length>=20)claim('correct:'+day,5,'20 farklı doğru cevap');
    if(Object.keys(d.courses).length>=3)claim('courses:'+day,10,'3 farklı ders');
    if(Object.values(s.days).filter(v=>v.week===week&&v.worked).length>=5)claim('week:'+week,25,'Haftada 5 çalışma günü');
-   if(active.kind==='normal'&&attempt===1&&meta.correct>0)for(const k of active.keys||[])if(!s.newTopics[k])s.newTopics[k]=nowIso();
+   if(active.kind==='normal'&&attempt===1&&meta.correct>0&&active.qs?.length>=10)for(const k of active.keys||[])if(!s.newTopics[k])s.newTopics[k]=nowIso();
    for(let n=1;n<=Math.floor(Object.keys(s.newTopics).length/5);n++)claim('topics:'+n,30,'5 yeni konu tamamlandı');
    if(active.kind==='general'&&active.qs?.length>=10&&Number(active.initial)/active.qs.length>=.9&&meta.correct>0)claim('general:'+week,25,'Genel değerlendirme sınavında %90 başarı');
    return earned;
