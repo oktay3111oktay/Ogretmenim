@@ -27,8 +27,8 @@
     {id:'monopoly',name:'Monopoly',cost:450,group:'Kutu Oyunları',x:50,y:0},
     {id:'patlamis-misir',name:'Patlamış Mısır',cost:200,group:'Özel Aile Ödülleri'},
     {id:'film-gecesi',name:'Ailece Film Gecesi',cost:400,group:'Özel Aile Ödülleri',x:50,y:100},
-    {id:'evde-sushi',name:'Evde Sushi',cost:750,group:'Özel Aile Ödülleri',x:75,y:100,sushi:true,cooldownDays:14},
-    {id:'restoranda-sushi',name:'Restoranda Sushi',cost:1000,group:'Özel Aile Ödülleri',x:100,y:100,sushi:true,cooldownDays:30}
+    {id:'evde-sushi',name:'Evde Sushi',cost:350,firstCost:250,group:'Özel Aile Ödülleri',x:75,y:100,sushi:true,cooldownDays:14},
+    {id:'restoranda-sushi',name:'Restoranda Sushi',cost:600,firstCost:450,group:'Özel Aile Ödülleri',x:100,y:100,sushi:true,cooldownDays:30}
   ];
   const BY_ID = Object.fromEntries(CATALOG.map(item => [item.id,item]));
 
@@ -85,6 +85,11 @@
       store.updatedAt = appliedAt;
       changed = true;
     }
+    if(!store.sushiAdventureV6649||typeof store.sushiAdventureV6649!=='object'){store.sushiAdventureV6649={saved:0,rate:0,claims:{},days:{},newTopics:{},firstUsed:{}};changed=true}
+    const s=store.sushiAdventureV6649;
+    s.saved=Math.max(0,round(s.saved));s.rate=[0,25,50,75,100].includes(Number(s.rate))?Number(s.rate):0;
+    for(const k of ['claims','days','newTopics','firstUsed'])if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={};
+    for(const item of CATALOG.filter(isSushi))if(store.sushiQueue.some(q=>q.rewardId===item.id)||store.transactions.some(q=>q.type==='purchase'&&q.rewardId===item.id)||integer(store.inventory[item.id]))s.firstUsed[item.id]=true;
     CATALOG.forEach(item => { store.inventory[item.id] = integer(store.inventory[item.id]); });
     reward.rights = store.inventory.korebe;
     reward[STORE_FIELD] = store;
@@ -102,6 +107,13 @@
   function bagCount(store) { return CATALOG.reduce((sum,item) => sum + integer(store.inventory[item.id]),0); }
   function isSushi(item) { return !!item?.sushi; }
 
+  function sushiPrice(item,store){return isSushi(item)&&!store.sushiAdventureV6649.firstUsed[item.id]?item.firstCost:item.cost}
+  function sushiFunds(store){return Math.floor(Math.max(0,Number(store.balance)||0)+Math.max(0,Number(store.sushiAdventureV6649.saved)||0))}
+  function sushiSave(rate){const {store}=ensureStore(false);if(![0,25,50,75,100].includes(Number(rate)))return;store.sushiAdventureV6649.rate=Number(rate);addTransaction(store,'sushi-setting',0,'','Sushi kumbarası ayarı');persist();openStore('shop')}
+  function sushiTransfer(amount){const {store}=ensureStore(false),s=store.sushiAdventureV6649,n=Number(amount);if(!Number.isFinite(n)||n===0)return false;
+   if(n>0&&n>availableBalance(store)||n<0&&-n>Math.floor(s.saved))return false;
+   store.balance=round(store.balance-n);s.saved=round(s.saved+n);addTransaction(store,'sushi-transfer',0,'',n>0?'Sushi kumbarasına '+n+' puan':'Kumbaradan cüzdana '+(-n)+' puan');persist();openStore('shop');return true}
+  function earliestSushi(store,item){const used=store.sushiQueue.filter(q=>q.status==='used').map(q=>Date.parse(q.usedAt||'')).filter(Number.isFinite);return used.length?Math.max(...used)+integer(item.cooldownDays)*DAY_MS:0}
   function refreshSushiQueue(store) {
     const now = Date.now();
     store.sushiQueue.forEach(row => {
@@ -112,26 +124,30 @@
     const active = store.sushiQueue.some(row => row.status === 'ready' || row.status === 'waiting');
     if (!active) {
       const next = store.sushiQueue.find(row => row.status === 'queued');
-      if (next) { next.status = 'ready'; next.updatedAt = nowIso(); }
+      if (next) { const when=earliestSushi(store,BY_ID[next.rewardId]);next.status=when>now?'waiting':'ready';next.availableAt=when>now?new Date(when).toISOString():'';next.updatedAt = nowIso(); }
     }
   }
 
   function queueSushi(store,item) {
     refreshSushiQueue(store);
     const active = store.sushiQueue.some(row => ['ready','waiting','queued'].includes(row.status));
-    store.sushiQueue.push({id:`sushi-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,rewardId:item.id,purchasedAt:nowIso(),status:active?'queued':'ready',availableAt:'',updatedAt:nowIso()});
+    const when=earliestSushi(store,item),waiting=!active&&when>Date.now();
+    store.sushiQueue.push({id:`sushi-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,rewardId:item.id,purchasedAt:nowIso(),status:active?'queued':waiting?'waiting':'ready',availableAt:waiting?new Date(when).toISOString():'',updatedAt:nowIso()});
   }
 
   function purchase(itemId) {
     const item = BY_ID[itemId]; if (!item) return false;
-    const {reward,store} = ensureStore(false), balance = availableBalance(store);
-    if (balance < item.cost) { alert(`${item.name} için ${item.cost-balance} puan daha gerekiyor.`); return false; }
-    if (!confirm(`${item.name}, ${item.cost} ödül puanıyla satın alınsın mı?`)) return false;
-    store.balance = round(store.balance - item.cost);
+    const {reward,store} = ensureStore(false), cost=sushiPrice(item,store), balance=isSushi(item)?sushiFunds(store):availableBalance(store);
+    if (balance < cost) { alert(item.name+' için '+(cost-balance)+' puan daha gerekiyor.'); return false; }
+    if (!confirm(item.name+', '+cost+' ödül puanıyla satın alınsın mı?')) return false;
+    const saved=isSushi(item)?Math.min(cost,store.sushiAdventureV6649.saved):0;
+    store.sushiAdventureV6649.saved=round(store.sushiAdventureV6649.saved-saved);
+    store.balance = round(store.balance - (cost-saved));
+    if(isSushi(item))store.sushiAdventureV6649.firstUsed[item.id]=true;
     store.inventory[item.id] = integer(store.inventory[item.id]) + 1;
     if (isSushi(item)) queueSushi(store,item);
     reward.rights = store.inventory.korebe;
-    addTransaction(store,'purchase',-item.cost,item.id,`${item.name} satın alındı`);
+    addTransaction(store,'purchase',-cost,item.id,`${item.name} satın alındı`);
     reward.updatedAt = nowIso(); persist();
     openStore('shop');
     return true;
@@ -193,6 +209,7 @@
     const bonus=testSession._wrongOnlyV651?1:0;
     meta.rawPoints=round((Number(meta.rawPoints)||0)+1+bonus);
     meta.correct=integer(meta.correct)+1;
+    (meta.uniqueCorrect||(meta.uniqueCorrect={}))[questionId(question)]=true;
     meta.bonusCorrect=integer(meta.bonusCorrect)+bonus;
     return true;
   }
@@ -201,6 +218,23 @@
     const n=round(value);return Number.isInteger(n)?String(n):n.toLocaleString('tr-TR',{maximumFractionDigits:2});
   }
 
+  function weekKey(date=new Date()){const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return dayKey(d)}
+  function credit(store,points){const s=store.sushiAdventureV6649,save=round(points*s.rate/100);s.saved=round(s.saved+save);store.balance=round(store.balance+points-save);return save}
+  function collectBonuses(store,active,meta,attempt){
+   const s=store.sushiAdventureV6649,day=dayKey(),week=weekKey(),earned=[];
+   const d=s.days[day]||(s.days[day]={correct:{},courses:{},worked:false,week});
+   d.correct=d.correct||{};d.courses=d.courses||{};
+   const claim=(id,points,label)=>{if(s.claims[id])return;s.claims[id]={points,label,date:nowIso()};earned.push({id,points,label});credit(store,points);store.daily.points=round(store.daily.points+points);addTransaction(store,'sushi-bonus',points,'',label)};
+   for(const id of Object.keys(meta.uniqueCorrect||{}))d.correct[id]=true;
+   if(meta.correct>0){d.worked=true;for(const k of active.keys||[]){const c=String(k).slice(0,String(k).lastIndexOf('|'));if(c)d.courses[c]=true}if(!Object.keys(d.courses).length)d.courses[displayCourse(active)]=true}
+   if(Object.keys(d.correct).length>=20)claim('correct:'+day,5,'20 farklı doğru cevap');
+   if(Object.keys(d.courses).length>=3)claim('courses:'+day,10,'3 farklı ders');
+   if(Object.values(s.days).filter(v=>v.week===week&&v.worked).length>=5)claim('week:'+week,25,'Haftada 5 çalışma günü');
+   if(active.kind==='normal'&&attempt===1&&meta.correct>0)for(const k of active.keys||[])if(!s.newTopics[k])s.newTopics[k]=nowIso();
+   for(let n=1;n<=Math.floor(Object.keys(s.newTopics).length/5);n++)claim('topics:'+n,30,'5 yeni konu tamamlandı');
+   if(active.kind==='general'&&active.qs?.length>=10&&Number(active.initial)/active.qs.length>=.9&&meta.correct>0)claim('general:'+week,25,'Genel değerlendirme sınavında %90 başarı');
+   return earned;
+  }
   function awardFinishedSession(active,beforeRights) {
     if (!active) return null;
     const meta=sessionMeta(active),{reward,store}=ensureStore(false);
@@ -212,15 +246,16 @@
     const threshold=legacy?.thresholdForAttempt?.(attempt)||100;
     const points=round((Number(meta.rawPoints)||0)*100/threshold);
     if(points>0){
-      store.balance=round(store.balance+points);
+      credit(store,points);
       store.daily.points=round((Number(store.daily.points)||0)+points);
       store.daily.correct=integer(store.daily.correct)+integer(meta.correct);
       store.daily.bonusCorrect=integer(store.daily.bonusCorrect)+integer(meta.bonusCorrect);
       store.daily.updatedAt=nowIso();
       addTransaction(store,'earn',points,'',`${displayCourse(active)} · ${formatPoints(points)} puan`);
     }
+    const bonuses=points>0?collectBonuses(store,active,meta,attempt):[];
     reward.updatedAt=nowIso();persist();
-    return {points,balance:store.balance,correct:meta.correct,bonusCorrect:meta.bonusCorrect,attempt,threshold};
+    return {points,balance:store.balance,correct:meta.correct,bonusCorrect:meta.bonusCorrect,attempt,threshold,bonuses,saved:store.sushiAdventureV6649.saved};
   }
 
   function displayCourse(active) {
@@ -234,11 +269,12 @@
     box.classList.toggle('bonus',outcome.bonusCorrect>0);
     if(outcome.points>0)box.innerHTML=`<strong>${outcome.bonusCorrect?'⚡ Bonus ödül puanı!':'🪙 Ödül puanı kazandın!'}</strong><p>${outcome.correct} doğru veya düzeltilmiş soru${outcome.bonusCorrect?` · ${outcome.bonusCorrect} bonus katkı`:''}. Çantanda kullanılabilir <b>${formatPoints(outcome.balance)} puan</b> var.</p>`;
     else box.innerHTML='<strong>🌱 Öğrenmeye devam!</strong><p>Bu oturumda ödül puanı kazandıran doğru veya düzeltilmiş soru bulunmadı.</p>';
+    if(outcome.bonuses?.length)box.insertAdjacentHTML('beforeend','<p>🍣 Sushi macerası bonusu: '+outcome.bonuses.map(b=>esc(b.label)+' +'+b.points).join(' · ')+'</p>');if(outcome.saved>0)box.insertAdjacentHTML('beforeend','<p>Sushi kumbaran: '+formatPoints(outcome.saved)+' puan</p>');
   }
 
   function homeMarkup() {
-    const {store}=ensureStore(false),points=availableBalance(store),progress=Math.min(100,(points%100));
-    return `<div class="reward-home-art-v6600"><img src="${HOME_REWARD_IMAGE}" alt="Ödül sandığını açan neşeli çocuklar"></div><div class="reward-home-copy-v6600"><h2>🎭 Ödüllerim</h2><div class="reward-wallet-v6600"><span>🪙</span><strong>${points}</strong><b>Ödül Puanı</b></div><div class="reward-daily-v6600">Bugünkü katkı: <b>${formatPoints(store.daily.points)}</b></div><div class="reward-home-progress-v6600"><i style="width:${progress}%"></i></div><div class="reward-home-actions-v6600"><button type="button" class="reward-shop-open-v6600" onclick="openRewardStoreV6600('shop')">🛍️ Ödül Mağazası</button><button type="button" onclick="openRewardStoreV6600('bag')">🎒 Çantamda ${bagCount(store)} ödül</button></div></div>`;
+    const {store}=ensureStore(false),points=availableBalance(store),goal=sushiPrice(BY_ID['evde-sushi'],store),progress=Math.min(100,Math.floor(sushiFunds(store)/goal*100));
+    return `<div class="reward-home-art-v6600"><img src="${HOME_REWARD_IMAGE}" alt="Ödül sandığını açan neşeli çocuklar"></div><div class="reward-home-copy-v6600"><h2>🎭 Ödüllerim</h2><div class="reward-wallet-v6600"><span>🪙</span><strong>${points}</strong><b>Ödül Puanı</b></div><div class="reward-daily-v6600">Bugünkü katkı: <b>${formatPoints(store.daily.points)}</b></div><div class="reward-home-progress-v6600"><i style="width:${progress}%"></i></div><p>🍣 Evde Sushi: %${progress} · ${Math.max(0,goal-sushiFunds(store))} puan kaldı · Kumbarada ${formatPoints(store.sushiAdventureV6649.saved)}</p><div class="reward-home-actions-v6600"><button type="button" class="reward-shop-open-v6600" onclick="openRewardStoreV6600('shop')">🛍️ Ödül Mağazası</button><button type="button" onclick="openRewardStoreV6600('bag')">🎒 Çantamda ${bagCount(store)} ödül</button></div></div>`;
   }
 
   function reorderHome(card) {
@@ -257,10 +293,15 @@
   }
 
   function cardMarkup(item,store) {
-    const balance=availableBalance(store),count=integer(store.inventory[item.id]),missing=Math.max(0,item.cost-balance),percent=Math.min(100,Math.round(balance/item.cost*100));
-    return `<article class="reward-shop-card-v6600"><div class="reward-shop-art-v6600">${rewardVisual(item)}<span class="reward-price-v6600">🪙 ${item.cost.toLocaleString('tr-TR')}</span></div><h3>${esc(item.name)}</h3>${count?`<span class="reward-owned-v6600">Çantada ${count}</span>`:''}<div class="reward-item-progress-v6600"><i style="width:${percent}%"></i></div><button type="button" ${missing?'disabled':''} onclick="purchaseRewardV6600('${item.id}')">${missing?`${missing} puan kaldı`:'Satın Al'}</button></article>`;
+    const cost=sushiPrice(item,store),balance=isSushi(item)?sushiFunds(store):availableBalance(store),count=integer(store.inventory[item.id]),missing=Math.max(0,cost-balance),percent=Math.min(100,Math.floor(balance/cost*100)),intro=isSushi(item)&&cost<item.cost;
+    return `<article class="reward-shop-card-v6600"><div class="reward-shop-art-v6600">${rewardVisual(item)}<span class="reward-price-v6600">🪙 ${cost.toLocaleString('tr-TR')}</span></div><h3>${esc(item.name)}</h3>${intro?'<small class="sushi-intro-v6649">İlk ödüle özel! Sonraki: '+item.cost+' puan</small>':''}${count?`<span class="reward-owned-v6600">Çantada ${count}</span>`:''}<div class="reward-item-progress-v6600"><i style="width:${percent}%"></i></div>${isSushi(item)?'<small>'+percent+'% tamamlandı · '+item.cooldownDays+' gün bekleme</small>':''}<button type="button" ${missing?'disabled':''} onclick="purchaseRewardV6600('${item.id}')">${missing?`${missing} puan kaldı`:'Satın Al'}</button></article>`;
   }
-
+  function sushiAdventureMarkup(store){
+   const s=store.sushiAdventureV6649,day=dayKey(),week=weekKey(),d=s.days[day]||{},funds=sushiFunds(store);
+   const goals=CATALOG.filter(isSushi).map(item=>{const cost=sushiPrice(item,store),pct=Math.min(100,Math.floor(funds/cost*100));return `<div class="sushi-goal-v6649"><img src="${REWARD_IMAGE_DIR}/${item.id}.webp" alt=""><div><b>${esc(item.name)}</b><p>${Math.min(funds,cost)} / ${cost} puan · %${pct}</p><div class="reward-item-progress-v6600"><i style="width:${pct}%"></i></div><div class="sushi-steps-v6649">${[1,2,3,4,5].map(n=>'<span class="'+(pct>=n*20?'done':'')+'">'+(pct>=n*20?'✓ ':'')+Math.ceil(cost*n/5)+'</span>').join('')}</div><p>${funds>=cost?'Ödülün hazır!':'Sadece '+(cost-funds)+' puan kaldı!'}</p></div></div>`}).join('');
+   const tasks=[['20 farklı doğru',Object.keys(d.correct||{}).length,20,5,'correct:'+day],['3 farklı ders',Object.keys(d.courses||{}).length,3,10,'courses:'+day],['Haftada 5 gün',Object.values(s.days).filter(v=>v.week===week&&v.worked).length,5,25,'week:'+week],['5 yeni konu',Object.keys(s.newTopics).length%5,5,30,''],['Genel sınavda %90',s.claims['general:'+week]?1:0,1,25,'general:'+week]];
+   return `<section class="sushi-adventure-v6649"><h2>🍣 Sushi Macerası</h2><p>Her küçük adım seni hedefine yaklaştırır!</p>${goals}<div class="sushi-bank-v6649"><h3>🐷 Sushi kumbaram: ${formatPoints(s.saved)} puan</h3><p>Cüzdanındaki ${availableBalance(store)} puandan ayrı biriktir. Kumbaranı yalnızca Sushi için harca; istersen cüzdana geri aktar.</p><label>Yeni kazançlardan kumbaraya <select onchange="sushiSaveV6649(this.value)">${[0,25,50,75,100].map(n=>'<option value="'+n+'" '+(s.rate===n?'selected':'')+'>%'+n+'</option>').join('')}</select></label><div class="sushi-transfer-v6649">${[10,25,50].map(n=>'<button '+(availableBalance(store)<n?'disabled':'')+' onclick="sushiTransferV6649('+n+')">+'+n+' biriktir</button>').join('')}<button ${Math.floor(s.saved)<1?'disabled':''} onclick="sushiTransferV6649(-${Math.floor(s.saved)})">Cüzdana aktar</button></div></div><h3>⭐ Başarı bonusları</h3><div class="sushi-tasks-v6649">${tasks.map(([label,n,target,pts,id])=>'<div><b>'+esc(label)+'</b><span>'+(id&&s.claims[id]?'✓ Kazanıldı':Math.min(n,target)+'/'+target)+' · +'+pts+' puan</span></div>').join('')}</div><small>Günlük hedefler günde bir, haftalık ve genel sınav bonusları haftada bir; yeni konu bonusu her beş farklı ilk tamamlamada verilir. Ara vermek puan kaybettirmez.</small></section>`;
+  }
   function daysRemaining(value) {return Math.max(1,Math.ceil((Date.parse(value||'')-Date.now())/DAY_MS));}
   function queueStatus(row) {
     if(row.status==='ready')return '<span class="reward-ready-v6600">✓ Kullanıma hazır</span>';
@@ -280,7 +321,7 @@
 
   function shopMarkup(store) {
     const groups=[...new Set(CATALOG.map(item=>item.group))];
-    return groups.map(group=>`<section class="reward-group-v6600"><h2>${group==='Hareketli Oyunlar'?'🎮':group==='Saklama ve Bulma'?'🔎':group==='Kutu Oyunları'?'🎲':'👨‍👩‍👧'} ${esc(group)}</h2><div class="reward-grid-v6600">${CATALOG.filter(item=>item.group===group).map(item=>cardMarkup(item,store)).join('')}</div></section>`).join('');
+    return sushiAdventureMarkup(store)+groups.map(group=>`<section class="reward-group-v6600"><h2>${group==='Hareketli Oyunlar'?'🎮':group==='Saklama ve Bulma'?'🔎':group==='Kutu Oyunları'?'🎲':'👨‍👩‍👧'} ${esc(group)}</h2><div class="reward-grid-v6600">${CATALOG.filter(item=>item.group===group).map(item=>cardMarkup(item,store)).join('')}</div></section>`).join('');
   }
 
   function openStore(tab='shop') {
@@ -332,12 +373,14 @@
     .reward-store-v6600{max-width:1120px;margin:auto}.reward-store-head-v6600{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 14px}.reward-store-head-v6600 h1{margin:0}.reward-store-head-v6600 p{margin:5px 0;color:#bcc8da}.reward-store-wallet-v6600{padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#fff7c8,#f4e7ff);color:#6628a9;font-size:22px;box-shadow:0 8px 22px #0003}.reward-store-wallet-v6600 strong{font-size:30px}.reward-tabs-v6600{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}.reward-tabs-v6600 button{background:#5d6d8e;color:#fff}.reward-tabs-v6600 .active{background:linear-gradient(135deg,#d79cff,#8655ee);color:#2e1755;font-weight:900}.reward-group-v6600{margin:15px 0;padding:14px;border:1px solid #7694b844;border-radius:20px;background:#24334a}.reward-group-v6600>h2{margin:0 0 12px;padding:8px 12px;border-radius:13px;background:linear-gradient(90deg,#bff4dc,#dcfff0);color:#183b40;font-size:19px}.reward-grid-v6600{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.reward-shop-card-v6600{position:relative;padding:10px;border-radius:17px;background:linear-gradient(150deg,#fffef0,#f2f7ff);color:#26324a;box-shadow:0 6px 18px #0e182b32}.reward-shop-card-v6600 h3{margin:8px 1px 5px;font-size:17px}.reward-shop-art-v6600{position:relative;height:210px;overflow:hidden;border-radius:14px;background:linear-gradient(#f6ffdf,#ddf7ef)}.reward-art-img-v6600{display:block;width:100%;height:100%;object-fit:contain}.reward-price-v6600{position:absolute;right:7px;bottom:7px;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#7336da,#4d1aa8);color:#fff;font-size:18px;font-weight:950;box-shadow:0 5px 12px #3f227055;border:2px solid #f8dc62}.reward-owned-v6600{position:absolute;left:18px;top:18px;padding:3px 7px;border-radius:99px;background:#d8f9e5;color:#17643a;font-size:11px;font-weight:850;box-shadow:0 3px 8px #173e2944}.reward-item-progress-v6600{height:7px;margin:7px 1px 9px}.reward-shop-card-v6600>button{width:100%;background:linear-gradient(135deg,#a638ec,#6d31d7);color:#fff}.reward-shop-card-v6600>button:disabled{background:#7b879b;color:#e9eef7;opacity:.86}.reward-bag-list-v6600{display:grid;gap:12px}.reward-bag-item-v6600{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:14px;padding:13px;border-radius:18px;background:linear-gradient(135deg,#e5fff1,#f4ecff);color:#26324a;border:1px solid #94d7b899}.reward-bag-item-v6600.waiting,.reward-bag-item-v6600.queued{background:linear-gradient(135deg,#f6f0ff,#fff7df)}.reward-bag-art-v6600{height:105px;overflow:hidden;border-radius:13px}.reward-bag-art-v6600 img{width:100%;height:100%;object-fit:contain}.reward-bag-item-v6600 h3{margin:0 0 5px}.reward-bag-item-v6600 p{margin:0 0 7px}.reward-ready-v6600,.reward-wait-v6600,.reward-queued-v6600{display:inline-block;padding:5px 9px;border-radius:999px;font-weight:850;font-size:13px}.reward-ready-v6600{background:#c8f4d8;color:#17643a}.reward-wait-v6600{background:#ffeaa8;color:#684500}.reward-queued-v6600{background:#e7ddf8;color:#56358d}.reward-empty-v6600{padding:28px;text-align:center;border-radius:18px;background:#ffffff12}.reward-parent-v6600{background:linear-gradient(135deg,#fff9d8,#e9fff3)!important;color:#26324a!important}.reward-parent-head-v6600{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}.reward-parent-head-v6600 h2{margin:0}.reward-parent-head-v6600 strong{font-size:34px;color:#6628a9}
     body.dark .reward-home-v6600 h2,body.dark .reward-home-v6600 b,body.dark .reward-parent-v6600 h2{color:#26324a!important}
     @media(max-width:820px){.reward-grid-v6600{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.reward-home-v6600{grid-template-columns:1fr;gap:6px}.reward-home-art-v6600{min-height:150px}.reward-home-art-v6600 img{max-height:220px}.reward-home-copy-v6600 h2{font-size:27px}.reward-home-actions-v6600{grid-template-columns:1fr}.reward-grid-v6600{gap:8px}.reward-group-v6600{padding:10px}.reward-shop-card-v6600{padding:7px}.reward-shop-art-v6600{height:132px}.reward-price-v6600{font-size:15px;padding:4px 8px}.reward-shop-card-v6600 h3{font-size:14px;min-height:36px}.reward-owned-v6600{left:14px;top:14px}.reward-bag-item-v6600{grid-template-columns:95px 1fr}.reward-bag-item-v6600>button{grid-column:1/-1}.reward-bag-art-v6600{height:82px}.reward-wallet-v6600 strong{font-size:48px}.reward-wallet-v6600 b{font-size:16px}}
+    .sushi-adventure-v6649{padding:18px;margin:14px 0;border:1px solid #f3c1a5;border-radius:20px;background:linear-gradient(135deg,#fff2de,#ffe9ed,#e7fff3);color:#25324b!important}.sushi-adventure-v6649 h2,.sushi-adventure-v6649 h3,.sushi-adventure-v6649 b{color:#25324b!important}.sushi-goal-v6649{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center;border-radius:14px;background:#ffffffa0;padding:10px;margin:10px 0}.sushi-goal-v6649 img{width:100%;max-height:100px;object-fit:contain}.sushi-goal-v6649 p{margin:6px 0}.sushi-steps-v6649{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px}.sushi-steps-v6649 span{padding:4px;border-radius:8px;background:#e8dfe1;text-align:center}.sushi-steps-v6649 .done{background:#c2f1d5;color:#135b39}.sushi-bank-v6649{padding:12px;background:#fff9;border-radius:14px}.sushi-transfer-v6649{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sushi-tasks-v6649{display:grid;gap:5px}.sushi-tasks-v6649>div{display:flex;justify-content:space-between;gap:8px;padding:8px;background:#fff9;border-radius:8px}.sushi-intro-v6649{display:block;color:#176b43;font-weight:800}.sushi-bank-v6649 select{color:#25324b;background:#fff;border-radius:8px;padding:6px}
   `;document.head.appendChild(style);
 
+  window.sushiSaveV6649=sushiSave;window.sushiTransferV6649=sushiTransfer;
   window.openRewardStoreV6600=openStore;
   window.purchaseRewardV6600=purchase;
   window.useRewardV6600=useReward;
-  window.__DURU_REWARD_STORE_V6600_TEST__={CATALOG,ensureStore,purchase,useReward,recordCorrect,awardFinishedSession,refreshSushiQueue,bagCount,availableBalance,decorateHome,decorateParent};
+  window.__DURU_REWARD_STORE_V6600_TEST__={CATALOG,ensureStore,purchase,useReward,recordCorrect,awardFinishedSession,refreshSushiQueue,bagCount,availableBalance,decorateHome,decorateParent,sushiPrice,sushiFunds,sushiTransfer,sushiSave,collectBonuses};
   ensureStore(true);
   if(typeof view!=='undefined'&&view==='home')decorateHome();
   if(typeof view!=='undefined'&&view==='parent')decorateParent();
