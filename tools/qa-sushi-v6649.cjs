@@ -10,6 +10,11 @@ const assert=require('node:assert/strict');
  await page.waitForFunction(()=>window.__DURU_REWARD_STORE_V6600_TEST__?.sushiPrice);
  const initial=await page.evaluate(()=>{const a=window.__DURU_REWARD_STORE_V6600_TEST__,s=a.ensureStore(false).store;s.balance=1000;persist();openRewardStoreV6600('shop');return a.CATALOG.filter(x=>x.sushi).map(x=>a.sushiPrice(x,s))});
  assert.deepEqual(initial,[250,450]);await page.waitForSelector('.sushi-adventure-v6649');
+ await page.waitForFunction(()=>[...document.querySelectorAll('.sushi-goal-v6649 img,.sushi-bank-head-v6650 img')].length===3&&[...document.querySelectorAll('.sushi-goal-v6649 img,.sushi-bank-head-v6650 img')].every(i=>i.complete&&i.naturalWidth>0&&i.src.startsWith('data:image/webp;base64,')));
+ assert.match(await page.locator('.sushi-adventure-v6649').innerText(),/JIE’de Sushi Keyfi/);
+ assert.equal((await page.locator('.sushi-adventure-v6649').innerText()).includes('🐷'),false);
+ assert.equal(await page.locator('.sushi-goal-v6649').count(),2);
+ console.log('PASS approved local illustrations, JIE title, jar and dynamic goals');
  const result=await page.evaluate(()=>{
  const a=window.__DURU_REWARD_STORE_V6600_TEST__,s=a.ensureStore(false).store,h=a.CATALOG.find(x=>x.id==='evde-sushi'),r=a.CATALOG.find(x=>x.id==='restoranda-sushi');
  a.sushiTransfer(50);const transfer=[s.balance,s.sushiAdventureV6649.saved,a.sushiFunds(s)];a.sushiSave(50);
