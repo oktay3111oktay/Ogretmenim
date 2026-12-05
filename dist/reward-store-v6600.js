@@ -99,7 +99,7 @@
   }
 
   const sushiArt=window.__DURU_SUSHI_ART_V6650__||{};
-  function rewardImageSrc(item){return (item.id==='evde-sushi'?sushiArt.home:item.id==='restoranda-sushi'?sushiArt.jie:null)||REWARD_IMAGE_DIR+'/'+item.id+'.webp';}
+  function rewardImageSrc(item){return (item.id==='evde-sushi'?sushiArt.home:item.id==='restoranda-sushi'?sushiArt.jie:null)||REWARD_IMAGE_DIR+'/'+item.id+'.webp'+(item.id==='patlamis-misir'?'?v=6652':'');}
   function rewardVisual(item, compact = false) {
     if (item.image === 'korebe') return `<img class="reward-art-img-v6600" src="${KOREBE_IMAGE}" alt="Körebe oynayan çocuklar">`;
     return `<img class="reward-art-img-v6600 ${compact?'compact':''}" src="${rewardImageSrc(item)}" alt="${esc(item.name)} ödülü">`;
