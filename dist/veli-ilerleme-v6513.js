@@ -53,9 +53,13 @@
   function decorate() {
     removeLegacyCourseDetails();
     const actions = document.querySelector('.teacher-parent-card .teacher-parent-actions');
-    if (!actions || document.getElementById('veli-ilerleme-v6513')) return;
+    if (!actions) return;
+    const existing = document.getElementById('veli-ilerleme-v6513');
+    if (existing && actions.querySelector('#veli-ilerleme-button-v6659')) return;
+    existing?.remove();
     const button = document.createElement('button');
     button.type = 'button';
+    button.id = 'veli-ilerleme-button-v6659';
     button.className = 'pastel-blue';
     button.textContent = '📈 İlerleme';
     button.setAttribute('aria-controls', 'veli-ilerleme-v6513');
@@ -63,14 +67,30 @@
     const panel = document.createElement('section');
     panel.id = 'veli-ilerleme-v6513';
     panel.className = 'card';
+    panel.style.margin = '14px 0 0';
+    panel.style.padding = '12px';
+    panel.style.minWidth = '0';
     panel.hidden = true;
+    const render = () => {
     panel.innerHTML = '<h2>📈 Ders ilerlemesi</h2><ul class="veli-progress-help"><li>Ana oran, Konu Testi ile varsa Okul Testi tamamlanan konuları gösterir.</li><li>Ekstra Testler ilerleme kilidini etkilemez.</li><li>Konu testlerindeki ilerleme ikinci çubukta ayrıca gösterilir.</li><li>Türkçenin önceki MEB metin kayıtları, yeni konu yapısına karıştırılmadan ayrı bir çubukta korunur.</li></ul>' +
       progress().map(row => `<div class="veli-progress-row"><div class="veli-progress-head"><strong>${row.icon} ${escapeHtml(row.name)}</strong><b>${row.percent}% tamamlandı</b></div><div class="veli-progress-track" role="progressbar" aria-label="${escapeHtml(row.name)} tamamlanma oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${row.percent}"><span style="width:${row.percent}%"></span></div>${row.groups?.length ? `<div class="veli-turkish-groups"><strong>Bağımsız Türkçe kaynak dersleri</strong>${row.groups.map(group => `<div class="veli-group-row"><div><span>${escapeHtml(group.name)}</span><b>${group.completed}/${group.count} · %${group.percent}</b></div><div class="veli-progress-track test-progress" role="progressbar" aria-label="${escapeHtml(group.name)} tamamlanma oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${group.percent}"><span style="width:${group.percent}%"></span></div></div>`).join('')}</div>` : ''}<div class="veli-progress-subhead"><span>Konu testleri</span><b>${row.testPercent}%</b></div><div class="veli-progress-track test-progress" role="progressbar" aria-label="${escapeHtml(row.name)} konu testi ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${row.testPercent}"><span style="width:${row.testPercent}%"></span></div>${row.legacyMebTotal ? `<div class="veli-progress-subhead"><span>Önceki MEB metin kayıtları</span><b>${row.legacyMebPercent}%</b></div><div class="veli-progress-track test-progress" role="progressbar" aria-label="${escapeHtml(row.name)} önceki MEB metin ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${row.legacyMebPercent}"><span style="width:${row.legacyMebPercent}%"></span></div>` : ''}<ul class="veli-progress-details"><li>${row.completed}/${row.count} konu tamamen tamamlandı</li><li>${row.testCompleted}/${row.count} konu testi bitti</li><li>${row.schoolCompleted}/${row.schoolRequired} zorunlu Okul Testi tamamlandı</li><li>${row.schoolPending} Okul Testi bekliyor</li><li>${row.gtt} konu için GTT tamamlandı</li><li>${row.newQuestions} yeni kaynak sorusu GTT'de bekliyor</li>${row.legacyMebTotal ? `<li>${row.legacyMebCompleted}/${row.legacyMebTotal} önceki MEB metin kaydı korundu</li>` : ''}</ul></div>`).join('');
+    };
     actions.appendChild(button);
-    actions.closest('.teacher-parent-card').after(panel);
+    // Keep the expanded content directly under its own controls, not behind reward/analysis cards.
+    actions.insertAdjacentElement('afterend', panel);
     button.addEventListener('click', () => {
-      panel.hidden = !panel.hidden;
-      button.setAttribute('aria-expanded', String(!panel.hidden));
+      if (panel.hidden) {
+        try { render(); } catch (error) {
+          console.error('İlerleme özeti:', error);
+          panel.innerHTML = '<h2>📈 Ders ilerlemesi</h2><p>İlerleme özeti şu anda hesaplanamadı. Kayıtların korunuyor.</p>';
+        }
+        panel.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        panel.scrollIntoView({block:'nearest',behavior:'auto'});
+      } else {
+        panel.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+      }
     });
   }
   const before = window.parentView;

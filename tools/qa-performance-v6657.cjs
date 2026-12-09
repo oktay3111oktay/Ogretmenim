@@ -12,5 +12,10 @@ const end=await page.evaluate(()=>{const p=session._performanceV6657;return {pha
 assert.deepEqual(end,{phase:'final',net:6,score:8,points:333,rows:1,first:7,final:8});
 await page.evaluate(()=>{repairQuestion();for(let i=0;i<2;i++){const q=session.pending[0];repairChoose(q.options.indexOf(q.answer))}home();openPerformanceV6657('all')});
 assert.equal(await page.evaluate(()=>state.points),333);assert.equal(await page.evaluate(()=>Object.values(state.performanceV6657)[0].completedAt!=null),true);
-assert.equal(await page.evaluate(()=>document.body.innerText.includes('Paragraf performansı')&&document.body.innerText.includes('Zaman yönetimi')),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);assert.deepEqual(errs,[]);console.log('PASS performance: review, net, final answer, repair, persistence, mobile panel');
+assert.equal(await page.evaluate(()=>document.body.innerText.includes('Paragraf performansı')&&document.body.innerText.includes('Zaman yönetimi')),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);await page.evaluate(()=>parentView());
+const button=page.locator('#veli-ilerleme-button-v6659'),panel=page.locator('#veli-ilerleme-v6513');
+await button.click();assert.equal(await panel.isVisible(),true);assert.ok(await panel.locator('.veli-progress-row').count()>0);assert.equal(await page.evaluate(()=>document.querySelector('.teacher-parent-card .teacher-parent-actions').nextElementSibling.id),'veli-ilerleme-v6513');
+await button.click();assert.equal(await panel.isVisible(),false);
+console.log('PASS parent progress opens under its button and closes');
+assert.deepEqual(errs,[]);console.log('PASS performance: review, net, final answer, repair, persistence, mobile panel');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
