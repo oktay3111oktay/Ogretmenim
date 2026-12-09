@@ -464,8 +464,8 @@ function questionIcon(prompt){
 }
 function startSession(qs,kind,keys){if(state.pendingSession){resumePending();return}session={qs,kind,keys,idx:0,answers:[],phase:'test',pending:[],initial:0,repair:0};question()}
 function question(){view='test';let s=session,q=s.qs[s.idx];app.innerHTML=`<div class="card"><div class="row between"><b>${s.kind==='extra'?'✨ Ekstra test':s.kind==='general'?'🧠 Genel tekrar':s.kind==='repeat'?'📅 Hatırlatma testi':'📝 Konu testi'}</b><b>${s.idx+1}/${s.qs.length}</b></div><div class="progress"><div style="width:${s.idx/s.qs.length*100}%"></div></div><h2>${esc(q.prompt)}</h2>${questionIcon(q.prompt)}${q.options.map((o,i)=>`<button class="answer" id="a${i}" onclick="choose(${i})">${String.fromCharCode(65+i)}) ${esc(o)}</button>`).join('')}<button id="next" class="primary" disabled onclick="nextQuestion()">${s.idx===s.qs.length-1?'Testi bitir':'Sonraki soru →'}</button></div>`}
-let chosenAnswer=null;function choose(i){chosenAnswer=session.qs[session.idx].options[i];document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',i===j));document.getElementById('next').disabled=false}function nextQuestion(){if(chosenAnswer===null)return;session.answers.push(chosenAnswer);chosenAnswer=null;session.idx++;if(session.idx<session.qs.length)question();else initialResult()}
-function initialResult(){let s=session;s.initial=s.qs.filter((q,i)=>q.answer===s.answers[i]).length;s.pending=s.qs.map((q,i)=>({...q,chosen:s.answers[i]})).filter(q=>q.answer!==q.chosen);s.repair=0;state.lastTestScore=Math.round(100*s.initial/s.qs.length);state.homeReaction=null;let points=s.initial*((s.kind==='extra'||s.kind==='school')?2:1);state.points+=points;markDay();s.keys.forEach(k=>{let old=state.scores[k];let pct=Math.round(s.initial/s.qs.length*100);state.scores[k]=old===undefined?pct:Math.round((old+pct)/2)});if(s.kind==='normal'){state.pendingSession={session:s,course,topic};}persist();app.innerHTML=`${compactResultTop()}<div class="card" style="text-align:center">${avatarMarkup(s.initial/s.qs.length>=.85?3:s.initial/s.qs.length>=.6?6:13)}<h1>İlk deneme: %${Math.round(100*s.initial/s.qs.length)}</h1><p>${s.initial} doğru • ${s.pending.length} yanlış • +${points} ⭐</p><p class="muted">Yanlışlar şimdi gösterilecek. İpucu ve çözüm açıklaması isteğe bağlıdır.</p>${s.pending.length?`<button class="primary" onclick="repairQuestion()">${s.pending.length} hatayı düzelt</button>`:`<button class="primary" onclick="finishSession()">%100 tamamla 🎉</button>`}</div>`}
+let chosenAnswer=null;function choose(i){chosenAnswer=session.qs[session.idx].options[i];document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',i===j));document.getElementById('next').disabled=false}function nextQuestion(){if(chosenAnswer===null)return;session.answers.push(chosenAnswer);chosenAnswer=null;session.idx++;if(session.idx<session.qs.length)question();else if(!window.__DURU_PERF_V6657__?.intercept(session))initialResult()}
+function initialResult(){let s=session;s.initial=s.qs.filter((q,i)=>q.answer===s.answers[i]).length;s.pending=s.qs.map((q,i)=>({...q,chosen:s.answers[i]})).filter(q=>q.answer!==q.chosen);s.repair=0;state.lastTestScore=Math.round(100*s.initial/s.qs.length);state.homeReaction=null;let points=(s._performanceV6657?.finalizedAt?(s._rewardPointBlockedV6540?0:window.__DURU_PERF_V6657__.net(s.initial,s.qs.length)):s.initial)*((s.kind==='extra'||s.kind==='school')?2:1);state.points+=points;markDay();s.keys.forEach(k=>{let old=state.scores[k];let pct=Math.round(s.initial/s.qs.length*100);state.scores[k]=old===undefined?pct:Math.round((old+pct)/2)});if(s.kind==='normal'){state.pendingSession={session:s,course,topic};}persist();app.innerHTML=`${compactResultTop()}<div class="card" style="text-align:center">${avatarMarkup(s.initial/s.qs.length>=.85?3:s.initial/s.qs.length>=.6?6:13)}<h1>İlk deneme: %${Math.round(100*s.initial/s.qs.length)}</h1><p>${s.initial} doğru • ${s.pending.length} yanlış • +${points} ⭐</p><p class="muted">Yanlışlar şimdi gösterilecek. İpucu ve çözüm açıklaması isteğe bağlıdır.</p>${s.pending.length?`<button class="primary" onclick="repairQuestion()">${s.pending.length} hatayı düzelt</button>`:`<button class="primary" onclick="finishSession()">%100 tamamla 🎉</button>`}</div>`}
 function helpfulHint(q,level){
  const m=q.prompt.match(/(\d+) kutuda (\d+) kalem/);
  if(m){const a=+m[1],b=+m[2];return level===1?`Her kutuda ${b} kalem var ve toplam ${a} kutu bulunuyor. Eşit grupları sayarken toplama yerine hangi işlemi kullanabilirsin?`:`${a} × ${b} işlemini yapmalısın. ${b>=10?`${b} sayısını ${Math.floor(b/10)*10} ve ${b%10} olarak ayır. Önce ${a} × ${Math.floor(b/10)*10}, sonra ${a} × ${b%10} işlemini yapıp sonuçları topla.`:`${b} sayısını ${Math.max(1,b-2)} + ${Math.min(2,b-1)} olarak ayır. Önce ${a} × ${Math.max(1,b-2)}, sonra ${a} × ${Math.min(2,b-1)} işlemlerini yapıp sonuçları topla.`}`}
@@ -3080,7 +3080,7 @@ repairChoose=function(i){
  const current=String(q.options[i]);
  if(current===String(q.answer)){
   s.pending.shift();s.repair=(s.repair||0)+1;
-  state.points=(state.points||0)+1;
+  state.points=(state.points||0)+(s._performanceV6657?.finalizedAt?0:1);
   if(s.kind==='normal')state.pendingSession={session:s,course,topic};
   persist();
   if(s.pending.length)repairQuestion();else finishSession();
@@ -4608,7 +4608,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     const repairedMismatch = priorCourse && priorCourse !== expectedCourse && COURSE_ALIASES[priorCourse] !== expectedCourse;
     const session = { ...raw.session, qs: questions, keys: sourceKeys };
     session.idx = Math.max(0, Math.min(Number.isInteger(session.idx) ? session.idx : 0, questions.length - 1));
-    session.answers = Array.isArray(session.answers) ? session.answers.map(String).slice(0, session.idx) : [];
+    session.answers = Array.isArray(session.answers) ? session.answers.map(String).slice(0, ['result','repair','finished'].includes(raw.stage)?questions.length:session.idx) : [];
     session.pending = Array.isArray(session.pending)
       ? session.pending.map(q => normalizeQuestionV648(q, expectedCourse, legacyTopic)).filter(Boolean)
       : [];
@@ -5065,6 +5065,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
       if (joined.startsWith(storePath) && currentStore?.recoveryV6630) continue;
       const parent = ensureParent(result, op.path);
       const key = op.path[op.path.length - 1];
+      if (op.type === 'set' && joined === 'appState/performanceV6657') { parent[key]=mergeMaps(parent[key],op.value,(a,b)=>String(b?.updatedAt||'')>=String(a?.updatedAt||'')?clone(b):clone(a));continue; }
       if (op.type === 'delete') delete parent[key];
       if (op.type === 'set') {
         if (joined === 'appState/blindMansBuffRewardsV6530' && currentStore?.recoveryV6630) {
@@ -5233,6 +5234,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
         return clone(l);
       });
     }
+    merged.performanceV6657=mergeMaps(remote.performanceV6657,local.performanceV6657,(a,b)=>String(b?.updatedAt||'')>=String(a?.updatedAt||'')?clone(b):clone(a));
     merged.scores = mergeMaps(remote.scores, local.scores, (r, l) => Math.max(Number(r) || 0, Number(l) || 0));
     for (const field of ['badges', 'days', 'custom']) merged[field] = unionArray(remote[field], local[field]);
     merged.history = mergeMaps(remote.history, local.history, (r, l) => unionArray(r, l));
@@ -6872,7 +6874,9 @@ window.badgeMakeSVG=function drawBadge(d,editable=false){
 <script src="./rewards-v6530.js?v=20261119-6540"></script>
 <script src="./badge-variety-v6620.js?v=20261122-6620"></script>
 <script src="./assets/sushi-art-v6650.js"></script>
-<script src="./reward-store-v6600.js?v=20261205-6652"></script>
+<script src="./reward-store-v6600.js?v=20261209-6657"></script>
 <script src="./resource-library-v6580.js?v=20261205-6648"></script>
 
 <script src="./source-score-audit-v6655.js?v=20261209-6655"></script>
+
+<script src="./performance-v6657.js?v=20261209-6657"></script>

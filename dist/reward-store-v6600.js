@@ -246,6 +246,18 @@
     const key=legacy?.sessionIdentity?.(active)||meta.identity;
     const attempt=integer(reward.completions?.[key])||1;
     const threshold=legacy?.thresholdForAttempt?.(attempt)||100;
+    // New tests: only independent, confirmed answers earn net points. Preserve legacy attempts.
+    const p=active._performanceV6657;
+    if(p?.finalizedAt&&Array.isArray(p.questions)){
+      const all=p.questions,correct=all.filter(q=>q.final===q.answer).length;
+      const eligible=all.filter(q=>q.eligible),good=eligible.filter(q=>q.final===q.answer);
+      const base=correct*10>=all.length*9?good.length:Math.max(0,2*good.length-eligible.length);
+      const multiplier=active._wrongOnlyV651?2:1;
+      meta.rawPoints=active._rewardPointBlockedV6540?0:base*multiplier;
+      meta.correct=active._rewardPointBlockedV6540?0:good.length;
+      meta.bonusCorrect=active._wrongOnlyV651?meta.correct:0;
+      meta.uniqueCorrect=Object.fromEntries(good.map(q=>[q.id,true]));
+    }
     const points=round((Number(meta.rawPoints)||0)*100/threshold);
     if(points>0){
       credit(store,points);
@@ -269,8 +281,8 @@
     let box=card.querySelector('.korebe-earned-v6530');
     if(!box){box=document.createElement('div');box.className='korebe-earned-v6530';const btn=card.querySelector('button.primary:last-child');if(btn)btn.before(box);else card.append(box)}
     box.classList.toggle('bonus',outcome.bonusCorrect>0);
-    if(outcome.points>0)box.innerHTML=`<strong>${outcome.bonusCorrect?'⚡ Bonus ödül puanı!':'🪙 Ödül puanı kazandın!'}</strong><p>${outcome.correct} doğru veya düzeltilmiş soru${outcome.bonusCorrect?` · ${outcome.bonusCorrect} bonus katkı`:''}. Çantanda kullanılabilir <b>${formatPoints(outcome.balance)} puan</b> var.</p>`;
-    else box.innerHTML='<strong>🌱 Öğrenmeye devam!</strong><p>Bu oturumda ödül puanı kazandıran doğru veya düzeltilmiş soru bulunmadı.</p>';
+    if(outcome.points>0)box.innerHTML=`<strong>${outcome.bonusCorrect?'⚡ Bonus ödül puanı!':'🪙 Ödül puanı kazandın!'}</strong><p>${outcome.correct} doğru soru${outcome.bonusCorrect?` · ${outcome.bonusCorrect} bonus katkı`:''}. Çantanda kullanılabilir <b>${formatPoints(outcome.balance)} puan</b> var.</p>`;
+    else box.innerHTML='<strong>🌱 Öğrenmeye devam!</strong><p>Bu oturumda ödül puanı oluşmadı. Öğrenmeye devam edebilirsin.</p>';
     if(outcome.bonuses?.length)box.insertAdjacentHTML('beforeend','<p>🍣 Sushi macerası bonusu: '+outcome.bonuses.map(b=>esc(b.label)+' +'+b.points).join(' · ')+'</p>');if(outcome.saved>0)box.insertAdjacentHTML('beforeend','<p>Sushi kumbaran: '+formatPoints(outcome.saved)+' puan</p>');
   }
 

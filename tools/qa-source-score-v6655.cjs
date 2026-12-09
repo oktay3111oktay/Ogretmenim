@@ -9,4 +9,4 @@ assert.deepEqual(out.keys,['B','A','B']);assert.equal(out.score.oldScore,0);asse
 assert.equal(await page.evaluate(()=>{parentView();return !!document.getElementById('score-audit-v6655')}),true);
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
 assert.deepEqual(errs,[]);console.log('PASS tablet',viewport,'source assets, corrected keys, regrade, preserved points and parent view');await page.close();
-}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+}}finally{await browser.close()}})().then(()=>require('node:child_process').execFileSync(process.execPath,['tools/qa-performance-v6657.cjs'],{stdio:'inherit'})).catch(e=>{console.error(e);process.exitCode=1});
