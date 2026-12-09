@@ -113,6 +113,8 @@
     const legacyRows=schoolRowsV6653(index);
     const removedAt=legacyRows.findIndex(q=>q.deepStartV6653===201&&q.deepNumberV6653===5);
     if(removedAt>=0)legacyRows.splice(removedAt+1,0,{id:'legacy-removed-BTT21-6'});
+    const removedAt24=legacyRows.findIndex(q=>q.deepStartV6653===232&&q.deepNumberV6653===4);
+    if(removedAt24>=0)legacyRows.splice(removedAt24+1,0,{id:'legacy-removed-UDT24-5'});
     const covered=new Set(legacyPartsV6653(legacyRows).flatMap((p,i)=>done[i]?p.map(q=>q.id):[]));
     return selected.length>0&&selected.every(q=>covered.has(q.id));
   }
@@ -251,6 +253,8 @@
   const deepResolverV6653=window.__DURU_TURKISH_DEEP_V6653__;
   function repairActiveSourceV6653(repair){
     const s=session;if(!s||!deepResolverV6653)return null;
+    if(Array.isArray(s.qs))s.qs=s.qs.map(q=>deepResolverV6653.resolve(q));
+    if(Array.isArray(s.pending))s.pending=s.pending.map(q=>deepResolverV6653.resolve(q));
     const q=repair?s.pending?.[0]:s.qs?.[s.idx];
     if(!q)return null;
     if(deepResolverV6653.isInvalid(q)){return q;}
