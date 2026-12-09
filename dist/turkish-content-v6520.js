@@ -267,11 +267,32 @@
     [7,'BTT 21',201,'DADDBD'],[7,'ÜDT 21',202,'BD'],[7,'BTT 22',208,'BCADDD'],[7,'ÜDT 22',209,'BCBA'],[7,'BDS 8',210,'BDBDADBBAA'],
     [8,'BTT 23',221,'ACADA'],[8,'ÜDT 23',222,'BDDC'],[8,'BTT 24',230,'DACCBDBADC'],[8,'ÜDT 24',232,'BAADA'],[8,'BDS 9',234,'AABCCADBBBD']
   ];
-  const visualQuestions = (testNo, pageNo, keys, topicIndex, label = `Test ${testNo}`) => [...keys].map((answer, i) => question(
+  // V6.65.3: official answer key and verified per-question page mapping.
+  const DEEP_KEYS_V6653 = {"14":"ABBCBDDDABDCDCBACB","17":"DDABCDC","19":"CB","23":"BDACBBAAADCB","25":"BCBAAAB","27":"CCDBB","34":"BDDCAADDABCC","36":"DA","37":"AC","38":"CBDADBBCCDDDBCB","45":"ACDBDDBDADCA","47":"CAAD","48":"BC","52":"DABDCBCABADD","54":"BADA","55":"BA","60":"ABCDCBDABCBA","61":"CDBA","63":"AAA","67":"BCADBDACDCAB","69":"BBAB","70":"BD","73":"BCBDDBACACDD","75":"ACBCB","76":"DB","77":"BABBCCAADDADCCCC","85":"CABAABAD","87":"ABC","88":"CDA","92":"BBADDBAD","94":"AB","95":"BBD","99":"CDDCDCAB","101":"ADCC","102":"BCB","105":"CACACDBABCDB","107":"BB","108":"CD","112":"DBADCCAB","114":"DDCD","115":"CB","116":"BBCBCBCC","123":"CDCADCACB","125":"ACBCAABAD","127":"CCCBBCDCAC","129":"BDACCCDDCBD","139":"DBCBDBABADB","141":"DCCA","142":"CABAACBA","147":"ACCCACBACBAA","149":"DC","150":"AD","151":"DBBBABACDAABBBCDB","161":"DCABABBCACAD","163":"AA","164":"BDA","168":"BADCACCBDB","170":"CA","171":"BD","175":"CACBBABCCDAD","177":"CB","178":"BA","179":"DADDCDBCBD","186":"CDADBADBCABC","188":"BBDDA","190":"BBBB","192":"DBCDBDBADAC","199":"CACBDDCACADB","201":"DADDB","202":"BD","206":"DCBCABDBCCBC","208":"BCADDD","209":"BCBA","210":"BDBDADBBAA","219":"ABABDCDCADBD","221":"ACADA","222":"BDDC","228":"DBCDACDCA","230":"DACCBDBADC","232":"BAAD","234":"AABCCADBBBD","238":"CDAAACDBBDCCDACBDACD","244":"AACCCDBCDDBAABBCAADD","250":"AABDDADCBBCCBCADABBC","256":"BDBCADCDACACBCADBDCD"};
+  const DEEP_PAGES_V6653 = {"14":[[14,6],[15,6],[16,6]],"17":[[17,5],[18,2]],"19":[[19,2]],"23":[[23,6],[24,6]],"25":[[25,3],[26,4]],"27":[[27,3],[28,2]],"34":[[34,6],[35,6]],"36":[[36,2]],"37":[[37,2]],"38":[[38,6],[39,6],[40,3]],"45":[[45,6],[46,6]],"47":[[47,4]],"48":[[48,2]],"52":[[52,6],[53,6]],"54":[[54,4]],"55":[[55,2]],"60":[[59,6],[60,6]],"61":[[61,2],[62,2]],"63":[[63,3]],"67":[[67,7],[68,5]],"69":[[69,4]],"70":[[70,2]],"73":[[73,6],[74,6]],"75":[[75,5]],"76":[[76,2]],"77":[[77,4],[78,6],[79,3],[80,3]],"85":[[85,4],[86,4]],"87":[[87,3]],"88":[[88,3]],"92":[[92,4],[93,4]],"94":[[94,2]],"95":[[95,3]]};
+  const deepStartsV6653 = Object.keys(DEEP_KEYS_V6653).map(Number).sort((a,b)=>a-b);
+  const deepPageInfoV6653 = (start, number) => {
+    const verified = DEEP_PAGES_V6653[start];
+    if (verified) {
+      let count=0;
+      const match=verified.find(([p,n]) => (count+=n)>=number);
+      return {page:match?.[0]||start,pages:verified.map(x=>x[0]),verified:!!match};
+    }
+    const next=deepStartsV6653.find(p=>p>start)||262;
+    // Unverified range: let the student select the printed page instead of claiming a guessed match.
+    const first=Math.max(1,start-1),last=Math.min(261,next-1);
+    return {page:start,pages:Array.from({length:last-first+1},(_,i)=>first+i),verified:false};
+  };
+  const visualQuestions = (testNo, pageNo, keys, topicIndex, label = `Test ${testNo}`) => [...(DEEP_KEYS_V6653[pageNo]||keys)].map((answer, i) => {
+    const info=deepPageInfoV6653(pageNo,i+1);
+    return question(
     `${label}, ${i + 1}. soruyu kaynak sayfasından çöz.`, answer, ['A', 'B', 'C', 'D'],
     `Kitapçığın cevap anahtarına göre doğru seçenek ${answer}.`,
-    { id: `DEEP-${pageNo}-${String(label).replace(/\s+/g,'-')}-${i + 1}`, c: 'Türkçe', t: topicIndex, ...sourceMeta(SOURCE.deep, pageNo, `${label} · Soru ${i + 1}`) }
-  ));
+    { id: `DEEP-${pageNo}-${String(label).replace(/\s+/g,'-')}-${i + 1}`, c: 'Türkçe', t: topicIndex,
+      ...sourceMeta(SOURCE.deep, info.page, `${label} · Soru ${i + 1}`),
+      deepStartV6653:pageNo,deepLabelV6653:label,deepNumberV6653:i+1,deepPagesV6653:info.pages,deepPageVerifiedV6653:info.verified }
+    );
+  });
   const deepTopics = deepSections.map((row, topicIndex) => {
     const [id, title, tests, ranges] = row, concepts = deepConcepts[title];
     const topicQuestions = conceptQuestions(concepts.flatMap(([a,b]) => [[a,b,'bu kavramla ilgisizdir','yalnız bir noktalama işaretidir','özel addır'], [`${a} sorusunda ilk adım`, `${b} bilgisini kullanmaktır`, 'rastgele seçenek işaretlemektir', 'metni okumamaktır', 'kanıtı görmezden gelmektir']]));
@@ -446,4 +467,14 @@
   });
 
   window.DURU_TURKISH_V6520 = { version: '6.52.0', SOURCE, schoolTopics, deepTopics, mebThemes, allTopics: [...schoolTopics, ...deepTopics, ...mebThemes], sourceUrl };
+  const deepLookupV6653=new Map(deepTopics.flatMap(t=>t.schoolQuestions).map(q=>[q.prompt,q]));
+  window.__DURU_TURKISH_DEEP_V6653__={keys:DEEP_KEYS_V6653,verified:DEEP_PAGES_V6653,
+    resolve(q){
+      if(!q||!(q.privateSource?.sourceId===SOURCE.deep[0]||String(q.visualUrl||'').includes(SOURCE.deep[0])||String(q.id||'').startsWith('DEEP-')||q.deepStartV6653))return q;
+      const fixed=deepLookupV6653.get(q.prompt);
+      if(!fixed)return q;
+      return {...q,answer:fixed.answer,explain:fixed.explain,visualUrl:fixed.visualUrl,sourceLabel:fixed.sourceLabel,privateSource:{...fixed.privateSource},deepStartV6653:fixed.deepStartV6653,deepLabelV6653:fixed.deepLabelV6653,deepNumberV6653:fixed.deepNumberV6653,deepPagesV6653:[...fixed.deepPagesV6653],deepPageVerifiedV6653:fixed.deepPageVerifiedV6653};
+    },
+    isInvalid(q){return !!q&&q.prompt==='BTT 21, 6. soruyu kaynak sayfasından çöz.'&&(q.privateSource?.sourceId===SOURCE.deep[0]||String(q.id||'').startsWith('DEEP-')||String(q.visualUrl||'').includes(SOURCE.deep[0]));}
+  };
 })();

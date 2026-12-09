@@ -89,24 +89,43 @@
   function item(index) { return curriculum[Number(index)] || null; }
   function topicId(index) { return item(index)?.id || `missing-${index}`; }
   function isDone(index) { return !!progress.completed[topicId(index)]; }
-  function schoolParts(index) {
-    const rows = uniqueQuestions((item(index)?.schoolQuestions || []).map(q => ({ ...clone(q), c: COURSE, t: Number(index) })));
+  const isDeepTopicV6653=index=>item(index)?.group==='İELEV Derin Öğrenme';
+  function legacyPartsV6653(rows){
     if (!rows.length) return [];
-    const count = Math.max(1, Math.floor(rows.length / 10));
-    if (count === 1) return [rows];
-    const parts = [];
-    for (let n = 0; n < count - 1; n += 1) parts.push(rows.slice(n * 10, n * 10 + 10));
-    parts.push(rows.slice((count - 1) * 10));
-    return parts;
+    const count=Math.max(1,Math.floor(rows.length/10));
+    if(count===1)return [rows];
+    const parts=[];for(let n=0;n<count-1;n++)parts.push(rows.slice(n*10,n*10+10));
+    parts.push(rows.slice((count-1)*10));return parts;
   }
-  function schoolComplete(index) {
-    const parts = schoolParts(index), done = progress.schoolDone[topicId(index)] || {};
-    return parts.every((_, n) => !!done[n]);
+  function schoolRowsV6653(index){return uniqueQuestions((item(index)?.schoolQuestions||[]).map(q=>({...clone(q),c:COURSE,t:Number(index)})));}
+  function schoolParts(index) {
+    const rows=schoolRowsV6653(index);
+    if(!isDeepTopicV6653(index))return legacyPartsV6653(rows);
+    const groups=new Map();for(const q of rows){const k=q.deepStartV6653;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q);}
+    return [...groups.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   }
-  function schoolDoneCount(index) {
-    const done = progress.schoolDone[topicId(index)] || {};
-    return schoolParts(index).filter((_, n) => !!done[n]).length;
+  function bookDoneV6653(index,part){
+    const id=topicId(index),done=progress.schoolDone[id]||{};
+    if(!isDeepTopicV6653(index))return !!done[part];
+    const selected=schoolParts(index)[part]||[],start=selected[0]?.deepStartV6653;
+    if(progress.deepSchoolDoneV6653?.[id]?.[start])return true;
+    // Old ten-question groups remain intact. Map only fully covered original tests.
+    const legacyRows=schoolRowsV6653(index);
+    const removedAt=legacyRows.findIndex(q=>q.deepStartV6653===201&&q.deepNumberV6653===5);
+    if(removedAt>=0)legacyRows.splice(removedAt+1,0,{id:'legacy-removed-BTT21-6'});
+    const covered=new Set(legacyPartsV6653(legacyRows).flatMap((p,i)=>done[i]?p.map(q=>q.id):[]));
+    return selected.length>0&&selected.every(q=>covered.has(q.id));
   }
+  function schoolNextIndexV6653(index){
+    const parts=schoolParts(index),id=topicId(index);
+    if(!parts.length)return 0;
+    if(!isDeepTopicV6653(index))return Number(progress.schoolNext[id]||0)%parts.length;
+    const saved=progress.deepSchoolNextV6653?.[id];
+    if(Number.isInteger(saved))return saved%parts.length;
+    const first=parts.findIndex((_,n)=>!bookDoneV6653(index,n));return first<0?0:first;
+  }
+  function schoolComplete(index){return schoolParts(index).every((_,n)=>bookDoneV6653(index,n));}
+  function schoolDoneCount(index){return schoolParts(index).filter((_,n)=>bookDoneV6653(index,n)).length;}
   function fullyDone(index) { return isDone(index) && schoolComplete(index); }
   function groupIndexes(group) {
     return curriculum.map((topic, index) => topic.group === group ? index : -1).filter(index => index >= 0);
@@ -137,7 +156,7 @@
   const status = index => isDone(index) && !schoolComplete(index) ? '🏫 Okul Testi bekliyor' : fullyDone(index) ? '✅ Konu tamamlandı' : !accessible(index) ? '🔒 Kilitli' : progress.started[topicId(index)] ? '📚 Çalışılıyor' : '📖 Öğrenmeye hazır';
   const schoolLabel = index => {
     const parts = schoolParts(index); if (!parts.length) return '';
-    const next = Number(progress.schoolNext[topicId(index)] || 0) % parts.length;
+    const next = schoolNextIndexV6653(index);
     return `🏫 Okul Testi (${parts.length})${schoolComplete(index) ? ` · Sıradaki ${next + 1}` : ` · ${next + 1}. test`}`;
   };
   function courseMarkup() {
@@ -208,21 +227,55 @@
   window.startTurkishSchoolV6520 = function(index) {
     index = Number(index); if (!isDone(index)) return alert('Okul Testi için önce Konu Testini tamamlamalısın.');
     const parts = schoolParts(index); if (!parts.length) return alert('Bu konuda Okul Testi bulunmuyor.');
-    const id = topicId(index), next = Number(progress.schoolNext[id] || 0) % parts.length, rows = prepare(parts[next], index);
+    const id = topicId(index), next = schoolNextIndexV6653(index), rows = prepare(parts[next], index);
     course = COURSE; topic = index; startSession(rows, 'school', [`${COURSE}|${index}`]);
-    if (session) { session._turkishV6520 = { topicId: id, index, kind: 'school', schoolIndex: next, schoolCount: parts.length }; persist(); }
+    if (session) { session._turkishV6520 = { topicId: id, index, kind: 'school', schoolIndex: next, schoolCount: parts.length, deepGroupingV6653:isDeepTopicV6653(index), deepStartV6653:rows[0]?.deepStartV6653 }; persist(); }
   };
 
+  function deepSourceBoxV6653(q){
+    const card=document.querySelector('#app .card'),heading=card?.querySelector('h2');if(!q?.visualUrl||!card||!heading||card.querySelector('.tr-question-source-v6520'))return;
+    const box=document.createElement('div');box.className='tr-question-source-v6520';
+    const pages=Array.isArray(q.deepPagesV6653)?q.deepPagesV6653:[];
+    let page=Number(q.privateSource?.page)||0;
+    const getUrl=p=>pages.length?'assets/school-turkish-deep-v6520-p-'+p+'.webp':q.visualUrl;
+    box.innerHTML='<b></b><p class="muted small"></p><div class="row" data-deep-nav></div><img alt="Kaynak sorusu"><button type="button">Tam sayfayı net aç</button>';
+    const title=box.querySelector('b'),hint=box.querySelector('p'),nav=box.querySelector('[data-deep-nav]'),img=box.querySelector('img'),full=box.querySelector('button');
+    const show=p=>{page=p;title.textContent=pages.length?'📚 Türkçe Derin Öğrenme EÇK.pdf · s. '+p:q.sourceLabel||'Kaynak sayfası';img.src=getUrl(p);img.alt=title.textContent;for(const btn of nav.querySelectorAll('button')){btn.setAttribute('aria-pressed',String(Number(btn.dataset.page)===p));btn.classList.toggle('primary',Number(btn.dataset.page)===p)}};
+    if(pages.length){
+      hint.textContent=(q.deepPageVerifiedV6653?'Doğrulanmış soru: ':'Sayfa eşleştirmesi henüz doğrulanmadı; soru numarasını kaynakta bul: ')+q.deepLabelV6653+' · '+q.deepNumberV6653+'. soru';
+      for(const p of pages){const btn=document.createElement('button');btn.type='button';btn.dataset.page=p;btn.textContent='s. '+p;btn.style.width='auto';btn.onclick=()=>show(p);nav.appendChild(btn)}
+    }else{hint.hidden=true;nav.hidden=true;}
+    full.onclick=()=>openSourcePage(getUrl(page),title.textContent);
+    show(page);heading.after(box);
+  }
+  const deepResolverV6653=window.__DURU_TURKISH_DEEP_V6653__;
+  function repairActiveSourceV6653(repair){
+    const s=session;if(!s||!deepResolverV6653)return null;
+    const q=repair?s.pending?.[0]:s.qs?.[s.idx];
+    if(!q)return null;
+    if(deepResolverV6653.isInvalid(q)){return q;}
+    const fixed=deepResolverV6653.resolve(q);
+    if(repair)s.pending[0]=fixed;else s.qs[s.idx]=fixed;
+    return fixed;
+  }
+  function showInvalidSourceV6653(q){
+    if(!deepResolverV6653?.isInvalid(q))return;
+    const card=document.querySelector('#app .card');if(!card)return;
+    const note=document.createElement('p');note.className='warning';note.textContent='Bu eski sorunun kitapta karşılığı yok. Testten çıkıp yeni, düzeltilmiş testi açın; eski kayıtlar korunur.';card.prepend(note);
+    card.querySelectorAll('.answer,#next').forEach(b=>b.disabled=true);
+  }
   const questionBefore = window.question;
   window.question = question = function() {
-    const result = questionBefore.apply(this, arguments), q = session?.phase === 'test' ? session?.qs?.[session.idx] : session?.pending?.[0];
-    if (!q?.visualUrl || document.querySelector('.tr-question-source-v6520')) return result;
-    const card = document.querySelector('#app .card'), heading = card?.querySelector('h2'); if (!card || !heading) return result;
-    const box = document.createElement('div'); box.className = 'tr-question-source-v6520';
-    box.innerHTML = `<b>📚 ${esc(q.sourceLabel || 'Kaynak sayfası')}</b><img src="${esc(q.visualUrl)}" alt="${esc(q.sourceLabel || 'Kaynak sorusu')}"><button type="button">Tam sayfayı net aç</button>`;
-    box.querySelector('button').onclick = () => openSourcePage(q.visualUrl, q.sourceLabel); heading.after(box); return result;
+    const q=repairActiveSourceV6653(false),result=questionBefore.apply(this,arguments);
+    if(q){deepSourceBoxV6653(q);showInvalidSourceV6653(q);}
+    return result;
   };
-
+  const repairBeforeV6653=window.repairQuestion;
+  window.repairQuestion=repairQuestion=function(){
+    const q=repairActiveSourceV6653(true),result=repairBeforeV6653.apply(this,arguments);
+    if(q){deepSourceBoxV6653(q);showInvalidSourceV6653(q);}
+    return result;
+  };
   const finishBefore = window.finishSession;
   window.finishSession = finishSession = function() {
     const s = session, meta = s?._turkishV6520, ready = !!meta && (!Array.isArray(s.pending) || s.pending.length === 0);
@@ -241,9 +294,17 @@
       progress.history[id].push({ date, score: Math.round((s.initial || 0) / Math.max(1, s.qs.length) * 100) });
     }
     if (meta.kind === 'school') {
-      progress.schoolDone[id] = progress.schoolDone[id] || {};
-      progress.schoolDone[id][meta.schoolIndex] = date;
-      progress.schoolNext[id] = (Number(meta.schoolIndex) + 1) % Number(meta.schoolCount || 1);
+      if(meta.deepGroupingV6653&&Number.isInteger(meta.deepStartV6653)){
+        progress.deepSchoolDoneV6653=progress.deepSchoolDoneV6653||{};
+        progress.deepSchoolDoneV6653[id]=progress.deepSchoolDoneV6653[id]||{};
+        progress.deepSchoolDoneV6653[id][meta.deepStartV6653]=date;
+        progress.deepSchoolNextV6653=progress.deepSchoolNextV6653||{};
+        progress.deepSchoolNextV6653[id]=(Number(meta.schoolIndex)+1)%Number(meta.schoolCount||1);
+      }else{
+        progress.schoolDone[id] = progress.schoolDone[id] || {};
+        progress.schoolDone[id][meta.schoolIndex] = date;
+        progress.schoolNext[id] = (Number(meta.schoolIndex) + 1) % Number(meta.schoolCount || 1);
+      }
     }
     persist(); return result;
   };
