@@ -159,7 +159,12 @@
     return store.sushiQueue.find(row => row.status === 'queued');
   }
 
+  function rewardParentActive() {
+    return !!document.querySelector('#app .teacher-parent-card');
+  }
+
   function useReward(itemId, queueId = '') {
+    if (!rewardParentActive()) return false;
     const item = BY_ID[itemId]; if (!item) return false;
     const {reward,store} = ensureStore(false);
     if (!integer(store.inventory[item.id])) return false;
@@ -182,7 +187,7 @@
     reward.rights = store.inventory.korebe;
     addTransaction(store,'use',0,item.id,`${item.name} kullanıldı`);
     reward.updatedAt=nowIso();persist();
-    if (typeof view !== 'undefined' && view === 'parent') decorateParent(); else openStore('bag');
+    decorateParent();
     return true;
   }
 
@@ -328,8 +333,8 @@
     const regular=CATALOG.filter(item=>!item.sushi&&integer(store.inventory[item.id]));
     const sushi=store.sushiQueue.filter(row=>row.status!=='used');
     if(!regular.length&&!sushi.length)return '<div class="reward-empty-v6600">🎒 Çantan şimdilik boş. Mağazadan ilk ödülünü seçebilirsin!</div>';
-    const regularHtml=regular.map(item=>`<article class="reward-bag-item-v6600"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus({status:'ready'})}</div><button type="button" onclick="useRewardV6600('${item.id}')">Kullanıldı</button></article>`).join('');
-    const sushiHtml=sushi.map(row=>{const item=BY_ID[row.rewardId];return `<article class="reward-bag-item-v6600 sushi ${row.status}"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus(row)}</div>${row.status==='ready'?`<button type="button" onclick="useRewardV6600('${item.id}','${row.id}')">Kullanıldı</button>`:''}</article>`}).join('');
+    const regularHtml=regular.map(item=>`<article class="reward-bag-item-v6600"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus({status:'ready'})}</div>${parentMode?`<button type="button" onclick="useRewardV6600('${item.id}')">Kullanıldı</button>`:''}</article>`).join('');
+    const sushiHtml=sushi.map(row=>{const item=BY_ID[row.rewardId];return `<article class="reward-bag-item-v6600 sushi ${row.status}"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus(row)}</div>${parentMode&&row.status==='ready'?`<button type="button" onclick="useRewardV6600('${item.id}','${row.id}')">Kullanıldı</button>`:''}</article>`}).join('');
     return `<div class="reward-bag-list-v6600">${regularHtml}${sushiHtml}</div>`;
   }
 
@@ -350,6 +355,7 @@
   }
 
   function decorateParent() {
+    if (!rewardParentActive()) return;
     let card=document.getElementById('korebe-parent-v6530');
     const anchor=document.querySelector('.teacher-parent-card')||document.querySelector('#app .card');if(!anchor)return;
     if(!card){card=document.createElement('section');card.id='korebe-parent-v6530';anchor.insertAdjacentElement('afterend',card)}
