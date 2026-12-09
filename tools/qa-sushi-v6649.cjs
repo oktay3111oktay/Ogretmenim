@@ -33,6 +33,14 @@ const assert=require('node:assert/strict');
  assert.deepEqual(result.transfer,[950,50,1000]);assert.deepEqual(result.bonuses,[5,10,25,30]);assert.equal(result.repeated,0);assert.equal(result.savedBefore,85);assert.equal(result.before-result.firstHome,250);assert.equal(result.firstHome-result.firstRestaurant,450);assert.deepEqual(result.prices,[350,600]);assert.equal(result.wait,'waiting');assert.equal(result.days,30);assert.equal(result.points,321);
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__DURU_REWARD_STORE_V6600_TEST__?.sushiPrice);
  assert.deepEqual(await page.evaluate(()=>{const a=window.__DURU_REWARD_STORE_V6600_TEST__,s=a.ensureStore(false).store;return [s.sushiQueue.length,s.sushiAdventureV6649.rate,a.CATALOG.filter(x=>x.sushi).map(x=>a.sushiPrice(x,s))]}),[2,50,[350,600]]);
+ await page.evaluate(()=>{const a=window.__DURU_REWARD_STORE_V6600_TEST__,s=a.ensureStore(false).store;s.inventory.balon=1;persist();openRewardStoreV6600('bag')});
+ const regular=page.locator('.reward-bag-item-v6600:not(.sushi)').filter({hasText:'Balon'});
+ assert.equal(await regular.count(),1);assert.match(await regular.locator('.reward-ready-v6600').innerText(),/Kullanıma hazır/);
+ assert.equal(await regular.getByRole('button',{name:'Kullanıldı'}).count(),1);
+ assert.equal(await page.locator('.reward-bag-item-v6600.sushi .reward-wait-v6600').count(),1);
+ await page.evaluate(()=>parentView());
+ assert.match(await page.locator('.reward-bag-item-v6600:not(.sushi)').filter({hasText:'Balon'}).locator('.reward-ready-v6600').innerText(),/Kullanıma hazır/);
+ console.log('PASS regular rewards show ready status in bag and parent panel; sushi wait preserved');
  assert.deepEqual(errors,[]);console.log('PASS Sushi introductory and regular prices, savings transfer, automatic split, bonus idempotence, queue cooldown, persistence and student points');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

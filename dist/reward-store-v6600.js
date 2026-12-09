@@ -328,7 +328,7 @@
     const regular=CATALOG.filter(item=>!item.sushi&&integer(store.inventory[item.id]));
     const sushi=store.sushiQueue.filter(row=>row.status!=='used');
     if(!regular.length&&!sushi.length)return '<div class="reward-empty-v6600">🎒 Çantan şimdilik boş. Mağazadan ilk ödülünü seçebilirsin!</div>';
-    const regularHtml=regular.map(item=>`<article class="reward-bag-item-v6600"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p></div><button type="button" onclick="useRewardV6600('${item.id}')">Kullanıldı</button></article>`).join('');
+    const regularHtml=regular.map(item=>`<article class="reward-bag-item-v6600"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus({status:'ready'})}</div><button type="button" onclick="useRewardV6600('${item.id}')">Kullanıldı</button></article>`).join('');
     const sushiHtml=sushi.map(row=>{const item=BY_ID[row.rewardId];return `<article class="reward-bag-item-v6600 sushi ${row.status}"><div class="reward-bag-art-v6600">${rewardVisual(item,true)}</div><div><h3>${esc(item.name)}</h3><p>Adet: ${integer(store.inventory[item.id])}</p>${queueStatus(row)}</div>${row.status==='ready'?`<button type="button" onclick="useRewardV6600('${item.id}','${row.id}')">Kullanıldı</button>`:''}</article>`}).join('');
     return `<div class="reward-bag-list-v6600">${regularHtml}${sushiHtml}</div>`;
   }
