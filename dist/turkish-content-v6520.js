@@ -146,7 +146,8 @@
     for(const q of topic.schoolQuestions) {
       let p=q.privateSource.page;
       if(q.prompt.includes('Etekleri zil çalmak'))p=3;
-      if(q.prompt.includes('Söyleyeni bilinmeme'))p=7;
+      if(q.prompt.includes('Söyleyeni bilinmeme'))p=5;
+      if(q.answer.includes('Gözden düşmek')||q.prompt.includes('Gözden düşmek'))p=7;
       if(q.prompt.includes('Koşmak')||q.prompt.includes('bahçede koştu'))p=3;
       if(q.prompt.includes('İsim için doğru'))p=4;
       Object.assign(q,sourceMeta(topic.source,p),{sourceKind:'source-adapted'});
