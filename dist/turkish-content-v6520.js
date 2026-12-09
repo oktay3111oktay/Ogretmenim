@@ -141,6 +141,18 @@
     topic.schoolQuestions = conceptQuestions(topic.concepts, 'Kaynağa göre ')
       .map((q, i) => ({ ...q, id: `T6520-S-${topic.id}-${i}`, ...sourceMeta(topic.source, topic.conceptPages?.[i] || 1) }));
   });
+  // V6.65.5: source-page references are topic practice except exact source questions.
+  for(const topic of schoolTopics) {
+    for(const q of topic.schoolQuestions) {
+      let p=q.privateSource.page;
+      if(q.prompt.includes('Etekleri zil çalmak'))p=3;
+      if(q.prompt.includes('Söyleyeni bilinmeme'))p=7;
+      if(q.prompt.includes('Koşmak')||q.prompt.includes('bahçede koştu'))p=3;
+      if(q.prompt.includes('İsim için doğru'))p=4;
+      Object.assign(q,sourceMeta(topic.source,p),{sourceKind:'source-adapted'});
+      q.sourceLabel += ' · uyarlanmış alıştırma';
+    }
+  }
   const punctuationSource = schoolTopics.find(topic => topic.id === 'ilelev-nokta-virgul');
   if (punctuationSource?.schoolQuestions?.[7]) {
     punctuationSource.schoolQuestions[7].prompt = 'PDF’nin 10. sayfasındaki “Özel isimlerin sonuna NOKTA gelir.” ifadesinin doğru düzeltmesi hangisidir?';

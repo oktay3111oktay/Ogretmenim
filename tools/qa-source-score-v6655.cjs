@@ -1,0 +1,12 @@
+const { chromium }=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{
+for(const viewport of [{width:800,height:1280},{width:1280,height:800}]){
+const page=await browser.newPage({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:2});
+await page.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,badges:[],collection:{},materials:{},migrations:{mathOfficialV67:true}}));});
+const errs=[];page.on('pageerror',e=>errs.push(e.message));await page.goto(process.env.QA_URL||'http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});await page.waitForFunction(()=>!!window.__DURU_SCORE_AUDIT_V6655__);
+const out=await page.evaluate(async()=>{const a=window.__DURU_SCORE_AUDIT_V6655__,fen=window.__DURU_FENOMEN_V6520__.questions,deep=window.DURU_TURKISH_V6520.deepTopics.flatMap(t=>t.schoolQuestions);const q=fen.find(x=>x.id==='FENOMEN-8-3'),old={...q,answer:'C'};const legacy=window.__DURU_V649_TEST__.school('Türkçe',0);const wrong=legacy.find(x=>x.id==='SCHOOL-TR-NEW-0-5');const checked=[...fen,...deep];const urls=[...new Set(checked.map(x=>x.visualUrl))];const missing=[];for(const u of urls){const r=await fetch(u,{method:'HEAD'});if(!r.ok)missing.push(u)}return {keys:[fen.find(x=>x.id==='FENOMEN-7-10').answer,q.answer,fen.find(x=>x.id==='FENOMEN-12-13').answer],score:a.regrade([old],['A']),count:deep.length,missing,points:state.points,invalid:a.regrade([{prompt:'BTT 21, 6. soruyu kaynak sayfasından çöz.',id:'DEEP-201',answer:'A',privateSource:{sourceId:'school-turkish-deep-v6520'}}],['A']),wrongPage:wrong?.privateSource?.page};});
+assert.deepEqual(out.keys,['B','A','B']);assert.equal(out.score.oldScore,0);assert.equal(out.score.score,100);assert.equal(out.invalid.total,0);assert.equal(out.count,640);assert.deepEqual(out.missing,[]);assert.equal(out.points,321);assert.equal(out.wrongPage,8);
+assert.equal(await page.evaluate(()=>{parentView();return !!document.getElementById('score-audit-v6655')}),true);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+assert.deepEqual(errs,[]);console.log('PASS tablet',viewport,'source assets, corrected keys, regrade, preserved points and parent view');await page.close();
+}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

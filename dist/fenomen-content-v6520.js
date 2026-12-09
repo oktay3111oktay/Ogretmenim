@@ -2,12 +2,12 @@
   'use strict';
 
   const definitions = [
-    {topic: 1, sourceId: 'fenomen_2', test: 7, title: 'Eş Uzunlukta Doğru Parçası Çizme', pages: [[1, 6], [2, 11]], answers: 'BADBCDBCDAB'},
-    {topic: 1, sourceId: 'fenomen_2', test: 8, title: 'Temel Geometrik Kavramlar, Çemberler, Dikme ve Eş Doğru Parçaları', pages: [[3, 4], [4, 8]], answers: 'CDCDCACD'},
+    {topic: 1, sourceId: 'fenomen_2', test: 7, title: 'Eş Uzunlukta Doğru Parçası Çizme', pages: [[1, 6], [2, 11]], answers: 'BADBCDBCDBB'},
+    {topic: 1, sourceId: 'fenomen_2', test: 8, title: 'Temel Geometrik Kavramlar, Çemberler, Dikme ve Eş Doğru Parçaları', pages: [[3, 4], [4, 8]], answers: 'BDADCACD'},
     {topic: 2, sourceId: 'fenomen_1', test: 10, title: 'Açı Ölçüsü ve Eş Açılar', pages: [[1, 6], [2, 12]], answers: 'DAACDCCDBDDC'},
     {topic: 2, sourceId: 'fenomen_1', test: 11, title: 'Açı Türleri', pages: [[3, 7], [4, 13]], answers: 'BCCDBDBDCABBD'},
-    {topic: 3, sourceId: 'fenomen_3', test: 12, title: 'Düzlemde İki veya Üç Doğrunun Birbirine Göre Durumları', pages: [[1, 8], [2, 14]], answers: 'DCDDABCCDBDDDC'},
-    {topic: 3, sourceId: 'fenomen_3', test: 13, title: 'Düzlemde İki veya Üç Doğrunun Birbirine Göre Durumları', pages: [[3, 4], [4, 8]], answers: 'DDCDDCDA'},
+    {topic: 3, sourceId: 'fenomen_3', test: 12, title: 'Düzlemde İki veya Üç Doğrunun Birbirine Göre Durumları', pages: [[1, 8], [2, 14]], answers: 'DCDDABCCDBDDBC'},
+    {topic: 3, sourceId: 'fenomen_3', test: 13, title: 'Düzlemde İki veya Üç Doğrunun Birbirine Göre Durumları', pages: [[3, 4], [4, 8]], answers: 'DDCDDCDB'},
     {topic: 3, sourceId: 'fenomen_3', test: 14, title: 'Komşu ve Ters Açılar', pages: [[5, 6], [6, 12]], answers: 'DCDADDDBDCDD'}
   ];
 
