@@ -6,7 +6,7 @@ Geliştirme dalı: `qa/question-quality-20261210`. Üretim değişmedi; gerçek 
 
 - Chromium run 48505253610: 157 konu, 464 oturum, 464 açılış, 0 kritik teknik bulgu; 171 dengesiz oturum, 2 Fen ekstra tekrar vakası.
 - Chromium run 48506830049 (6f16561afff27225f08d9c96c52d06ee4b5953d4): 464/464 açılış; 0 kritik teknik bulgu; 0 tekrar vakası; 6.875 sabit cevap konumu dağılımı bağımsız optimum karşılaştırmasında geçti. Dengesiz oturum 145 (118 okul, 27 normal/ekstra). Orijinal okul testleri ve cevap anahtarları korunur. Kalan 27 oturumun kaynak kökeni ve güvenli alternatif soru seçimi incelenmelidir.
-- 464 oturum testi, oturum açılışı ve ilk cevabın kabulünü ölçer; 464 testin tamamının sonuna kadar çözülmesi anlamına gelmez.
+- İlk 464 oturum testi açılış ve ilk cevabın kabulünü ölçtü; daha sonraki 48509764786 çalışması tüm 464 oturumun doğru yanıtlarla tamamlanmasını ayrıca doğruladı.
 
 ## GTT/GDS uçtan uca — doğrulandı
 
@@ -28,8 +28,8 @@ Commit 38635df57eaf1b301586ad6b52dab2f9e33f667c, run 48508463701: altı sekme, d
 
 Run 48509054095: ödül mağazası ve çanta, yalnız veli ekranından kullanma, iki Sushi ödülünün kuyruğu/beklemesi, yenileme sonrası 400 bakiye ve işlem geçmişi doğrulandı. İlk sıfırlama testi 8 eski alanın temizlenmediğini tespit etti. Commit 0f6da6325b068c75a762a468d77001aef0fc3172 ve run 48509383592: tüm bu alanlar temizleniyor; puan, rozet/tasarım, koleksiyon ve kaynaklar korunuyor; eski kuyruk ve iki yönlü eski cihaz birleşmesi sıfırlanmış veriyi geri getirmiyor. Bu, gerçek Supabase sunucusunda sıfırlama veya geri yükleme testi değildir.
 
-## Yedekleme ve tüm oturumların tam çözümü — çalışıyor
+## Yedekleme ve tüm oturumların tam çözümü — doğrulandı (sentetik)
 
-Run 48509630798, commit 4e52dd2679eac5d73a862802e4fb28c86ce0d3fd: yerel ikili kaynak dosyasıyla yedek JSON ve SHA-256 bütünlüğü; bozuk veri/yanlış boyut/tekrarlanan kaynak/geçersiz öğrenci kaydı reddi. Run 48509764786, commit c8310abcdc9c78bf51873373b8143468feeaab5f: 464 oturumun tüm sorularını doğru cevaplayıp gözden geçirme, sonuç ve arşivli tamamlanma üzerinden test. Sonuçlar henüz alınmadı.
+Run 48509630798, commit 4e52dd2679eac5d73a862802e4fb28c86ce0d3fd: yerel ikili kaynak dosyasıyla yedek JSON ve SHA-256 bütünlüğü; bozuk veri/yanlış boyut/tekrarlanan kaynak/geçersiz öğrenci kaydı reddi. Run 48509764786, commit c8310abcdc9c78bf51873373b8143468feeaab5f: 464 oturumun tüm sorularını doğru cevaplayıp gözden geçirme, sonuç ve arşivli tamamlanma üzerinden test. Her iki çalışma başarıyla tamamlandı. QA_BACKUP_INTEGRITY: valid/exact/badHash/badSize/badDuplicate/badState/sourceKept hepsi true; bir sentetik ikili dosya ve SHA-256 doğrulandı. QA_ALL_TOPICS_COMPLETION: attempted=464, completed=464, failures=[]; QA_ALL_TOPICS_SUMMARY: 464 açılış, 0 kritik bulgu, 0 tekrar, 145 dengesiz oturum. Tam çözüm tüm doğru yanıtlar yolunu doğrular; yanlış cevap düzeltme ve farklı deneme kombinasyonları tüm 464 oturum için sınanmadı. Gerçek öğrenci yedeği veya canlı geri yükleme yapılmadı.
 
 Saatlik ChatGPT otomasyonu kullanıcının isteğiyle durduruldu. GitHub iş akışları devam eder; yeni işlemler yalnızca etkin sohbet çalışmasında yapılır.
