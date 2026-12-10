@@ -38,26 +38,59 @@ const assert=require('node:assert/strict');
   return {title:document.title,bankRows,points:state.points};
  });
  const sessions=[];
- for(const c of ['Matematik','Türkçe','Fen Bilimleri','Sosyal Bilgiler','Almanca','İngilizce','Din Kültürü','Peygamberimizin Hayatı']){
-  for(const kind of ['normal','extra','school']){
-   const row=audit.bankRows.find(r=>r.c===c&&(kind!=='school'||r.school?.length));
-   if(!row){sessions.push({c,kind,status:'no-source'});continue;}
-   // Each case gets a fresh isolated synthetic student. No cloud connection or real backup.
-   await page.reload({waitUntil:'domcontentloaded',timeout:120000});
-   await page.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
-   const result=await page.evaluate(({c,t,kind})=>{
+ // Every topic, both generated test types and every available source-test part.
+ // Fresh reload per topic, then reset the synthetic active attempt between test parts.
+ for(const row of audit.bankRows){
+  if(row.error)continue;
+  await page.reload({waitUntil:'domcontentloaded',timeout:120000});
+  await page.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
+  const results=await page.evaluate(({c,t,schoolCount})=>{
+   const out=[],tr=window.__DURU_TURKISH_V6520_TEST__,api=window.__DURU_V651_TEST__;
+   const clear=()=>{
+    state.unlockAllV651=true;state.done=state.done||{};
+    for(let i=0;i<(topics[c]?.length||0);i++)state.done[c+'|'+i]='2026-12-10T00:00:00Z';
+    if(c==='Türkçe'){
+     const p=state.turkishV6520;
+     p.completed=Object.fromEntries(tr.curriculum.map(x=>[x.id,'2026-12-10T00:00:00Z']));
+    }
+    delete state.pendingSession;state.optionalRetrySessionsV6516={};localStorage.removeItem('duru_teacher_active_test_v617');
+    session=null;chosenAnswer=null;window.__DURU_QA_LAST_BALANCE__=null;
+   };
+   const snapshot=q=>JSON.stringify([q.prompt,q.answer,q.options,q.visualUrl||'',q.privateSource?.sourceId||'']);
+   const cases=[{kind:'normal',part:null},{kind:'extra',part:null},...Array.from({length:schoolCount},(_,part)=>({kind:'school',part}))];
+   for(const {kind,part} of cases){
     try{
-     state.unlockAllV651=true;state.done=state.done||{};
-     for(let i=0;i<=(topics[c]?.length||0);i++)state.done[c+'|'+i]='2026-12-10T00:00:00Z';
-     if(c==='Türkçe'){state.turkishV6520=state.turkishV6520||{};state.turkishV6520.completed=Object.fromEntries(window.__DURU_TURKISH_V6520_TEST__.curriculum.map(x=>[x.id,'2026-12-10T00:00:00Z']));}
-     delete state.pendingSession;state.optionalRetrySessionsV6516={};localStorage.removeItem('duru_teacher_active_test_v617');session=null;
-     if(kind==='school'){if(c==='Türkçe')window.startTurkishSchoolV6520(t);else window.startSchoolTestV6519(c,t,0);}else startQuiz(c,t,kind);
-     const qs=session?.qs||[],counts=[0,0,0,0];let invalid=0;
-     for(const q of qs){const p=q.options.indexOf(q.answer);if(p<0||p>3)invalid++;else counts[p]++;}
-     return {c,t,kind,n:qs.length,counts,invalid,actualKind:session?.kind||null,visible:!!document.querySelector('.answer'),status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1};
-    }catch(e){return {c,t,kind,status:'error',error:String(e)};}
-   },{c,t:row.t,kind});sessions.push(result);
-  }
+     clear();let expected=null;
+     if(kind==='school'){
+      if(c==='Türkçe'){
+       const p=state.turkishV6520,id=tr.curriculum[t].id;
+       p.schoolNext=p.schoolNext||{};p.deepSchoolNextV6653=p.deepSchoolNextV6653||{};
+       p.schoolNext[id]=part;p.deepSchoolNextV6653[id]=part;
+       expected=tr.schoolParts(t)[part];window.startTurkishSchoolV6520(t);
+      }else{
+       expected=api.schoolPartsFromRowsV6520(api.schoolQuestions(c,t))[part];window.startSchoolTestV6519(c,t,part);
+      }
+     }else startQuiz(c,t,kind);
+     const qs=session?.qs||[],counts=[0,0,0,0],seen=new Set();let invalid=0,duplicates=0,wrongTopic=0;
+     for(const q of qs){
+      const pos=q.options?.indexOf(q.answer)??-1;
+      if(!q.prompt||q.options?.length!==4||new Set(q.options).size!==4||q.options.filter(o=>o===q.answer).length!==1||pos<0)invalid++;else counts[pos]++;
+      const key=String(q.prompt).normalize('NFKC').trim()+'|'+(q.visualUrl||'');
+      if(seen.has(key))duplicates++;seen.add(key);
+      if(q.c!==c||Number(q.t)!==t)wrongTopic++;
+     }
+     const sourceMatch=expected?JSON.stringify(qs.map(snapshot))===JSON.stringify(expected.map(snapshot)):null;
+     const eligibleCount=window.__DURU_QA_LAST_BALANCE__?.eligibleCount??0;
+     const visible=!!document.querySelector('.answer');
+     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
+     if(qs.length&&visible){const q=qs[0],pos=q.options.indexOf(q.answer);document.querySelectorAll('.answer')[pos]?.click();result.clickAccepted=chosenAnswer===q.answer&&!document.getElementById('next')?.disabled;}
+     out.push(result);
+    }catch(e){out.push({c,t,kind,part,status:'error',error:String(e)});}
+   }
+   clear();return out;
+  },{c:row.c,t:row.t,schoolCount:row.school?.length||0});
+  sessions.push(...results);
+  console.log('QA_TOPIC '+JSON.stringify({course:row.c,topic:row.t,title:row.title,results:results.map(({balanceAudit,...x})=>x)}));
  }
  const followup=[];
  const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance'];
@@ -102,7 +135,7 @@ const assert=require('node:assert/strict');
  }
  const summary=audit.bankRows.reduce((o,r)=>{const x=o[r.c]??={topics:0,normalQuestions:0,normalInvalid:0,normalDifficulty:{},extraCandidateQuestions:0,schoolQuestions:0,schoolParts:0,keyedSchoolQuestions:0,errors:0};x.topics++;if(r.error){x.errors++;return o;}x.normalQuestions+=r.normal.n;x.normalInvalid+=r.normal.invalid;for(const [k,v] of Object.entries(r.normal.difficulty))x.normalDifficulty[k]=(x.normalDifficulty[k]||0)+v;x.extraCandidateQuestions+=r.extraCandidate.n;for(const p of r.school){x.schoolQuestions+=p.n;x.schoolParts++;x.keyedSchoolQuestions+=p.keyed;}return o;},{});
  console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
- const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
+ const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and first answer clicked; entire tests were not solved here. GTT/GDS and resume use separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
@@ -121,6 +154,11 @@ const assert=require('node:assert/strict');
   if(name==='mixed-gtt')assert.ok(entry.courseSet.length>=2,'mixed GTT lost course coverage');
  }
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
+ const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
+ assert.equal(sessions.length,expectedCount,'topic/part coverage incomplete');
+ const findings=sessions.filter(x=>x.status!=='opened'||!x.visible||!x.clickAccepted||x.invalid||x.wrongTopic||x.actualKind!==x.kind||(x.kind==='school'&&x.sourceMatch!==true)||(x.kind!=='school'&&x.eligibleCount===x.n&&!x.balanced));
+ console.log('QA_ALL_TOPICS_SUMMARY '+JSON.stringify({expectedCount,attempted:sessions.length,opened:sessions.filter(x=>x.status==='opened').length,findings,imbalanced:sessions.filter(x=>!x.balanced).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,counts:x.counts,eligibleCount:x.eligibleCount})),duplicates:sessions.filter(x=>x.duplicates).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,duplicates:x.duplicates}))}));
+ assert.equal(findings.length,0,'all-topic findings require review');
  for(const entry of sessions){
   if(entry.status==='no-source'&&entry.kind==='school')continue;
   assert.ok(entry.status==='opened'&&entry.n>0&&entry.visible,'session not opened: '+entry.c+'/'+entry.kind);
