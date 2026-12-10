@@ -410,3 +410,5 @@ const assert=require('node:assert/strict');
  assert.equal(pedagogyGate.filter(x=>x.status==='fail').length,0,'Pedagogical release blocked: see individual session reasons in report; provisional labels still require content review');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+// Revalidate 459-item authored bank after all German and English topic additions.
