@@ -222,6 +222,7 @@
       rows = [...rows.slice(offset), ...rows.slice(0, offset)].slice(0, 10);
       progress.normalNextV6570[id] = Number(progress.normalNextV6570[id] || 0) + 1;
     }
+    const ped=window.__DURU_PEDAGOGY_V6668__; if(ped)rows=ped.select(c,index,kind,rows,prepare(topicData.topicQuestions||[],index));
     if (rows.length < 5) return alert('Bu test için en az 5 doğrulanmış soru bulunamadı.');
     course = COURSE; topic = index; markStarted(index); startSession(rows, kind, [`${COURSE}|${index}`]);
     if (session) { session._turkishV6520 = { topicId: topicId(index), index, kind }; persist(); }
