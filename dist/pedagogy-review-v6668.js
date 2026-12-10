@@ -65,6 +65,16 @@ function select(c,t,kind,rows,pool,used=[]){
    seen.delete(key(result[i]));result[i]={...q,options:q.options.slice()};seen.add(key(q));
   }
  }
+ // Include at least one reviewed new item where possible even if its level quota is already full.
+ if(!result.some(q=>q.origin==='pedagogy-authored')){
+  const counts=count();
+  const replacement=ranked.find(q=>q.origin==='pedagogy-authored'&&!seen.has(key(q))&&!usedSet.has(q.id)&&result.some(x=>eligible(x)&&(x.difficulty===q.difficulty||!['kolay','orta','zor'].includes(x.difficulty)||(counts[x.difficulty]||0)>preferred[x.difficulty])));
+  if(replacement){
+   let i=result.findIndex(x=>eligible(x)&&x.difficulty===replacement.difficulty);
+   if(i<0)i=result.findIndex(x=>eligible(x)&&(!['kolay','orta','zor'].includes(x.difficulty)||(counts[x.difficulty]||0)>preferred[x.difficulty]));
+   if(i>=0)result[i]={...replacement,options:replacement.options.slice()};
+  }
+ }
  // Progress from easier to harder among generated questions; protected slots stay fixed.
  const order={kolay:0,orta:1,zor:2,etiketsiz:3};
  const ordered=result.filter(eligible).sort((a,b)=>(order[a.difficulty]??3)-(order[b.difficulty]??3));
