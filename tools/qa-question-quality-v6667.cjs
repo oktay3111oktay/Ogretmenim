@@ -48,7 +48,11 @@ const assert=require('node:assert/strict');
     try{
     const normal=c==='Türkçe'?tr.curriculum[t].topicQuestions:lang.content[c]?lang.bank(c,t):rel.content[c]?rel.bank(c,t):core.normalBank(c,t);
     const schools=c==='Türkçe'?tr.schoolParts(t):v651.schoolPartsFromRowsV6520(v651.schoolQuestions(c,t));
-    const extra=v651.extraQuestions(c,t);
+    // The bank probe must not consume a future student's extra-question history.
+    const extraHistoryBefore=JSON.stringify(state.extraQuestionHistoryV651||{});
+    let extra;
+    try{extra=v651.extraQuestions(c,t);}
+    finally{state.extraQuestionHistoryV651=JSON.parse(extraHistoryBefore);persist();}
     bankRows.push({c,t,title:c==='Türkçe'?tr.curriculum[t].title:topics[c][t][0],normal:measure(normal),extraCandidate:measure(extra),school:schools.map(measure)});
     }catch(e){bankRows.push({c,t,error:String(e)});}
    }
