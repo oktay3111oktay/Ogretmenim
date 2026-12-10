@@ -475,7 +475,7 @@ function questionIcon(prompt){
  if(!found)return '';
  return `<div class="question-decoration" role="img" aria-label="Soruyla ilgili dekoratif simge"><span aria-hidden="true">${found[1]}</span></div>`;
 }
-function startSession(qs,kind,keys){if(state.pendingSession){resumePending();return}if(window.__DURU_QA_BALANCE_SESSION__)qs=window.__DURU_QA_BALANCE_SESSION__(qs,kind);session={qs,kind,keys,idx:0,answers:[],phase:'test',pending:[],initial:0,repair:0};question()}
+function startSession(qs,kind,keys){if(state.pendingSession){resumePending();return}if(['normal','extra','general'].includes(kind)&&!window.__DURU_QA_WRONG_REPLAY__&&window.__DURU_PEDAGOGY_V6668__)qs=qs.map(window.__DURU_PEDAGOGY_V6668__.classify);if(window.__DURU_QA_BALANCE_SESSION__)qs=window.__DURU_QA_BALANCE_SESSION__(qs,kind);session={qs,kind,keys,idx:0,answers:[],phase:'test',pending:[],initial:0,repair:0};question()}
 function question(){view='test';let s=session,q=s.qs[s.idx];app.innerHTML=`<div class="card"><div class="row between"><b>${s.kind==='extra'?'✨ Ekstra test':s.kind==='general'?'🧠 Genel tekrar':s.kind==='repeat'?'📅 Hatırlatma testi':'📝 Konu testi'}</b><b>${s.idx+1}/${s.qs.length}</b></div><div class="progress"><div style="width:${s.idx/s.qs.length*100}%"></div></div><h2>${esc(q.prompt)}</h2>${questionIcon(q.prompt)}${q.options.map((o,i)=>`<button class="answer" id="a${i}" onclick="choose(${i})">${String.fromCharCode(65+i)}) ${esc(o)}</button>`).join('')}<button id="next" class="primary" disabled onclick="nextQuestion()">${s.idx===s.qs.length-1?'Testi bitir':'Sonraki soru →'}</button></div>`}
 let chosenAnswer=null;function choose(i){chosenAnswer=session.qs[session.idx].options[i];document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',i===j));document.getElementById('next').disabled=false}function nextQuestion(){if(chosenAnswer===null)return;session.answers.push(chosenAnswer);chosenAnswer=null;session.idx++;if(session.idx<session.qs.length)question();else if(!window.__DURU_PERF_V6657__?.intercept(session))initialResult()}
 function initialResult(){let s=session;s.initial=s.qs.filter((q,i)=>q.answer===s.answers[i]).length;s.pending=s.qs.map((q,i)=>({...q,chosen:s.answers[i]})).filter(q=>q.answer!==q.chosen);s.repair=0;state.lastTestScore=Math.round(100*s.initial/s.qs.length);state.homeReaction=null;let points=(s._performanceV6657?.finalizedAt?(s._rewardPointBlockedV6540?0:window.__DURU_PERF_V6657__.net(s.initial,s.qs.length)):s.initial)*((s.kind==='extra'||s.kind==='school')?2:1);state.points+=points;markDay();s.keys.forEach(k=>{let old=state.scores[k];let pct=Math.round(s.initial/s.qs.length*100);state.scores[k]=old===undefined?pct:Math.round((old+pct)/2)});if(s.kind==='normal'){state.pendingSession={session:s,course,topic};}persist();app.innerHTML=`${compactResultTop()}<div class="card" style="text-align:center">${avatarMarkup(s.initial/s.qs.length>=.85?3:s.initial/s.qs.length>=.6?6:13)}<h1>İlk deneme: %${Math.round(100*s.initial/s.qs.length)}</h1><p>${s.initial} doğru • ${s.pending.length} yanlış • +${points} ⭐</p><p class="muted">Yanlışlar şimdi gösterilecek. İpucu ve çözüm açıklaması isteğe bağlıdır.</p>${s.pending.length?`<button class="primary" onclick="repairQuestion()">${s.pending.length} hatayı düzelt</button>`:`<button class="primary" onclick="finishSession()">%100 tamamla 🎉</button>`}</div>`}
@@ -6427,7 +6427,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     state[field][k]=[...new Set([...old,...list.map(questionId)])].slice(-600);
   }
   function extraQuestions(c,t){
-    const k=stateKey(c,t),all=candidatePool(c,t),normal=new Set(state.normalQuestionHistoryV651[k]||[]),used=new Set(state.extraQuestionHistoryV651[k]||[]);
+    const k=stateKey(c,t),ped=window.__DURU_PEDAGOGY_V6668__,base=candidatePool(c,t),all=ped?ped.enrich(c,t,base):base,normal=new Set(state.normalQuestionHistoryV651[k]||[]),used=new Set(state.extraQuestionHistoryV651[k]||[]);
     const fresh=all.filter(q=>!normal.has(questionId(q))&&!used.has(questionId(q)));
     const unused=all.filter(q=>!used.has(questionId(q))&&!fresh.some(x=>questionId(x)===questionId(q)));
     const attempt=Number(state.requiredExtraV651[k]?.extraAttempts||0),fallback=all.length?all.slice((attempt*10)%all.length).concat(all.slice(0,(attempt*10)%all.length)):[];
@@ -6437,8 +6437,9 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
       if(selected.length>=10||seen.has(id)||seenPrompt.has(promptKey))return;
       seen.add(id);seenPrompt.add(promptKey);selected.push(q);
     });
-    if(selected.length===10){recordQuestionHistory('extraQuestionHistoryV651',c,t,selected);persist()}
-    return selected;
+    const final=ped?ped.select(c,t,'extra',selected,all,[...normal,...used]):selected;
+    if(final.length===10){recordQuestionHistory('extraQuestionHistoryV651',c,t,final);persist()}
+    return final;
   }
 
   function wrongSnapshot(q,chosen,kind,stamp,index){
@@ -6972,3 +6973,5 @@ window.badgeMakeSVG=function drawBadge(d,editable=false){
 <script src="./performance-v6657.js?v=20261210-6666"></script>
 
 <script src="./question-quality-preview-v6667.js?v=20261210-preview"></script>
+<script src="./pedagogy-authored-v6668.js?v=20261210-6668"></script>
+<script src="./pedagogy-review-v6668.js?v=20261210-6668"></script>
