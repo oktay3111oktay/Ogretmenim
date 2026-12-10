@@ -4,7 +4,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-0-H1",
     "c": "Sosyal Bilgiler",
     "t": 0,
-    "prompt": "Ece'nin koro provası 15.00–16.00, kardeşinin doktor randevusu 15.30'dadır. Ece 15.15'te evden ayrılmalıdır. Koro sorumlusu, 15.00'te görevli öğrencilerin kısa bir hazırlık yapmasına ve kaçırılan provanın ertesi gün telafisine izin vermektedir. Hangi plan iki sorumluluğu da karşılar?",
+    "prompt": "Ece'nin koro provası 15.00–16.00, kardeşinin doktor randevusu 15.30'dadır. Ece 15.15'te okuldan ayrılmalıdır. Koro sorumlusu, 15.00'te görevli öğrencilerin kısa bir hazırlık yapmasına ve kaçırılan provanın ertesi gün telafisine izin vermektedir. Hangi plan iki sorumluluğu da karşılar?",
     "answer": "15.00'te hazırlığa katılıp sorumluya haber vererek 15.15'te ayrılmak ve ertesi gün provayı telafi etmek",
     "options": [
       "15.00'te hazırlığa katılıp sorumluya haber vererek 15.15'te ayrılmak ve ertesi gün provayı telafi etmek",
