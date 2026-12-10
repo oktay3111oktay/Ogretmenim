@@ -126,6 +126,7 @@ const assert=require('node:assert/strict');
     const perf=window.__DURU_PERF_V6657__,daily=window.__DURU_DAILY_V6519_TEST__,api=window.__DURU_V651_TEST__;
     const finish=(changeFirst=false)=>{
      const rows=session?.qs||[];if(!rows.length)throw Error('empty session');
+     const before=Number(state.points),blocked=!!session._rewardPointBlockedV6540,multiplier=['extra','school'].includes(session.kind)?2:1;
      for(let i=0;i<rows.length;i++){
       const q=session.qs[session.idx],pos=q.options.indexOf(q.answer),chosen=changeFirst&&i===0?(pos+1)%4:pos;
       document.querySelectorAll('.answer')[chosen].click();document.querySelector('#next').click();
@@ -138,7 +139,7 @@ const assert=require('node:assert/strict');
      }
      document.querySelector('.pf-review button[onclick="perfSubmitV6657()"]').click();
      if(!p.finalizedAt)throw Error('submit not finalized');
-     const result={id:p.id,kind:p.kind,wrongOnly:p.wrongOnly,n:p.questions.length,first:perf.stat(p.questions).c,final:perf.stat(p.questions,'final').c,net:p.net,initial:session.initial,pending:session.pending.length};
+     const result={id:p.id,kind:p.kind,wrongOnly:p.wrongOnly,n:p.questions.length,first:perf.stat(p.questions).c,final:perf.stat(p.questions,'final').c,net:p.net,initial:session.initial,pending:session.pending.length,pointsDelta:Number(state.points)-before,expectedPoints:blocked?0:p.net*multiplier,blocked};
      const complete=document.querySelector('button[onclick="finishSession()"]');
      if(!complete)throw Error('completion action absent');
      complete.click();
@@ -151,7 +152,7 @@ const assert=require('node:assert/strict');
      document.querySelector('button[onclick="startGlobalGTTSelected()"]').click();
      const keys=[...new Set(session.qs.map(q=>q.c+'|'+q.t))].sort();
      const result=finish(true);
-     return {scenario,homeLabel,keys,result,passed:keys.every(k=>!!state.generalPassed[k])};
+     return {scenario,homeLabel,keys,result,passed:keys.every(k=>!!state.generalPassed[k]),pointsAfter:state.points,netCases:Array.from({length:30},(_,i)=>i+1).flatMap(n=>Array.from({length:n+1},(_,c)=>({n,c,actual:perf.net(c,n),expected:c/n>=.9?c:Math.max(0,c-(n-c))}))).every(x=>x.actual===x.expected)};
     }
     if(scenario==='wrong-gtt-finish'){
      state.wrongQuestionLogV651=sample().map(q=>({...q,eventId:q.id,chosen:'yanlış bir',kind:'normal',loggedAt:new Date().toISOString()}));state.wrongLegacyMigratedV651=true;
@@ -195,6 +196,10 @@ const assert=require('node:assert/strict');
    return {scenario,...info(),replayMatches:!['wrong-gtt','daily-wrong'].includes(scenario)?null:(session?.qs?.length===10&&session.qs.every(q=>sample().some(x=>x.c===q.c&&x.t===q.t&&x.prompt===q.prompt&&x.answer===q.answer))),balanceAudit:window.__DURU_QA_LAST_BALANCE__||null};
   },{scenario});
   if(scenario==='resume'&&result.n){await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);const after=await p.evaluate(()=>({options:session?.qs?.map(q=>q.options),ids:session?.qs?.map(q=>q.id),index:session?.idx,selected:chosenAnswer}));result.resumeSame=JSON.stringify(result.options)===JSON.stringify(after.options)&&JSON.stringify(result.ids)===JSON.stringify(after.ids)&&result.index===after.index&&result.selected===after.selected;}
+  if(scenario==='gds-finish'&&result.result?.id){
+   await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
+   result.afterReload=await p.evaluate(({id,keys})=>{const saved=window.__DURU_PERF_V6657__.data().filter(x=>x.id===id);return {records:saved.length,complete:!!saved[0]?.completedAt,net:saved[0]?.net,points:state.points,passed:keys.every(k=>!!state.generalPassed[k])};},{id:result.result.id,keys:result.keys});
+  }
   delete result.options;delete result.ids;followup.push(result);
   }catch(e){followup.push({scenario,error:String(e)});}finally{await ctx.close();}
  }
@@ -224,6 +229,8 @@ const assert=require('node:assert/strict');
  console.log('QA_GTT_GDS_END_TO_END '+JSON.stringify({gds,wg,dg}));
  assert.ok(gds.homeLabel.includes('GDS')&&gds.keys.join(',')==='Fen Bilimleri|0,Matematik|0'&&gds.result.kind==='general'&&gds.result.first===gds.result.n-1&&gds.result.final===gds.result.n&&gds.result.net===gds.result.n&&gds.result.saved&&gds.result.complete&&gds.passed,'GDS completion/review/persistence');
  assert.ok(wg.scoped&&wg.first.saved&&wg.second.saved&&wg.first.storedWrongOnly&&wg.second.storedWrongOnly&&wg.first.storedKind==='repeat'&&wg.second.storedKind==='repeat'&&wg.firstStreak.every(x=>x===1)&&wg.resolved&&wg.otherCount===5,'wrong GTT mastery/analytics classification');
+ assert.ok(gds.netCases&&gds.result.pointsDelta===gds.result.expectedPoints&&wg.first.pointsDelta===wg.first.expectedPoints&&wg.second.pointsDelta===wg.second.expectedPoints,'net score or reward point mismatch');
+ assert.ok(gds.afterReload?.records===1&&gds.afterReload.complete&&gds.afterReload.net===gds.result.net&&gds.afterReload.points===gds.pointsAfter&&gds.afterReload.passed,'GDS persistence or duplicate reward after reload');
  assert.ok(dg.pool===5&&dg.sourceExact&&dg.today&&dg.scoped&&dg.noYesterday,'daily GTT date and course scope');
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
  const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
