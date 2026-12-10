@@ -19,7 +19,13 @@ assert.equal(await page.evaluate(()=>document.body.innerText.includes('Zaman yö
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
 await page.evaluate(()=>parentView());
 assert.equal(await page.locator('#veli-ilerleme-button-v6659').count(),0);
-await page.locator('#analysis-parent-v6663').click();
+assert.equal(await page.locator('#analysis-parent-v6663').count(),0);
+assert.equal(await page.locator('.teacher-parent-card button').filter({hasText:'Analiz Merkezi'}).count(),0);
+await page.evaluate(()=>home());
+assert.equal(await page.locator('#pf-open').count(),1);
+assert.equal(await page.locator('#home-release-v6664').innerText(),'V6.66.4');
+assert.ok(await page.locator('.parent-tool-v6664 .parent-family-icon-v6664').count());
+await page.locator('#pf-open').click();
 const tiles=page.locator('.analysis-tile-v6663');
 assert.equal(await tiles.count(),6);
 const sizes=await tiles.evaluateAll(nodes=>nodes.map(n=>[n.offsetWidth,n.offsetHeight]));
