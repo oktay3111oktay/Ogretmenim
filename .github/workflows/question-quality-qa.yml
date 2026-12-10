@@ -3,6 +3,7 @@ on:
   push:
     branches: ['qa/question-quality-20261210']
     paths:
+      - 'dist/**'
       - 'tools/qa-question-quality-v6667.cjs'
       - '.github/workflows/question-quality-qa.yml'
   workflow_dispatch:
