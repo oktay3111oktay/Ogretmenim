@@ -26326,15 +26326,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-3-4",
     "c": "Sosyal Bilgiler",
     "t": 3,
-    "prompt": "Krokide hastane meydanın batısında, okul meydanın güneyinde. Okuldan hastaneye gidecek kişi önce meydana, sonra hastaneye gidiyor. Yönler sırasıyla nedir?",
-    "answer": "Kuzey, batı",
+    "prompt": "Krokide okul meydanın 2 birim güneyinde, hastane meydanın 3 birim batısındadır. Okuldan meydana giden yol kapalıdır; okuldan 1 birim batıya gidildikten sonra kuzeye ve batıya ilerlenebiliyor. Hastaneye ulaşmak için kalan hareketler ne olmalıdır?",
+    "answer": "2 birim kuzey, 2 birim batı",
     "options": [
-      "Batı, güney",
-      "Doğu, kuzey",
-      "Kuzey, batı",
-      "Güney, doğu"
+      "2 birim kuzey, 2 birim batı",
+      "2 birim kuzey, 3 birim batı",
+      "2 birim güney, 2 birim batı",
+      "3 birim kuzey, 1 birim batı"
     ],
-    "explain": "Okuldan meydana kuzey, meydandan hastaneye batı.",
+    "explain": "İlk batı hareketinden sonra hastaneye ulaşmak için 2 birim kuzey ve 2 birim batı kalır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26342,7 +26342,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-4-1",
@@ -26392,15 +26393,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-4-3",
     "c": "Sosyal Bilgiler",
     "t": 4,
-    "prompt": "Bir nehir çevresinde yapılaşma artmış, toprağın su emebildiği alan azalmıştır. Yağış miktarı benzerken su birikmeleri çoğalmıştır. Hangi önlem bu ilişkiyi hedefler?",
-    "answer": "Geçirgen yüzeyleri ve uygun yeşil alanları artırıp su tahliye düzenini iyileştirmek.",
+    "prompt": "Bir mahallede aynı miktarda yağış alan iki sokaktan A'nın 80 metrekarelik yüzeyinin 60 metrekaresi beton, B'nin 80 metrekarelik yüzeyinin 20 metrekaresi betondur. Tahliye kanalları aynı durumdadır. A'da daha fazla su birikiyor. B'deki geçirgen alan miktarına ulaşmak için A'da hangi değişiklik yapılmalıdır?",
+    "answer": "40 metrekare betonu geçirgen yüzeye dönüştürmek",
     "options": [
-      "Yalnız sokak adlarını değiştirmek.",
-      "Yağmur suyu kanallarını kapatmak.",
-      "Geçirgen yüzeyleri ve uygun yeşil alanları artırıp su tahliye düzenini iyileştirmek.",
-      "Bütün yeşil alanları betonla kaplamak."
+      "20 metrekare betonu geçirgen yüzeye dönüştürmek",
+      "40 metrekare betonu geçirgen yüzeye dönüştürmek",
+      "40 metrekare geçirgen yüzeyi betonla kaplamak",
+      "60 metrekare beton yüzeyi koruyup yalnız tahliye kanallarını genişletmek"
     ],
-    "explain": "Geçirgen yüzey ve tahliye yüzey akışını yönetmeye yardımcı olur.",
+    "explain": "B'de 60 metrekare geçirgen yüzey vardır; A'da 20 metrekare olduğundan 40 metrekare dönüşüm gerekir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26408,7 +26409,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-4-4",
@@ -26458,15 +26460,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-5-2",
     "c": "Sosyal Bilgiler",
     "t": 5,
-    "prompt": "Bir okulun deprem tatbikatı düzenli ancak çıkış yolu dolaplarla daralmış. Diğer okulun çıkış yolu açık ancak tatbikat yapılmamış. Hangi plan iki eksikliği hedefler?",
-    "answer": "İlkinde çıkışları güvenli hale getirmek; ikincisinde uygun tatbikat ve eğitim yapmak.",
+    "prompt": "A okulunda çıkış yollarını güvenli hale getirmek 4, tatbikat düzenlemek 2 bütçe birimi; B okulunda aynı işlemler sırasıyla 3 ve 2 birimdir. A'da tatbikat yapılıyor fakat çıkış dar; B'de çıkış açık fakat tatbikat eksik. Toplam 6 birimle her iki okulun mevcut eksikliği nasıl giderilir?",
+    "answer": "A'da çıkış düzenlemesi, B'de tatbikat yapmak",
     "options": [
-      "İlkinde tatbikatı durdurmak, ikincisinde dolap eklemek.",
-      "Yalnız iki okulun tabelasını değiştirmek.",
-      "İlkinde çıkışları güvenli hale getirmek; ikincisinde uygun tatbikat ve eğitim yapmak.",
-      "İki okulda da çıkışları kapatmak."
+      "A ve B'de tatbikat yapmak",
+      "A'da tatbikat, B'de çıkış düzenlemesi yapmak",
+      "A'da çıkış düzenlemesi, B'de tatbikat yapmak",
+      "Her iki okulda çıkış düzenlemesi yapmak"
     ],
-    "explain": "Fiziksel güvenlik ile hazırlık birbirini tamamlar.",
+    "explain": "A'nın çıkış sorunu 4, B'nin eğitim eksiği 2 birimle giderilir; toplam 6 birimdir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26474,7 +26476,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-5-3",
@@ -26524,15 +26527,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-6-1",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Türkiye'nin kara komşuları kartlara yazılıyor: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye. Bir öğrenci Nahçıvan'ı ayrıca dokuzuncu ülke sayıyor. Hatası nedir?",
-    "answer": "Nahçıvan Azerbaycan'a bağlıdır; toplam 8 kara komşusu vardır.",
+    "prompt": "Bir öğrenci sınır komşuları çizelgesinde Yunanistan, Bulgaristan, Gürcistan, Ermenistan, İran, Irak, Suriye ve Nahçıvan'ı ayrı ülkeler olarak yazmıştır. Azerbaycan satırı yoktur. Nahçıvan'ın Azerbaycan'a bağlı özerk cumhuriyet olduğunu öğrendiğinde çizelgeyi nasıl düzeltmelidir?",
+    "answer": "Nahçıvan satırını Azerbaycan (Nahçıvan) olarak değiştirmeli; toplam 8 olmalı",
     "options": [
-      "Azerbaycan Türkiye'nin kara komşusu değildir.",
-      "Türkiye'nin yalnız altı kara komşusu vardır.",
-      "Nahçıvan Azerbaycan'a bağlıdır; toplam 8 kara komşusu vardır.",
-      "Nahçıvan bağımsız dokuzuncu ülkedir."
+      "Nahçıvan'ı silip Azerbaycan'ı da eklememeli; toplam 7 olmalı",
+      "Nahçıvan satırını koruyup Azerbaycan'ı eklemeli; toplam 9 olmalı",
+      "Nahçıvan satırını Azerbaycan (Nahçıvan) olarak değiştirmeli; toplam 8 olmalı",
+      "Nahçıvan satırını İran ile birleştirmeli; toplam 7 olmalı"
     ],
-    "explain": "Nahçıvan üzerinden Azerbaycan ile kara sınırı vardır.",
+    "explain": "Türkiye Azerbaycan ile Nahçıvan üzerinden komşudur; ülke sayısı sekizdir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26540,21 +26543,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-6-2",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Bir gezi doğudan Gürcistan'a, batıdan Bulgaristan'a ve güneyden Suriye'ye sınır geçişlerini inceleyecek. Hangi eşleştirme doğru yönleri korur?",
-    "answer": "Gürcistan doğu/kuzeydoğu, Bulgaristan batı/kuzeybatı, Suriye güney.",
+    "prompt": "Bir öğrenci gezi raporunda üç sınır geçişi planlıyor: Türkiye'nin kuzeydoğusundaki Gürcistan, kuzeybatısındaki Bulgaristan ve güneyindeki Suriye. Rapordaki sıra önce Avrupa'daki kara komşusu, sonra Karadeniz'in doğu ucuna yakın komşu, son olarak güney komşusu olmalıdır. Doğru sıra hangisidir?",
+    "answer": "Bulgaristan, Gürcistan, Suriye",
     "options": [
-      "Üçü de kuzey komşusudur.",
-      "Gürcistan doğu/kuzeydoğu, Bulgaristan batı/kuzeybatı, Suriye güney.",
-      "Gürcistan batı, Bulgaristan güney, Suriye doğu.",
-      "Gürcistan güney, Bulgaristan doğu, Suriye batı."
+      "Gürcistan, Bulgaristan, Suriye",
+      "Bulgaristan, Gürcistan, Suriye",
+      "Bulgaristan, Suriye, Gürcistan",
+      "Suriye, Gürcistan, Bulgaristan"
     ],
-    "explain": "Komşular harita üzerindeki konumlarıyla eşleştirilir.",
+    "explain": "Bulgaristan ilk, Gürcistan ikinci, Suriye üçüncü koşulu karşılar.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26562,21 +26566,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-6-3",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Bir öğrenci Türkiye'nin denizle ayrılan ülkelerini de kara komşusu listesine ekliyor. Listeyi düzeltmek için hangi ölçüt kullanılmalı?",
-    "answer": "Türkiye ile ortak kara sınırı bulunması.",
+    "prompt": "Bir harita çalışmasında K ülkesiyle ortak kara sınırı, L ülkesiyle yalnız deniz bağlantısı, M ülkesiyle bir özerk bölgesi üzerinden ortak kara sınırı, N ülkesiyle ise yalnız hava ulaşımı vardır. Kara komşuları listesine hangi ülkeler alınmalıdır?",
+    "answer": "K ve M",
     "options": [
-      "Türkiye ile ortak kara sınırı bulunması.",
-      "Türkiye'ye deniz yoluyla ulaşılabilmesi.",
-      "Türkiye'de konuşulan bir dili kullanmaları.",
-      "Aynı kıtada bulunmaları."
+      "K ve M",
+      "K ve L",
+      "L ve M",
+      "M ve N"
     ],
-    "explain": "Kara komşuluğu ortak kara sınırı gerektirir.",
+    "explain": "K ve M ile ortak kara sınırı bulunur; özerk bölge üzerinden sınır da ülkenin kara sınırıdır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26584,21 +26589,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-6-4",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Bir haritada doğu sınırındaki İran ve Ermenistan ile güney sınırındaki Irak işaretli. Türkiye'nin batıdaki iki kara komşusu eksik. Hangi iki ülke eklenmeli?",
-    "answer": "Yunanistan ve Bulgaristan",
+    "prompt": "Bir öğrenci Türkiye'nin sekiz kara komşusundan Gürcistan, Ermenistan, İran, Irak ve Suriye'yi listelemiş. Eksik üç ülkenin ikisi batıda, biri Nahçıvan üzerinden sınır komşusudur. Eksik liste hangisidir?",
+    "answer": "Yunanistan, Bulgaristan, Azerbaycan",
     "options": [
-      "Gürcistan ve İran",
-      "Suriye ve Irak",
-      "Azerbaycan ve Ermenistan",
-      "Yunanistan ve Bulgaristan"
+      "Yunanistan, Bulgaristan, Azerbaycan",
+      "Yunanistan, Romanya, Azerbaycan",
+      "Bulgaristan, Yunanistan, Gürcistan",
+      "Bulgaristan, Azerbaycan, İran"
     ],
-    "explain": "Batıda Yunanistan ve Bulgaristan ile kara sınırı vardır.",
+    "explain": "Batıda Yunanistan ve Bulgaristan, Nahçıvan üzerinden Azerbaycan eksiktir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26606,21 +26612,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-1",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Tarihî bir yapının çatısında sızıntı, duvarlarında ziyaretçi yazıları var. Bütçe iki önleme yeterli. Hangi seçim iki sorunun nedenine yönelir?",
-    "answer": "Uzman denetiminde çatı onarımı ve ziyaretçilerin zarar vermesini önleyici bilgilendirme/koruma.",
+    "prompt": "Tarihî bir yapının çatısında sızıntı ve ziyaretçilerin duvarlara yazı yazması sorunu var. Çatı onarımı 50, geçici sızıntı örtüsü 20, ziyaretçi yönlendirme levhası 15, duvar koruma bariyeri 30 birimdir. Bütçe 65 birimdir. Kalıcı çatı onarımı ile girişte yazı yazılmaması gerektiğini bildiren önlem hangi planda birlikte sağlanır?",
+    "answer": "Çatı onarımı ve yönlendirme levhası",
     "options": [
-      "Yapıya yeni yazı alanları oluşturmak.",
-      "Uzman denetiminde çatı onarımı ve ziyaretçilerin zarar vermesini önleyici bilgilendirme/koruma.",
-      "Yalnız duvarı boyayıp sızıntıyı bırakmak.",
-      "Yalnız ziyaretçi sayısını artırmak."
+      "Geçici örtü ve bariyer",
+      "Çatı onarımı ve yönlendirme levhası",
+      "Çatı onarımı ve bariyer",
+      "Geçici örtü, levha ve bariyer"
     ],
-    "explain": "Fiziksel bozulma ile insan kaynaklı hasar ayrı önlemler gerektirir.",
+    "explain": "50+15=65; kalıcı onarım ve giriş bilgilendirmesi birlikte sağlanır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26628,21 +26635,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-2",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir müze özgün bir eseri ışığa ve dokunmaya karşı korumak istiyor; öğrencilerin eseri öğrenmesi de gerekiyor. Hangi çözüm iki hedefi dengeler?",
-    "answer": "Uygun sergileme koşullarıyla koruyup açıklama ve dokunulabilir kopya kullanmak.",
+    "prompt": "Bir müzede özgün eser ışığa ve dokunmaya duyarlıdır. Öğretmen öğrencilerin hem eserin üzerindeki işaretleri görmesini hem biçimini dokunarak incelemesini istiyor. Hangi sergileme planı iki öğrenme hedefini ve koruma koşulunu karşılar?",
+    "answer": "Özgün eseri uygun düşük ışıkta sergilemek, işaretlerin fotoğrafını ve dokunulabilir kopyasını sunmak",
     "options": [
-      "Uygun sergileme koşullarıyla koruyup açıklama ve dokunulabilir kopya kullanmak.",
-      "Özgün eseri herkesin eline vermek.",
-      "Eseri tamamen erişilemez yapıp bilgi vermemek.",
-      "Eseri parlak ışıkta sürekli açıkta tutmak."
+      "Özgün eseri uygun düşük ışıkta sergilemek, işaretlerin fotoğrafını ve dokunulabilir kopyasını sunmak",
+      "Özgün eseri düşük ışıkta sergileyip yalnız sözlü açıklama yapmak",
+      "Özgün eseri güçlü ışıkta sergileyip dokunulabilir kopya sunmak",
+      "Özgün eseri düşük ışıkta sergileyip öğrencilerin doğrudan dokunmasına izin vermek"
     ],
-    "explain": "Özgün eseri korumak ve eğitim erişimi birlikte planlanabilir.",
+    "explain": "Görsel kayıt işaretleri, kopya biçimi incelemeyi sağlar; özgün eser uygun koşullarda korunur.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26650,21 +26658,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-3",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir öğrenci eski bir yapı hakkında iki farklı yapım tarihi buluyor. Yapının tarihini tanıtacak. Hangi yöntem güvenilirliği artırır?",
-    "answer": "Kaynakların dayandığı belgeleri karşılaştırmak ve belirsizliği belirtmek.",
+    "prompt": "Bir tarihî yapının yapım tarihi için üç kaynak bulunuyor: A kaynağı tarihsiz bir sosyal medya yazısı, B kaynağı yapım kitabesinin okunabilir fotoğrafı, C kaynağı ise yapının sonradan onarıldığı yılı veren belediye kaydıdır. Yapım tarihini belirlemek için hangi yöntem uygundur?",
+    "answer": "B'deki tarihi yapım bilgisi açısından incelemek, C'deki onarım tarihini ayrı tutmak",
     "options": [
-      "En yeni sosyal medya paylaşımını kesin kabul etmek.",
-      "Daha ilginç tarihi seçmek.",
-      "Kaynak göstermeden iki tarihi toplamak.",
-      "Kaynakların dayandığı belgeleri karşılaştırmak ve belirsizliği belirtmek."
+      "A kaynağını seçip C'yi yapım tarihi kabul etmek",
+      "B'deki tarihi yapım bilgisi açısından incelemek, C'deki onarım tarihini ayrı tutmak",
+      "B ve C'deki tarihlerin ortalamasını almak",
+      "C'deki onarım tarihini daha yeni olduğu için yapım tarihi saymak"
     ],
-    "explain": "Tarihî iddialar kaynakların niteliğiyle değerlendirilir.",
+    "explain": "Yapım kitabesi doğrudan kanıt olabilir; onarım tarihi yapım tarihiyle karıştırılmamalıdır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26672,21 +26681,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-4",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir tarihî alanda ziyaretçi sayısı artarken fiziksel yıpranma da artıyor. Belediye erişimi koruyarak hasarı azaltmak istiyor. Hangi plan uygun?",
-    "answer": "Ziyaretçi akışını düzenlemek, hassas alanları korumak ve alternatif bilgi sunmak.",
+    "prompt": "Bir tarihî alanın hassas bölümüne aynı anda en fazla 10 ziyaretçi alınabilir. Her grup 15 dakika kalıyor. Alan 60 dakika açık ve 40 kişi bölümü görmek istiyor. Hangi plan koruma sınırını aşmadan tüm ziyaretçileri kabul eder?",
+    "answer": "10 kişilik dört grup, 15'er dakika",
     "options": [
-      "Sınırsız ziyaretçi ve dokunma izni vermek.",
-      "Yalnız alanın adını değiştirmek.",
-      "Ziyaretçi akışını düzenlemek, hassas alanları korumak ve alternatif bilgi sunmak.",
-      "Bütün koruma kurallarını kaldırmak."
+      "20 kişilik iki grup, 15'er dakika",
+      "10 kişilik dört grup, 15'er dakika",
+      "8 kişilik dört grup, 15'er dakika",
+      "10 kişilik dört grup, 20'şer dakika"
     ],
-    "explain": "Ziyaret ve koruma dengesi planlı erişimle sağlanır.",
+    "explain": "Dört grup toplam 40 kişi ve 60 dakika eder; anlık kapasite aşılmaz.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26694,7 +26704,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-8-1",
@@ -26744,15 +26755,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-8-3",
     "c": "Sosyal Bilgiler",
     "t": 8,
-    "prompt": "Kazı alanında evler birbirine yakın, ortak depo ve su erişim düzeni var. Hangi çıkarım bu üç kanıta dayanabilir?",
-    "answer": "Yerleşik toplulukta ortak ihtiyaçlar için planlama ve iş birliği yapılmış olabilir.",
+    "prompt": "Bir kazıda birbirine yakın evler, birden çok evin erişebildiği ortak depo ve su kanalı bulunmuştur. Yakındaki başka bir kazıda yalnız ayrı depolar bulunmuştur. Hangi yorum bu karşılaştırmayı kanıtların sınırını aşmadan açıklar?",
+    "answer": "İlk yerleşimde ortak kaynak yönetimi olasılığı daha güçlüdür; ikinci yerleşimde iş birliği olmadığı kesin değildir.",
     "options": [
-      "Bütün insanların aynı mesleğe sahip olduğu kesinleşmiştir.",
-      "Depo ve su düzeni sadece savaş kanıtıdır.",
-      "Yerleşik toplulukta ortak ihtiyaçlar için planlama ve iş birliği yapılmış olabilir.",
-      "Yerleşimde hiç insan yaşamamıştır."
+      "İlk yerleşimde ortak kaynak yönetimi olasılığı daha güçlüdür; ikinci yerleşimde iş birliği olmadığı kesin değildir.",
+      "İlk yerleşimde her evin aynı miktarda yiyeceği olduğu kanıtlanmıştır.",
+      "İkinci yerleşimde ortak depo bulunmadığı için su kullanımı yoktur.",
+      "İki yerleşimde kaynak yönetiminin aynı olduğu kesinleşmiştir."
     ],
-    "explain": "Ortak yapı ve kaynaklar toplumsal düzen hakkında ipucu sağlar.",
+    "explain": "Ortak altyapı iş birliği olasılığını destekler; başka kanıtların yokluğu kesin bir yokluk göstermez.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26760,7 +26771,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-8-4",
@@ -26810,15 +26822,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-9-2",
     "c": "Sosyal Bilgiler",
     "t": 9,
-    "prompt": "Bir tablette tahıl miktarı, diğerinde borç kaydı, üçüncüde bir satış anlaşması yazılıdır. Yazının hangi ortak işlevi ortaya çıkar?",
-    "answer": "Ekonomik işlemleri kaydetmek ve izlenebilir kılmak.",
+    "prompt": "Üç tablette sırasıyla tahıl teslim miktarı, borcun geri ödeme tarihi ve satışta anlaşılan bedel yazılıdır. Bir dördüncü tablette yalnız kralın adı vardır. Hangi üç kayıt, yazının ekonomik yükümlülükleri izleme işlevini doğrudan destekler?",
+    "answer": "Birinci, ikinci ve üçüncü",
     "options": [
-      "Sadece savaş tarihlerini göstermek.",
-      "Yiyecek üretimini fiziksel olarak gerçekleştirmek.",
-      "Ekonomik işlemleri kaydetmek ve izlenebilir kılmak.",
-      "Yalnız sanatsal süsleme yapmak."
+      "Birinci, ikinci ve üçüncü",
+      "Birinci, ikinci ve dördüncü",
+      "İkinci, üçüncü ve dördüncü",
+      "Birinci, üçüncü ve dördüncü"
     ],
-    "explain": "Yazılı kayıt miktar ve anlaşmaların saklanmasına yarar.",
+    "explain": "Teslim, borç ve satış kayıtları ekonomik işlemleri izlemeye yarar; kralın adı tek başına bu işlevi göstermez.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26826,7 +26838,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-9-3",
@@ -26898,15 +26911,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-10-2",
     "c": "Sosyal Bilgiler",
     "t": 10,
-    "prompt": "Adaylardan biri iki dakika, diğeri beş dakika konuşabiliyor. Oylar gizli ve sonuçlar açık sayılıyor. Hangi düzenleme gerekir?",
-    "answer": "Gizli oy ve açık sayımı koruyup adaylara eşit konuşma süresi vermek.",
+    "prompt": "Seçimde A adayı 5, B adayı 2 dakika konuşuyor. Gizli oy ve açık sayım uygulanıyor. Yeni tur için toplam konuşma süresi 8 dakika, her adaya en az 3 dakika ayrılması gerekiyor. Hangi düzen hem mevcut doğru uygulamaları hem eşitliği korur?",
+    "answer": "Her adaya 4 dakika; gizli oy ve açık sayım",
     "options": [
-      "Yalnız daha uzun konuşan adayı seçmek.",
-      "Gizli oy ve açık sayımı koruyup adaylara eşit konuşma süresi vermek.",
-      "Oyları açık hale getirip süre farkını korumak.",
-      "Sonuçları saymadan ilan etmek."
+      "A'ya 5, B'ye 3 dakika; gizli oy ve açık sayım",
+      "Her adaya 4 dakika; açık oy ve açık sayım",
+      "Her adaya 4 dakika; gizli oy ve açık sayım",
+      "Her adaya 4 dakika; gizli oy ve gizli sayım"
     ],
-    "explain": "Adil süreç farklı demokratik koşulları birlikte sağlamalıdır.",
+    "explain": "Eşit süre, gizli oy ve açık sayım birlikte korunur.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26914,7 +26927,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-10-3",
@@ -26942,15 +26956,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-10-4",
     "c": "Sosyal Bilgiler",
     "t": 10,
-    "prompt": "Sınıf temsilcisi seçiminde bir aday kazanmış, fakat oy sayısı duyurulmamış. Bir öğrenci sonuç hakkında soru soruyor. Hangi adım güveni güçlendirir?",
-    "answer": "Kişilerin gizli oyunu açıklamadan toplam sayımları ve süreci şeffaf biçimde paylaşmak.",
+    "prompt": "Bir sınıfta 28 geçerli oy kullanılmıştır. A adayına 15, B'ye 9, C'ye 4 oy verildiği sayım tutanağında yazıyor. Bir öğrenci sonucun açıklanmasını ister. Hangi duyuru hem sayımı denetlenebilir kılar hem oy gizliliğini korur?",
+    "answer": "A:15, B:9, C:4; toplam 28 geçerli oy olduğunu açıklamak",
     "options": [
-      "Her öğrencinin kime oy verdiğini açıklamak.",
-      "Sayımı tamamen gizli tutmak.",
-      "Soru soran öğrencinin oy hakkını kaldırmak.",
-      "Kişilerin gizli oyunu açıklamadan toplam sayımları ve süreci şeffaf biçimde paylaşmak."
+      "Yalnız A'nın kazandığını duyurmak",
+      "A:15, B:9, C:4; toplam 28 geçerli oy olduğunu açıklamak",
+      "Her öğrencinin adını ve oyunu listelemek",
+      "A:15, B:9; C'nin oylarını açıklamamak"
     ],
-    "explain": "Gizli oy ve şeffaf sayım birbirini tamamlar.",
+    "explain": "Adayların toplam oyları ve geçerli oy sayısı açıklanır; kişisel tercihler gizli kalır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26958,7 +26972,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-11-1",
@@ -27052,15 +27067,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-12-1",
     "c": "Sosyal Bilgiler",
     "t": 12,
-    "prompt": "Kütüphanede 15 kitap, 15 öğrenci var. Bir öğrenci üç kitap almak istiyor, diğerleri henüz almamış. Hangi kural eşit yararlanmayı ve sorumluluğu korur?",
-    "answer": "Önce herkese bir kitap, artan varsa ek kitap; zamanında iade kuralı.",
+    "prompt": "Kütüphanede 15 kitap ve 15 öğrenci vardır. İlk beş öğrenci ikişer kitap isterken diğer on öğrenci birer kitap istiyor. Pazartesi tüm öğrencilerin en az bir kitap alması zorunludur. Perşembe 5 kitap dönecektir. Hangi plan eşit erişimi ve ek kitap isteğini karşılar?",
+    "answer": "Herkese bir kitap verip perşembe dönen beş kitabı ek kitap isteyenlere sırayla vermek",
     "options": [
-      "Önce herkese bir kitap, artan varsa ek kitap; zamanında iade kuralı.",
-      "İlk öğrenciye istediği kadar kitap, kalanlara hiç kitap yok.",
-      "İade süresini tamamen kaldırmak.",
-      "Yalnız en yüksek not alanlara kitap vermek."
+      "İlk beş öğrenciye ikişer kitap verip diğerlerine beş kitap dağıtmak",
+      "Herkese bir kitap verip perşembe dönen beş kitabı ek kitap isteyenlere sırayla vermek",
+      "Perşembe için beş kitap ayırıp pazartesi on öğrenciye kitap vermek",
+      "İlk beş öğrenciye öncelik verip iade tarihini kaldırmak"
     ],
-    "explain": "Sınırlı kaynağa eşit erişim ve iade sorumluluğu dengelenir.",
+    "explain": "Pazartesi 15 öğrenciye birer kitap ulaşır, perşembe dönen beş kitapla ek istekler karşılanabilir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27068,7 +27083,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-12-2",
@@ -27096,15 +27112,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-12-3",
     "c": "Sosyal Bilgiler",
     "t": 12,
-    "prompt": "Okul bahçesinde tüm öğrencilerin oyun hakkı var. Bir grup sahayı tüm teneffüs boyunca kullanıyor ve başkalarını almıyor. Hangi çözüm en adil?",
-    "answer": "Ortak kullanım süresi ve dönüşümlü oyun planı oluşturmak.",
+    "prompt": "Okul bahçesindeki tek saha iki grup tarafından kullanılacaktır. Teneffüs 20 dakika, grup değişimi 2 dakika sürer. Her gruba eşit oyun süresi verilecek ve saha boş beklemeyecektir. Hangi plan uygundur?",
+    "answer": "İki gruba 9'ar dakika, arada 2 dakika değişim",
     "options": [
-      "Diğer öğrencilerin oyun hakkını kaldırmak.",
-      "Bahçeyi herkese kalıcı kapatmak.",
-      "Ortak kullanım süresi ve dönüşümlü oyun planı oluşturmak.",
-      "Sahayı yalnız en kalabalık gruba vermek."
+      "İki gruba 10'ar dakika",
+      "Bir gruba 10, diğerine 8 dakika",
+      "İki gruba 9'ar dakika, arada 2 dakika değişim",
+      "İki gruba 8'er dakika, arada 2 dakika değişim"
     ],
-    "explain": "Ortak kaynaklar eşit ve düzenli paylaşılmalıdır.",
+    "explain": "9+2+9=20 dakika; süreler eşit ve saha planlı kullanılır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27112,7 +27128,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-12-4",
@@ -27140,15 +27157,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-13-1",
     "c": "Sosyal Bilgiler",
     "t": 13,
-    "prompt": "Bir mahallede yol çukuru, su borusu arızası ve okulun kırık kapısı var. Hangi başvuru dağılımı uygun?",
-    "answer": "İlgili belediye yol birimi, su idaresi ve okul yönetimi.",
+    "prompt": "Bir mahallede yol çukuru, su borusu arızası ve okul kapısı sorunu var. Belediyenin yol birimi yollardan, su idaresi şebekeden, okul yönetimi okulun bakımından sorumludur. Bir öğrenci yol ve su sorununu belediye yol birimine, kapıyı okul yönetimine bildirmiş. Başvuruların doğru kurumlara ulaşması için hangi düzeltme yeterlidir?",
+    "answer": "Su borusu başvurusunu su idaresine aktarmak",
     "options": [
-      "Okul yönetimi, elektrik şirketi, müze.",
-      "Su idaresi, okul yönetimi, otobüs işletmesi.",
-      "Üç sorun için yalnız okul kantini.",
-      "İlgili belediye yol birimi, su idaresi ve okul yönetimi."
+      "Yol başvurusunu su idaresine aktarmak",
+      "Kapı başvurusunu belediyeye aktarmak",
+      "Üç başvuruyu da okul yönetimine aktarmak",
+      "Su borusu başvurusunu su idaresine aktarmak"
     ],
-    "explain": "Sorunlar hizmetin sorumlu kurumuna yönlendirilir.",
+    "explain": "Yol ve okul başvuruları doğru yerde; yalnız su şebekesi arızası yanlış yönlendirilmiştir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27156,7 +27173,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-13-2",
