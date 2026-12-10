@@ -52,7 +52,18 @@ function select(c,t,kind,rows,pool,used=[]){
  const result=rows.map(classify);
  const preferred=kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
  const count=()=>result.reduce((o,q)=>{if(q.difficulty in o)o[q.difficulty]++;return o;},{kolay:0,orta:0,zor:0});
- const candidates=enrich(c,t,pool).filter(q=>eligible(q)&&quality.valid(q));
+ // Extra practice may draw unseen generated questions from the same topic's normal bank.
+ // Neither the original source-test bank nor fixed slots of an already selected test are modified.
+ let candidateRows=pool||[];
+ if(kind==='extra'&&['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c)){
+  const normalBank=root.__DURU_CORE_V6570__?.normalBank?.(c,t)||[];
+  candidateRows=[...candidateRows,...normalBank];
+ }
+ const candidateKeys=new Set();
+ const candidates=enrich(c,t,candidateRows).filter(q=>{
+  if(!eligible(q)||!quality.valid(q)||candidateKeys.has(key(q)))return false;
+  candidateKeys.add(key(q));return true;
+ });
  const usedSet=new Set(used);
  const wasUsed=q=>usedSet.has(q.id)||usedSet.has(q._v651id)||usedSet.has(root.__DURU_V651_TEST__?.questionId?.(q));
  const ranked=candidates.sort((a,b)=>Number(wasUsed(a))-Number(wasUsed(b))||Number(b.origin==='pedagogy-authored')-Number(a.origin==='pedagogy-authored'));
