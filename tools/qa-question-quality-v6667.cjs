@@ -61,6 +61,12 @@ const assert=require('node:assert/strict');
  });
  // Independently verify fixed-key optimization against exhaustive allocations.
  const proto=require('./question-quality-draft-v6667.cjs');
+ const safeWords={prompt:'İki bilgiyi birlikte değerlendir.',options:['Aile desteği ve sorumluluk','Bile olsa doğru davranmak','Esenlik dileği','Sakin biçimde düşünmek'],answer:'Aile desteği ve sorumluluk',_qaGeneratedV6667:true};
+ assert.equal(proto.protectedQuestion(safeWords),false,'Turkish lexical false positive');
+ for(const ref of ['A ve B','A) ile C)','B şıkkı','Yukarıdaki seçenekler'])assert.equal(proto.protectedQuestion({...safeWords,options:[ref,...safeWords.options.slice(1)]}),true,'explicit option reference must remain locked: '+ref);
+ assert.equal(proto.protectedQuestion({...safeWords,answerKeyUploaded:true}),true,'uploaded answer key must remain locked');
+ console.log('QA_UNICODE_OPTION_LOCK_OK');
+
  for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(let c=0;c<=4;c++)for(let d=0;d<=4;d++)for(let n=0;n<=10;n++){
   const fixed=[a,b,c,d],opts=['A','B','C','D'];
   const locked=fixed.flatMap((count,pos)=>Array.from({length:count},(_,j)=>({prompt:'Fixed '+pos+' '+j,answer:opts[pos],options:opts.slice(),fixedAnswerKey:true})));
