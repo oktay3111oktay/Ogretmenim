@@ -14336,15 +14336,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6669-MAT-3-orta-93",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 52°. Komşu bütünler açı kaç derecedir?",
-    "answer": "128",
+    "prompt": "Kesişen iki doğrunun küçük açısı 52°'dir. Büyük açı yanlışlıkla 138° ölçülmüştür. Ölçüm kaç derece düzeltilmelidir?",
+    "answer": "10° azaltılmalı",
     "options": [
-      "128",
-      "52",
-      "38",
-      "232"
+      "10° azaltılmalı",
+      "10° artırılmalı",
+      "52° azaltılmalı",
+      "38° artırılmalı"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Büyük açı 180−52=128° olmalıdır; 138−128=10°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14352,21 +14352,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-94",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 52°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "76",
+    "prompt": "Kesişen iki doğrunun küçük açısı 52°'dir. Büyük açının açıortayı çizildiğinde oluşan iki eş açıdan biri küçük açıdan kaç derece büyüktür?",
+    "answer": "12°",
     "options": [
-      "128",
-      "52",
-      "38",
-      "76"
+      "12°",
+      "24°",
+      "38°",
+      "76°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Büyük açı 128°, yarısı 64°; 64−52=12°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14374,7 +14375,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-kolay-95",
@@ -14388,7 +14390,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Üçgen",
       "Dörtgen"
     ],
-    "explain": "Çokgen adı kenar sayısına göre belirlenir.",
+    "explain": "Çokgenin adı kenar sayısına bağlıdır: Üçgen.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14396,7 +14398,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-96",
@@ -14410,7 +14413,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "5",
       "7"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Beşgenin beş köşesi vardır; 5×2=10 etiket gerekir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14418,7 +14421,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-97",
@@ -14432,7 +14436,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "5",
       "7"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "Köşegen iki parçanın da kenarıdır. Toplam 7+2=9, diğer parça 9−3=6 kenarlıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14440,7 +14444,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-kolay-98",
@@ -14454,7 +14459,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Altıgen",
       "Dörtgen"
     ],
-    "explain": "Çokgen adı kenar sayısına göre belirlenir.",
+    "explain": "Çokgenin adı kenar sayısına bağlıdır: Dörtgen.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14462,21 +14467,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-99",
     "c": "Matematik",
     "t": 4,
-    "prompt": "6 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "12",
+    "prompt": "Altıgen biçiminde bir çerçevenin her köşesine iki, her kenarının ortasına bir işaret konuluyor. Toplam kaç işaret vardır?",
+    "answer": "18",
     "options": [
-      "8",
-      "36",
       "12",
-      "6"
+      "18",
+      "24",
+      "8"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Altı köşeye 12, altı kenara 6 işaret konur; toplam 18.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14484,21 +14490,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-100",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 8 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 4 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "6",
+    "prompt": "Dışbükey sekizgenin bir köşegeni iki çokgen oluşturuyor. İki parçanın kenar sayıları eşitse her biri kaç kenarlıdır?",
+    "answer": "5",
     "options": [
-      "7",
-      "6",
       "4",
-      "5"
+      "5",
+      "6",
+      "8"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "Köşegen iki parçada da kenar olduğundan toplam 8+2=10; her biri 5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14506,7 +14513,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-kolay-101",
@@ -14520,7 +14528,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Dörtgen",
       "Altıgen"
     ],
-    "explain": "Çokgen adı kenar sayısına göre belirlenir.",
+    "explain": "Çokgenin adı kenar sayısına bağlıdır: Beşgen.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14528,21 +14536,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-102",
     "c": "Matematik",
     "t": 4,
-    "prompt": "7 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "14",
+    "prompt": "Yedigen bir kartonun bir köşesi, o köşeye komşu iki kenarın iç noktalarını birleştiren kesimle çıkarılıyor. Kalan çokgenin kaç köşesi vardır?",
+    "answer": "8",
     "options": [
+      "6",
       "7",
-      "9",
-      "49",
-      "14"
+      "8",
+      "9"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Bir köşe gider, kesimin iki ucu yeni köşe olur: 7−1+2=8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14550,21 +14559,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-103",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 9 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 5 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "6",
+    "prompt": "Dışbükey bir çokgen tek köşegenle beşgen ve altıgene ayrılıyor. İlk çokgenin kaç kenarı vardır?",
+    "answer": "9",
     "options": [
-      "5",
-      "7",
-      "6",
-      "4"
+      "9",
+      "10",
+      "11",
+      "13"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "İki parçada ortak köşegen iki kez sayılır; 5+6−2=9.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14572,7 +14582,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-kolay-104",
@@ -14586,7 +14597,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Üçgen",
       "Dörtgen"
     ],
-    "explain": "Çokgen adı kenar sayısına göre belirlenir.",
+    "explain": "Çokgenin adı kenar sayısına bağlıdır: Altıgen.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14594,21 +14605,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-105",
     "c": "Matematik",
     "t": 4,
-    "prompt": "8 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "16",
+    "prompt": "Sekizgen biçimindeki bir panonun dört köşesine ikişer, diğer köşelerine üçer işaret konuluyor. Toplam kaç işaret gerekir?",
+    "answer": "20",
     "options": [
       "16",
-      "8",
-      "10",
-      "64"
+      "18",
+      "20",
+      "24"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "4×2+4×3=20.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14616,21 +14628,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-106",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 10 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 3 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "9",
+    "prompt": "Dışbükey ongenin bir köşegeni bir üçgen ayırıyor. Kalan çokgenin kenar sayısı ile üçgenin kenar sayısının farkı nedir?",
+    "answer": "6",
     "options": [
+      "5",
+      "6",
       "7",
-      "8",
-      "10",
       "9"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "Kalan çokgen 10+2−3=9 kenarlıdır; 9−3=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14638,7 +14651,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-kolay-107",
@@ -14652,7 +14666,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Yedigen",
       "Üçgen"
     ],
-    "explain": "Çokgen adı kenar sayısına göre belirlenir.",
+    "explain": "Çokgenin adı kenar sayısına bağlıdır: Yedigen.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14660,21 +14674,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-108",
     "c": "Matematik",
     "t": 4,
-    "prompt": "9 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "18",
+    "prompt": "Bir dokuzgenin bir köşesinden, kendisine komşu olmayan bütün köşelere köşegen çiziliyor. Kaç köşegen çizilir?",
+    "answer": "6",
     "options": [
-      "81",
-      "18",
-      "9",
-      "11"
+      "6",
+      "7",
+      "8",
+      "9"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Kendi köşesi ve iki komşu köşe çıkarılır: 9−3=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14682,21 +14697,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-109",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 11 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 4 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "9",
+    "prompt": "Bir dışbükey çokgen tek köşegenle dörtgen ve dokuzgene ayrılıyor. İlk çokgenin bir köşesinden çizilebilecek köşegen sayısı kaçtır?",
+    "answer": "8",
     "options": [
-      "9",
       "7",
       "8",
-      "10"
+      "9",
+      "11"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "İlk çokgen 4+9−2=11 kenarlıdır; bir köşeden 11−3=8 köşegen çıkar.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14704,21 +14720,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-110",
     "c": "Matematik",
     "t": 4,
-    "prompt": "10 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "20",
+    "prompt": "On kenarlı bir çokgenin her köşesine bir işaret konuyor. Bir kenarın iki ucundaki işaretler kaldırılırsa kaç işaret kalır?",
+    "answer": "8",
     "options": [
-      "10",
-      "12",
-      "100",
-      "20"
+      "7",
+      "8",
+      "9",
+      "10"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "On köşeden iki işaret kaldırılır: 10−2=8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14726,21 +14743,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-111",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 12 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 5 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "9",
+    "prompt": "Dışbükey onikigen bir köşegenle iki parçaya ayrılıyor. Bir parça beşgen, diğer parça ise kaç kenarlıdır? İki parçanın toplam kenar sayısı da hangisidir?",
+    "answer": "9; 14",
     "options": [
-      "8",
-      "10",
-      "9",
-      "7"
+      "7; 12",
+      "9; 14",
+      "8; 13",
+      "9; 12"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "Toplam 12+2=14, diğer parça 14−5=9.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14748,21 +14766,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-112",
     "c": "Matematik",
     "t": 4,
-    "prompt": "11 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "22",
+    "prompt": "On birgen bir çerçevede her kenara bir çubuk, her köşeye bir bağlantı parçası kullanılıyor. İki çerçeve için toplam kaç parça gerekir?",
+    "answer": "44",
     "options": [
-      "121",
       "22",
-      "11",
-      "13"
+      "33",
+      "44",
+      "121"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Bir çerçeve 11+11=22 parça, iki çerçeve 44 parçadır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14770,21 +14789,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-113",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 13 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 3 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "12",
+    "prompt": "Dışbükey on üçgenin bir köşegeni üçgen ayırıyor. Sonra kalan çokgenin bir köşegeni bir dörtgen ayırıyor. Son kalan çokgen kaç kenarlıdır?",
+    "answer": "10",
     "options": [
-      "12",
+      "9",
       "10",
       "11",
-      "13"
+      "12"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "İlk kalan 13+2−3=12, ikinci kalan 12+2−4=10 kenarlıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14792,21 +14812,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-orta-114",
     "c": "Matematik",
     "t": 4,
-    "prompt": "12 kenarlı bir çokgenin her köşesine iki etiket yapıştırılıyor. Kaç etiket gerekir?",
-    "answer": "24",
+    "prompt": "On iki köşeli bir çokgende köşeler sırayla numaralandırılmıştır. Yalnız çift numaralı köşelere ikişer etiket konursa kaç etiket gerekir?",
+    "answer": "12",
     "options": [
+      "6",
       "12",
-      "14",
-      "144",
+      "18",
       "24"
     ],
-    "explain": "Kenar ve köşe sayısı eşittir; iki etiket/köşe.",
+    "explain": "Altı çift numaralı köşe vardır; 6×2=12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14814,21 +14835,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-4-zor-115",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Dışbükey 14 kenarlı çokgen bir köşegenden iki çokgene ayrılıyor. Bir parça 4 kenarlı ise diğer parça kaç kenarlıdır?",
-    "answer": "12",
+    "prompt": "Dışbükey on dörtgen bir köşegenle dörtgen ve başka bir çokgene ayrılıyor. Sonra dörtgen bir köşegenle iki üçgene ayrılıyor. Son durumda üç parçanın toplam kenar sayısı kaçtır?",
+    "answer": "18",
     "options": [
-      "11",
-      "13",
-      "12",
-      "10"
+      "14",
+      "16",
+      "18",
+      "20"
     ],
-    "explain": "Köşegen her iki parçada bir kenar sayılır; toplam n+2.",
+    "explain": "Her kesim toplam kenar sayısını 2 artırır: 14+2+2=18.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14836,7 +14858,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-kolay-116",
@@ -14850,7 +14873,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "145",
       "95"
     ],
-    "explain": "İç açı toplamı 180°.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. Verilen iki açıyı toplayıp 180°'den çıkarınca 85° bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14858,21 +14881,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-117",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 38°. Taban açılarının biri kaç derecedir?",
-    "answer": "71",
+    "prompt": "İkizkenar üçgende tepe açısı 38°'dir. Taban açılarından biri tepe açısından kaç derece büyüktür?",
+    "answer": "33°",
     "options": [
-      "71",
-      "142",
-      "19",
-      "109"
+      "33°",
+      "71°",
+      "38°",
+      "104°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Taban açısı (180−38)÷2=71°; fark 71−38=33°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14880,21 +14904,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-118",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 28°, ikincisi birinciden 17° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "107°, geniş açılı",
+    "prompt": "Bir üçgende ilk açı 28°, ikinci açı ilkinden 17° büyüktür. Öğrenci üçüncü açının da dar olabileceğini düşünüyor. Hangi sonuç doğrudur?",
+    "answer": "107°; üçgen geniş açılıdır.",
     "options": [
-      "112°, geniş açılı",
-      "107°, dik açılı",
-      "135°, geniş açılı",
-      "107°, geniş açılı"
+      "107°; üçgen geniş açılıdır.",
+      "107°; üçgen dar açılıdır.",
+      "73°; üçgen dar açılıdır.",
+      "45°; üçgen dik açılıdır."
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "İkinci açı 45°, üçüncü 180−28−45=107°; geniş açılıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14902,7 +14927,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-kolay-119",
@@ -14916,7 +14942,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "80",
       "140"
     ],
-    "explain": "İç açı toplamı 180°.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. Verilen iki açıyı toplayıp 180°'den çıkarınca 80° bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14924,21 +14950,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-120",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 42°. Taban açılarının biri kaç derecedir?",
-    "answer": "69",
+    "prompt": "İkizkenar üçgenin taban açılarından biri 69°'dir. Tepe açısı kaç derecedir?",
+    "answer": "42°",
     "options": [
-      "111",
-      "69",
-      "138",
-      "21"
+      "42°",
+      "69°",
+      "111°",
+      "138°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "İki taban açısı toplam 138°; tepe 180−138=42°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14946,21 +14973,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-121",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 30°, ikincisi birinciden 19° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "101°, geniş açılı",
+    "prompt": "Bir üçgenin iki açısı 30° ve 49°'dir. İkinci açı 11° büyütülerek ilk açı korunursa yeni üçüncü açı ve üçgenin türü nedir?",
+    "answer": "90°; dik",
     "options": [
-      "101°, geniş açılı",
-      "106°, geniş açılı",
-      "101°, dik açılı",
-      "131°, geniş açılı"
+      "90°; dik",
+      "101°; geniş",
+      "79°; dar",
+      "60°; dar"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "İkinci açı 60° olur; üçüncü 180−30−60=90°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14968,7 +14996,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-kolay-122",
@@ -14982,7 +15011,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "45",
       "75"
     ],
-    "explain": "İç açı toplamı 180°.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. Verilen iki açıyı toplayıp 180°'den çıkarınca 75° bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14990,21 +15019,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-123",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 46°. Taban açılarının biri kaç derecedir?",
-    "answer": "67",
+    "prompt": "İkizkenar üçgenin tepe açısı 46°'den 66°'ye çıkarılıyor. Her taban açısı kaç derece azalır?",
+    "answer": "10°",
     "options": [
-      "23",
-      "113",
-      "67",
-      "134"
+      "10°",
+      "20°",
+      "33°",
+      "57°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Taban açılarının toplamı 20° azalır; her biri 10° azalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15012,21 +15042,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-124",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 32°, ikincisi birinciden 21° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "95°, geniş açılı",
+    "prompt": "Bir üçgenin açıları 32°, 53° ve bilinmeyen açıdır. En büyük açı ile en küçük açının farkı kaç derecedir?",
+    "answer": "63°",
     "options": [
-      "127°, geniş açılı",
-      "95°, geniş açılı",
-      "100°, geniş açılı",
-      "95°, dik açılı"
+      "21°",
+      "42°",
+      "63°",
+      "95°"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Üçüncü açı 95°'dir; 95−32=63°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15034,7 +15065,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-kolay-125",
@@ -15048,7 +15080,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "80",
       "50"
     ],
-    "explain": "İç açı toplamı 180°.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. Verilen iki açıyı toplayıp 180°'den çıkarınca 70° bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15056,21 +15088,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-126",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 50°. Taban açılarının biri kaç derecedir?",
-    "answer": "65",
+    "prompt": "İkizkenar üçgenin tepe açısı 50°'dir. Taban açılarının toplamı tepe açısından kaç derece büyüktür?",
+    "answer": "80°",
     "options": [
-      "130",
-      "25",
-      "115",
-      "65"
+      "15°",
+      "65°",
+      "80°",
+      "130°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Taban açıları toplamı 130°; fark 130−50=80°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15078,21 +15111,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-127",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 34°, ikincisi birinciden 23° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "89°, dar açılı",
+    "prompt": "Bir üçgenin açıları 34°, 57° ve 89°'dir. İlk açı 1° azaltılır, ikinci sabit kalırsa üçüncü açı nasıl değişir ve yeni üçgenin türü ne olur?",
+    "answer": "1° artar; dik açılı",
     "options": [
-      "89°, dik açılı",
-      "123°, geniş açılı",
-      "89°, dar açılı",
-      "94°, geniş açılı"
+      "1° artar; dik açılı",
+      "1° azalır; dar açılı",
+      "1° artar; geniş açılı",
+      "Değişmez; dar açılı"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Üçüncü açı 180−33−57=90° olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15100,7 +15134,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-kolay-128",
@@ -15114,7 +15149,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "125",
       "75"
     ],
-    "explain": "İç açı toplamı 180°.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. Verilen iki açıyı toplayıp 180°'den çıkarınca 65° bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15122,21 +15157,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-129",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 54°. Taban açılarının biri kaç derecedir?",
-    "answer": "63",
+    "prompt": "İki ikizkenar üçgenin tepe açıları 54° ve 74°'dir. Taban açılarından birer tanesi arasındaki fark kaç derecedir?",
+    "answer": "10°",
     "options": [
-      "63",
-      "126",
-      "27",
-      "117"
+      "10°",
+      "20°",
+      "53°",
+      "63°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Taban açıları 63° ve 53°; fark 10°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15144,21 +15180,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-130",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 36°, ikincisi birinciden 25° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "83°, dar açılı",
+    "prompt": "Bir üçgenin açıları 36°, 61° ve 83°'dir. En büyük açının 7° artırıldığı, ortanca açının değişmediği yeni üçgende en küçük açı ve üçgenin türü nedir?",
+    "answer": "29°; dik açılı",
     "options": [
-      "88°, geniş açılı",
-      "83°, dik açılı",
-      "119°, geniş açılı",
-      "83°, dar açılı"
+      "29°; dik açılı",
+      "43°; dik açılı",
+      "29°; geniş açılı",
+      "36°; dar açılı"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Yeni büyük açı 90°; küçük açı 180−90−61=29°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15166,21 +15203,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-131",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 58°. Taban açılarının biri kaç derecedir?",
-    "answer": "61",
+    "prompt": "İkizkenar üçgende tepe açısı 58°'dir. Taban açılarından biri 60° olsaydı diğer taban açısının da eşit kalması için tepe açısı kaç derece olmalıydı?",
+    "answer": "60°",
     "options": [
-      "29",
-      "119",
-      "61",
-      "122"
+      "58°",
+      "60°",
+      "62°",
+      "120°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "180−2×60=60°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15188,21 +15226,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-132",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 38°, ikincisi birinciden 27° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "77°, dar açılı",
+    "prompt": "Bir üçgende ilk açı 38°, ikinci 65°'dir. Üçüncü açı ikinci açıdan kaç derece büyüktür ve üçgen hangi türdedir?",
+    "answer": "12°; dar açılı",
     "options": [
-      "115°, geniş açılı",
-      "77°, dar açılı",
-      "82°, geniş açılı",
-      "77°, dik açılı"
+      "12°; dar açılı",
+      "27°; dar açılı",
+      "12°; geniş açılı",
+      "77°; dik açılı"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Üçüncü açı 77°, fark 12°; bütün açılar 90°'den küçüktür.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15210,21 +15249,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-133",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 62°. Taban açılarının biri kaç derecedir?",
-    "answer": "59",
+    "prompt": "İkizkenar üçgenin taban açıları 59°'dir. Tepe açısının bir taban açısından farkı kaç derecedir?",
+    "answer": "3°",
     "options": [
-      "59",
-      "118",
-      "31",
-      "121"
+      "3°",
+      "31°",
+      "59°",
+      "62°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Tepe açısı 180−118=62°; fark 3°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15232,21 +15272,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-134",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 40°, ikincisi birinciden 29° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "71°, dar açılı",
+    "prompt": "Bir üçgende iki açı 40° ve 69°'dir. Üçüncü açının ölçüsünü bulup bu üçgenin eş açılı bir üçgen olup olmadığını belirleyin.",
+    "answer": "71°; bütün açılar farklı",
     "options": [
-      "76°, geniş açılı",
-      "71°, dik açılı",
-      "111°, geniş açılı",
-      "71°, dar açılı"
+      "71°; bütün açılar farklı",
+      "71°; iki açı eşit",
+      "69°; iki açı eşit",
+      "60°; üç açı eşit"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Üçüncü açı 71°; 40, 69, 71 birbirinden farklıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15254,21 +15295,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-orta-135",
     "c": "Matematik",
     "t": 5,
-    "prompt": "İkizkenar üçgenin tepe açısı 66°. Taban açılarının biri kaç derecedir?",
-    "answer": "57",
+    "prompt": "İkizkenar üçgenin tepe açısı 66°'dir. Taban açılarından birinin ölçüsü ile 90° arasındaki fark nedir?",
+    "answer": "33°",
     "options": [
-      "33",
-      "123",
-      "57",
-      "114"
+      "24°",
+      "33°",
+      "57°",
+      "66°"
     ],
-    "explain": "Kalan açı iki eşit parçaya ayrılır.",
+    "explain": "Taban açısı (180−66)÷2=57°; 90−57=33°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15276,21 +15318,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-5-zor-136",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir üçgenin bir açısı 42°, ikincisi birinciden 31° büyük. Üçüncü açısı ve üçgen türü nedir?",
-    "answer": "65°, dar açılı",
+    "prompt": "Bir üçgende ilk açı 42°, ikinci açı 73°'dir. Üçüncü açı hesaplanıyor. En büyük açı ile üçüncü açı arasındaki fark ve üçgenin türü nedir?",
+    "answer": "8°; dar açılı",
     "options": [
-      "107°, geniş açılı",
-      "65°, dar açılı",
-      "70°, geniş açılı",
-      "65°, dik açılı"
+      "8°; dar açılı",
+      "23°; dar açılı",
+      "8°; geniş açılı",
+      "31°; dik açılı"
     ],
-    "explain": "İkinci açı bulunur, iç açı toplamından çıkarılır ve en büyük açıyla tür belirlenir.",
+    "explain": "Üçüncü açı 65°'dir; en büyük 73°, fark 8°; hepsi dar açıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15298,7 +15341,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-kolay-137",
@@ -15312,7 +15356,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "3",
       "5"
     ],
-    "explain": "Merkez ile çember üzerindeki nokta arası yarıçaptır.",
+    "explain": "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir: 4 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15320,21 +15364,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-138",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=4, BP=8 cm; AB=4 cm. APB çevresi kaç cm?",
-    "answer": "16",
+    "prompt": "A ve B merkezli iki çemberin yarıçapları 4 cm ve 7 cm, merkezler arası uzaklık 4 cm'dir. Çemberler P noktasında kesişiyor. APB üçgeninin çevresi kaç cm'dir?",
+    "answer": "15",
     "options": [
-      "12",
-      "20",
-      "17",
-      "16"
+      "11",
+      "15",
+      "16",
+      "18"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "AP=4, BP=7, AB=4; çevre 4+7+4=15 cm. Kenarlar gerçek bir üçgen oluşturur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15342,21 +15387,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-139",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 4 ve 8 cm, merkezler arası uzaklık 8 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 20 cm",
+    "prompt": "İki çemberin yarıçapları 4 ve 8 cm, merkezler arası uzaklık 8 cm. Bir kesişim noktası P ile oluşan üçgenin iki eş kenarının toplamı, üçüncü kenardan kaç cm fazladır?",
+    "answer": "12",
     "options": [
-      "İkizkenar, 16 cm",
-      "Eşkenar, 24 cm",
-      "İkizkenar, 20 cm",
-      "Çeşitkenar, 20 cm"
+      "4",
+      "8",
+      "12",
+      "16"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Eş kenarlar 8 ve 8 cm, diğer kenar 4 cm; 16−4=12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15364,7 +15410,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-kolay-140",
@@ -15378,7 +15425,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "10",
       "4"
     ],
-    "explain": "Merkez ile çember üzerindeki nokta arası yarıçaptır.",
+    "explain": "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir: 5 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15386,21 +15433,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-141",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=5, BP=9 cm; AB=5 cm. APB çevresi kaç cm?",
-    "answer": "19",
+    "prompt": "A ve B merkezli iki çemberin yarıçapları 5 ve 9 cm'dir. AB=5 cm ve ortak noktaları P'dir. APB üçgeninin çevresinden en uzun kenarı çıkarılırsa kaç cm kalır?",
+    "answer": "10",
     "options": [
-      "19",
-      "14",
-      "23",
-      "15"
+      "5",
+      "9",
+      "10",
+      "14"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Kenarlar 5,9,5 cm'dir. En uzun kenar 9 cm çıkarılırsa 10 cm kalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15408,21 +15456,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-142",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 5 ve 9 cm, merkezler arası uzaklık 9 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 23 cm",
+    "prompt": "Yarıçapları 5 ve 9 cm olan iki çemberin merkezleri 9 cm uzaktadır. Ortak noktalarıyla oluşan üçgenin çevresinin 27 cm olması için yalnız 5 cm'lik yarıçap kaç cm artırılmalıdır?",
+    "answer": "4",
     "options": [
-      "Çeşitkenar, 23 cm",
-      "İkizkenar, 19 cm",
-      "Eşkenar, 27 cm",
-      "İkizkenar, 23 cm"
+      "2",
+      "4",
+      "5",
+      "9"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Mevcut çevre 23 cm; 27−23=4. Yeni üçgenin kenarları 9,9,9 cm olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15430,7 +15479,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-kolay-143",
@@ -15444,7 +15494,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "6",
       "12"
     ],
-    "explain": "Merkez ile çember üzerindeki nokta arası yarıçaptır.",
+    "explain": "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir: 6 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15452,21 +15502,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-144",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=6, BP=10 cm; AB=6 cm. APB çevresi kaç cm?",
-    "answer": "22",
+    "prompt": "A ve B merkezli çemberlerin ortak noktası P için AP=6, BP=10 ve AB=6 cm'dir. APB üçgeninin eş kenarlarının toplamı ile farklı kenarı arasındaki fark kaç cm'dir?",
+    "answer": "2",
     "options": [
-      "18",
-      "22",
-      "16",
-      "26"
+      "2",
+      "4",
+      "10",
+      "12"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Eş kenarlar 6+6=12 cm, farklı kenar 10 cm; fark 2.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15474,21 +15525,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-145",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 6 ve 10 cm, merkezler arası uzaklık 10 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 26 cm",
+    "prompt": "İki çemberin yarıçapları 6 ve 10 cm, merkezler arası uzaklık 10 cm'dir. Ortak noktaları P ile Q'dur. APB ve AQB üçgenlerinin çevreleri toplamı kaç cm'dir?",
+    "answer": "52",
     "options": [
-      "İkizkenar, 26 cm",
-      "Çeşitkenar, 26 cm",
-      "İkizkenar, 22 cm",
-      "Eşkenar, 30 cm"
+      "26",
+      "42",
+      "46",
+      "52"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Her iki üçgende kenarlar 6,10,10 cm; her çevre 26 cm, toplam 52.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15496,7 +15548,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-kolay-146",
@@ -15510,7 +15563,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "8",
       "7"
     ],
-    "explain": "Merkez ile çember üzerindeki nokta arası yarıçaptır.",
+    "explain": "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir: 7 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15518,21 +15571,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-147",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=7, BP=11 cm; AB=7 cm. APB çevresi kaç cm?",
-    "answer": "25",
+    "prompt": "A ve B merkezli çemberlerin ortak noktası P'dir. AP=7, BP=11, AB=7 cm. Bir öğrenci çevreyi 18 cm bulmuş. Hesabında hangi uzunluğu eksik bırakmıştır?",
+    "answer": "7 cm'lik bir kenarı",
     "options": [
-      "29",
-      "21",
-      "25",
-      "18"
+      "7 cm'lik bir kenarı",
+      "11 cm'lik kenarı",
+      "Her iki eş kenarı",
+      "4 cm'lik bir kenarı"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Gerçek çevre 25 cm; 25−18=7 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15540,21 +15594,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-148",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 7 ve 11 cm, merkezler arası uzaklık 11 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 29 cm",
+    "prompt": "Bir üçgen, yarıçapları 7 ve 11 cm olan iki çemberin merkezleri ve kesişim noktasıyla oluşturuluyor. Merkezler arası mesafe 11 cm. Aynı yarıçaplarla ikinci çizimde merkezler arası mesafe 7 cm yapılırsa çevre kaç cm azalır?",
+    "answer": "4",
     "options": [
-      "Eşkenar, 33 cm",
-      "İkizkenar, 29 cm",
-      "Çeşitkenar, 29 cm",
-      "İkizkenar, 25 cm"
+      "4",
+      "7",
+      "11",
+      "14"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "İlk çevre 29 cm, ikinci 25 cm; fark 4 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15562,7 +15617,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-kolay-149",
@@ -15576,7 +15632,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "7",
       "9"
     ],
-    "explain": "Merkez ile çember üzerindeki nokta arası yarıçaptır.",
+    "explain": "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir: 8 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15584,21 +15640,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-150",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=8, BP=12 cm; AB=8 cm. APB çevresi kaç cm?",
-    "answer": "28",
+    "prompt": "A ve B merkezli çemberlerin yarıçapları 8 ve 12 cm, AB=8 cm'dir. Ortak P noktasından oluşturulan üçgenin çevresi ile 12 cm kenarlı eşkenar üçgenin çevresi arasındaki fark kaç cm'dir?",
+    "answer": "8",
     "options": [
-      "20",
-      "32",
-      "24",
-      "28"
+      "4",
+      "8",
+      "12",
+      "16"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Çevreler 28 ve 36 cm; fark 8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15606,21 +15663,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-151",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 8 ve 12 cm, merkezler arası uzaklık 12 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 32 cm",
+    "prompt": "İki çemberin yarıçapları 8 ve 12 cm, merkezler arası mesafe 12 cm'dir. Çemberlerin iki kesişim noktası P ve Q ile iki üçgen oluşuyor. Ortak AB kenarı yalnız bir kez sayılırsa bu iki üçgenin toplam farklı kenar uzunluğu nedir?",
+    "answer": "52",
     "options": [
-      "İkizkenar, 28 cm",
-      "Eşkenar, 36 cm",
-      "İkizkenar, 32 cm",
-      "Çeşitkenar, 32 cm"
+      "32",
+      "40",
+      "52",
+      "64"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "İki üçgenin çevreleri toplamı 64 cm, ortak 12 cm bir kez çıkarılır: 52.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15628,21 +15686,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-152",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=9, BP=13 cm; AB=9 cm. APB çevresi kaç cm?",
-    "answer": "31",
+    "prompt": "A ve B merkezli çemberlerin ortak noktası P için AP=9, BP=13, AB=9 cm'dir. Çevrenin 35 cm olması için BP kaç cm olmalı, diğer kenarlar sabit kalmalıdır?",
+    "answer": "17",
     "options": [
-      "27",
-      "31",
-      "22",
-      "35"
+      "13",
+      "15",
+      "17",
+      "18"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "35−9−9=17 cm; 9+9>17 olduğu için üçgen mümkündür.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15650,21 +15709,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-153",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 9 ve 13 cm, merkezler arası uzaklık 13 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 35 cm",
+    "prompt": "İki çemberin yarıçapları 9 ve 13 cm, merkezler arası uzaklık 13 cm'dir. Merkezler arasındaki uzaklık 9 cm'ye indirilerek yeni üçgen çiziliyor. Eski ve yeni üçgenin çevresi arasındaki fark ve yeni üçgenin türü nedir?",
+    "answer": "4 cm; ikizkenar",
     "options": [
-      "İkizkenar, 35 cm",
-      "Çeşitkenar, 35 cm",
-      "İkizkenar, 31 cm",
-      "Eşkenar, 39 cm"
+      "4 cm; ikizkenar",
+      "4 cm; eşkenar",
+      "9 cm; çeşitkenar",
+      "13 cm; ikizkenar"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Eski çevre 35, yeni 31 cm; fark 4. Yeni kenarlar 9,9,13 cm'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15672,21 +15732,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-154",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=10, BP=14 cm; AB=10 cm. APB çevresi kaç cm?",
-    "answer": "34",
+    "prompt": "A ve B merkezli çemberlerin ortak noktası P için AP=10, BP=14, AB=10 cm. Bir öğrenci çevreyi 30 cm bulmuş. Sonucu kaç cm artırmalıdır?",
+    "answer": "4",
     "options": [
-      "24",
-      "38",
-      "30",
+      "4",
+      "10",
+      "14",
       "34"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Çevre 34 cm; 34−30=4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15694,21 +15755,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-155",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 10 ve 14 cm, merkezler arası uzaklık 14 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 38 cm",
+    "prompt": "İki çemberin yarıçapları 10 ve 14 cm, merkezler arası uzaklık 14 cm. Kesişim noktasından oluşan üçgenle çevresi aynı olan bir eşkenar üçgen çizilmek isteniyor. Eşkenar üçgenin bir kenarı kaç cm olmalıdır?",
+    "answer": "12⅔",
     "options": [
-      "İkizkenar, 34 cm",
-      "Eşkenar, 42 cm",
-      "İkizkenar, 38 cm",
-      "Çeşitkenar, 38 cm"
+      "12",
+      "12⅔",
+      "14",
+      "19"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Çevre 38 cm; 38÷3=12⅔ cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15716,21 +15778,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-orta-156",
     "c": "Matematik",
     "t": 6,
-    "prompt": "A ve B merkezli çemberlerin P ortak noktasına uzaklıkları AP=11, BP=15 cm; AB=11 cm. APB çevresi kaç cm?",
-    "answer": "37",
+    "prompt": "A ve B merkezli çemberlerin ortak noktası P için AP=11, BP=15, AB=11 cm. Üçgenin çevresinden eş kenarların toplamı çıkarılırsa kaç cm kalır?",
+    "answer": "15",
     "options": [
-      "33",
-      "37",
-      "26",
-      "41"
+      "11",
+      "15",
+      "22",
+      "26"
     ],
-    "explain": "Üç kenar toplanır.",
+    "explain": "Çevre 37 cm; eş kenarların toplamı 22 cm; kalan 15.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15738,21 +15801,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-6-zor-157",
     "c": "Matematik",
     "t": 6,
-    "prompt": "İki çemberin yarıçapları 11 ve 15 cm, merkezler arası uzaklık 15 cm. Kesişim P ile oluşan üçgenin türü ve çevresi nedir?",
-    "answer": "İkizkenar, 41 cm",
+    "prompt": "İki çemberin yarıçapları 11 ve 15 cm'dir. Merkezler arası uzaklık önce 15, sonra 11 cm seçiliyor. Bu iki çizimde oluşan üçgenlerin çevreleri toplamı kaç cm'dir?",
+    "answer": "78",
     "options": [
-      "İkizkenar, 41 cm",
-      "Çeşitkenar, 41 cm",
-      "İkizkenar, 37 cm",
-      "Eşkenar, 45 cm"
+      "37",
+      "41",
+      "74",
+      "78"
     ],
-    "explain": "İki uzunluk y'ye eşittir; üç uzunluk toplanır.",
+    "explain": "Çevreler 41 ve 37 cm; toplam 78.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15760,7 +15824,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-kolay-158",
@@ -15774,7 +15839,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "4260",
       "4206"
     ],
-    "explain": "Basamak değerleri toplanır.",
+    "explain": "Binlik, yüzlük ve birlik değerlerini toplayınca 4206 bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15782,21 +15847,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-159",
     "c": "Matematik",
     "t": 7,
-    "prompt": "44206 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "4000",
+    "prompt": "44 206 sayısının binler ve on binler basamaklarındaki 4 rakamlarının basamak değerleri arasındaki fark kaçtır?",
+    "answer": "36 000",
     "options": [
-      "200",
-      "40000",
-      "4000",
-      "4"
+      "4 000",
+      "36 000",
+      "40 000",
+      "44 000"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "40 000−4 000=36 000.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15804,21 +15870,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-160",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 344247. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "346217",
+    "prompt": "344 247 sayısına 2 000 eklenip 30 çıkarılıyor. Oluşan sayının binler ve onlar basamaklarındaki rakamlar sırasıyla hangileridir?",
+    "answer": "6 ve 1",
     "options": [
-      "346247",
-      "346217",
-      "346277",
-      "344417"
+      "4 ve 4",
+      "6 ve 1",
+      "6 ve 7",
+      "4 ve 1"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "344247+2000−30=346217; binler 6, onlar 1.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15826,7 +15893,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-kolay-161",
@@ -15840,7 +15908,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "5036",
       "5360"
     ],
-    "explain": "Basamak değerleri toplanır.",
+    "explain": "Binlik, yüzlük ve birlik değerlerini toplayınca 5306 bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15848,21 +15916,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-162",
     "c": "Matematik",
     "t": 7,
-    "prompt": "45306 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "5000",
+    "prompt": "45 306 sayısının binler basamağındaki rakam ile yüzler basamağındaki rakam yer değiştiriyor. Yeni sayı kaçtır?",
+    "answer": "43 506",
     "options": [
-      "5",
-      "300",
-      "40000",
-      "5000"
+      "43 506",
+      "45 603",
+      "35 406",
+      "45 306"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "5 ve 3 yer değiştirince 43 506 olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15870,21 +15939,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-163",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 345347. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "347317",
+    "prompt": "345 347 sayısının binler basamağı 2 artırılıyor, onlar basamağı 3 azaltılıyor. Yeni sayı ile eski sayı arasındaki fark kaçtır?",
+    "answer": "1 970",
     "options": [
-      "345517",
-      "347347",
-      "347317",
-      "347377"
+      "1 970",
+      "2 030",
+      "2 000",
+      "170"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "Binler değişimi +2000, onlar değişimi −30; net 1970.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15892,7 +15962,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-kolay-164",
@@ -15906,7 +15977,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "4606",
       "6046"
     ],
-    "explain": "Basamak değerleri toplanır.",
+    "explain": "Binlik, yüzlük ve birlik değerlerini toplayınca 6406 bulunur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -15914,21 +15985,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-165",
     "c": "Matematik",
     "t": 7,
-    "prompt": "46406 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "6000",
+    "prompt": "46 406 sayısındaki iki 4 rakamının basamak değerleri arasındaki fark kaçtır?",
+    "answer": "39 600",
     "options": [
-      "6000",
-      "6",
-      "400",
-      "40000"
+      "39 600",
+      "40 400",
+      "4 000",
+      "36 000"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "On binler basamağındaki 4=40 000, yüzler basamağındaki 4=400; fark 39 600.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -15936,21 +16008,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-166",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 346447. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "348417",
+    "prompt": "346 447 sayısına önce 2 000 ekleniyor, sonra 30 çıkarılıyor. Elde edilen sayının yüzler ve onlar basamaklarındaki rakamların toplamı kaçtır?",
+    "answer": "5",
     "options": [
-      "348477",
-      "346617",
-      "348447",
-      "348417"
+      "5",
+      "7",
+      "8",
+      "9"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "348 417 sayısında yüzler 4, onlar 1; toplam 5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -15958,7 +16031,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-kolay-167",
