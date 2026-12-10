@@ -105,6 +105,29 @@ const assert=require('node:assert/strict');
  const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
- assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');assert.deepEqual(errors,[]);
+ assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
+ const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance'];
+ for(const name of allFollowups){
+  const entry=followup.find(x=>x.scenario===name);
+  assert.ok(entry&&!entry.error,'missing or failed scenario: '+name);
+ }
+ for(const name of ['mixed-gtt','wrong-gtt','daily-wrong']){
+  const entry=followup.find(x=>x.scenario===name);
+  assert.ok(entry.n>0&&entry.visible,'session did not open: '+name);
+  assert.ok(entry.balanceAudit?.eligibleCount>0,'balancer not exercised: '+name);
+  assert.ok(entry.balanceAudit.generated.balanced,'generated imbalance: '+name);
+  if(entry.balanceAudit.eligibleCount===entry.n)
+   assert.ok(Math.max(...entry.counts)-Math.min(...entry.counts)<=1,'visible session imbalance: '+name);
+  if(name==='mixed-gtt')assert.ok(entry.courseSet.length>=2,'mixed GTT lost course coverage');
+ }
+ assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
+ for(const entry of sessions){
+  if(entry.status==='no-source'&&entry.kind==='school')continue;
+  assert.ok(entry.status==='opened'&&entry.n>0&&entry.visible,'session not opened: '+entry.c+'/'+entry.kind);
+  assert.equal(entry.invalid,0,'invalid answer: '+entry.c+'/'+entry.kind);
+  if(entry.kind!=='school'&&entry.balanceAudit?.eligibleCount===entry.n)
+   assert.ok(entry.balanced,'full generated session imbalance: '+entry.c+'/'+entry.kind);
+ }
+ assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
