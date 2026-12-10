@@ -11,7 +11,8 @@ const authored=(root.__DURU_PEDAGOGY_AUTHORED_V6668__||[]).map(q=>{
 const quality=root.__DURU_QUESTION_QUALITY_DRAFT__;
 const norm=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
 const key=q=>norm(q.prompt)+'|'+String(q.visualUrl||'');
-const locked=q=>!q||q.sourceId||q.din511Source||q.deepPageVerifiedV6653||q.sourceKind==='source-exact'||quality.protectedQuestion(q);
+const sourceLocked=q=>!!q&&!!(q.sourceId||q.din511Source||q.deepPageVerifiedV6653||q.sourceKind==='source-exact'||q.answerKeyUploaded||q.fixedAnswerKey||q.originalSourceQuestion||q.externalAnswerKey||q.privateSource||q.schoolSource||q.sourceType==='school'||q.visualUrl);
+const locked=q=>!q||sourceLocked(q)||quality.protectedQuestion(q);
 function eligible(q){
  if(locked(q))return false;
  return q._qaGeneratedV6667===true||q.origin==='meb-source-adapted'||((q.origin==='source-adapted'||q.origin==='source-based-original')&&q.sourceType==='MEB'&&q.schoolSource===false)||/^T6520-[AC]-|^MEB-TR-|^TR-MEB-V6570-|^FEN-\d+-\d+-(?:normal|extra)$|^SOS-\d+-\d+-[EN]$|^v621-extra-|^MAT\.5\.\d+\.\d+\|\d+$/.test(String(q.id||''));
@@ -83,7 +84,7 @@ function select(c,t,kind,rows,pool,used=[]){
  const final=result.map(q=>eligible(q)?ordered[idx++]:q);
  const counts=final.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{});
  const protectedSlots=rows.flatMap((q,i)=>eligible(q)?[]:[i]);
- root.__DURU_PEDAGOGY_LAST_SELECTION__={c,t,kind,counts,preferred,eligible:final.filter(eligible).length,authored:final.filter(q=>q.origin==='pedagogy-authored').length,protectedSlots:protectedSlots.length,protectedUnchanged:protectedSlots.every(i=>JSON.stringify(rows[i])===JSON.stringify(final[i])),deficit:Object.fromEntries(Object.entries(preferred).map(([d,n])=>[d,Math.max(0,n-(counts[d]||0))]))};
+ root.__DURU_PEDAGOGY_LAST_SELECTION__={c,t,kind,counts,preferred,eligible:final.filter(eligible).length,authored:final.filter(q=>q.origin==='pedagogy-authored').length,protectedSlots:protectedSlots.length,sourceLockedSlots:protectedSlots.filter(i=>sourceLocked(rows[i])).length,candidateSupply:candidates.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}),protectedUnchanged:protectedSlots.every(i=>JSON.stringify(rows[i])===JSON.stringify(final[i])),deficit:Object.fromEntries(Object.entries(preferred).map(([d,n])=>[d,Math.max(0,n-(counts[d]||0))]))};
  return final;
 }
 const core=root.__DURU_CORE_V6570__;
