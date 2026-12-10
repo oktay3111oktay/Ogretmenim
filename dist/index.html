@@ -6302,7 +6302,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
    const target={kolay:2,orta:2,zor:1};
    const graded=list.map(ped.classify);
    const picked=Object.entries(target).flatMap(([difficulty,n])=>graded.filter(q=>q.difficulty===difficulty&&ped.eligible(q)).slice(0,n));
-   const keys=new Set(picked.map(q=>String(q.prompt).normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('tr-TR')+'|'+String(q.visualUrl||'')));
+   const keys=new Set(picked.map(q=>String(q.prompt).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')+'|'+String(q.visualUrl||'')));
    if(picked.length===5&&keys.size===5)practice=picked;
    window.__DURU_PEDAGOGY_MIXED_SELECTION__={c,t,kind,target,sourceCount:sourceRows.length,practiceCount:practice.length};
   }
