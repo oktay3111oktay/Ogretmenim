@@ -29,8 +29,16 @@
   // Source-based items remain unchanged even if the caller misclassifies them.
   function prepare(rows,{isGenerated=()=>false,random=Math.random}={}){
     const eligible=rows.map(q=>valid(q)&&!protectedQuestion(q)&&isGenerated(q));
-    const n=eligible.filter(Boolean).length, quota=Array(4).fill(Math.floor(n/4));
-    for(const p of shuffle([0,1,2,3],random).slice(0,n%4))quota[p]++;
+    const n=eligible.filter(Boolean).length;
+    // Protected answer positions are fixed constraints. Fill the least populated
+    // positions first; this minimizes the sum of squared final position counts.
+    const fixed=distribution(rows.filter((_,i)=>!eligible[i])).counts;
+    const target=fixed.slice(),quota=[0,0,0,0];
+    for(let i=0;i<n;i++){
+      const min=Math.min(...target);
+      const p=shuffle([0,1,2,3].filter(x=>target[x]===min),random)[0];
+      target[p]++;quota[p]++;
+    }
     const positions=shuffle(quota.flatMap((c,p)=>Array(c).fill(p)),random);
     let j=0;
     const result=rows.map((q,i)=>{
@@ -40,7 +48,7 @@
       return {...q,options:distractors};
     });
     return {questions:result,generated:distribution(result.filter((_,i)=>eligible[i])),
-      protected:distribution(result.filter((_,i)=>!eligible[i])),eligibleCount:n};
+      protected:distribution(result.filter((_,i)=>!eligible[i])),eligibleCount:n,optimalTarget:target};
   }
   const api={valid,protectedQuestion,distribution,prepare};
   if(typeof module==='object'&&module.exports)module.exports=api;
@@ -61,7 +69,7 @@
   root.__DURU_QA_BALANCE_SESSION__=function(qs,kind){
     if(kind==='school'||!Array.isArray(qs))return qs;
     const result=api.prepare(qs,{isGenerated:generated});
-    root.__DURU_QA_LAST_BALANCE__={kind,eligibleCount:result.eligibleCount,generated:result.generated,protected:result.protected,total:api.distribution(result.questions)};
+    root.__DURU_QA_LAST_BALANCE__={kind,eligibleCount:result.eligibleCount,generated:result.generated,protected:result.protected,total:api.distribution(result.questions),optimalTarget:result.optimalTarget};
     return result.questions.map((q,i)=>q===qs[i]?q:{...q,_qaGeneratedV6667:true});
   };
 })(window);
