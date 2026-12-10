@@ -20,6 +20,16 @@ Korumalı kaynaklar ve diğer kaynak soruların köken denetimi; 27 normal/ekstr
 
 Commit 2816b876000c0bcd994e6dc885939722c0356672, run 48508097311: GDS ve yanlış GTT gerçek puan farkları, 30 farklı sınav uzunluğu için tüm net hesapları, sayfa yenilemesinden sonra sonuç/puan/başarı kalıcılığı ve tek kayıt doğrulaması. Run 48508097311 başarıyla tamamlandı: GDS +10 puan, iki yanlış GTT oturumu ayrı ayrı +5 puan, tüm net formülü senaryoları doğru, yenilemede tek sonuç kaydı, 331 puan ve başarı işareti korundu.
 
-## Analiz Merkezi — test çalışıyor
+## Analiz Merkezi — doğrulandı
 
-Commit 38635df57eaf1b301586ad6b52dab2f9e33f667c, run 48508463701: altı sekme, ders filtresi, geçmiş ve bugünkü sınavların ayrımı, ders ilerleme görünümü, test detayı ve geri dönüş, günlük performans ekranının tarih filtresi ve ana sayfaya dönüş. Sonuç henüz doğrulanmadı. Gerçek öğrenci verisi kullanılmadı.
+Commit 38635df57eaf1b301586ad6b52dab2f9e33f667c, run 48508463701: altı sekme, ders filtresi, geçmiş ve bugünkü sınavların ayrımı, ders ilerleme görünümü, test detayı ve geri dönüş, günlük performans ekranının tarih filtresi ve ana sayfaya dönüş. Run 48508463701 başarıyla tamamlandı; iki kayıt 20/18/2, ders filtresi 10/8/2, günlük filtre 10/9/1; 6 sekme, ilerleme, 10 soruluk detay ve geri dönüş doğrulandı. Gerçek öğrenci verisi kullanılmadı.
+
+## Ödül ve sıfırlama — doğrulandı (sentetik)
+
+Run 48509054095: ödül mağazası ve çanta, yalnız veli ekranından kullanma, iki Sushi ödülünün kuyruğu/beklemesi, yenileme sonrası 400 bakiye ve işlem geçmişi doğrulandı. İlk sıfırlama testi 8 eski alanın temizlenmediğini tespit etti. Commit 0f6da6325b068c75a762a468d77001aef0fc3172 ve run 48509383592: tüm bu alanlar temizleniyor; puan, rozet/tasarım, koleksiyon ve kaynaklar korunuyor; eski kuyruk ve iki yönlü eski cihaz birleşmesi sıfırlanmış veriyi geri getirmiyor. Bu, gerçek Supabase sunucusunda sıfırlama veya geri yükleme testi değildir.
+
+## Yedekleme ve tüm oturumların tam çözümü — çalışıyor
+
+Run 48509630798, commit 4e52dd2679eac5d73a862802e4fb28c86ce0d3fd: yerel ikili kaynak dosyasıyla yedek JSON ve SHA-256 bütünlüğü; bozuk veri/yanlış boyut/tekrarlanan kaynak/geçersiz öğrenci kaydı reddi. Run 48509764786, commit c8310abcdc9c78bf51873373b8143468feeaab5f: 464 oturumun tüm sorularını doğru cevaplayıp gözden geçirme, sonuç ve arşivli tamamlanma üzerinden test. Sonuçlar henüz alınmadı.
+
+Saatlik ChatGPT otomasyonu kullanıcının isteğiyle durduruldu. GitHub iş akışları devam eder; yeni işlemler yalnızca etkin sohbet çalışmasında yapılır.
