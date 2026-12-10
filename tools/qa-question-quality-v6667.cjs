@@ -451,3 +451,5 @@ const assert=require('node:assert/strict');
 // Verify all 464 sessions after adding the full 22-topic Turkish practice bank (1,455 authored items overall).
 
 // Final inventory regression: 1,458 graded practice items and independently checked mixed-source halves.
+
+// Trigger isolated 464-session regression after individual reviews of mathematics, Turkish, religion and languages; no deployment.
