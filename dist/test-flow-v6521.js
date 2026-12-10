@@ -31,7 +31,7 @@
     const topicId = Number(record?.topicId ?? record?.topic ?? first.sourceTopicId ?? first.t ?? 0);
     const sourceKeys = [...new Set((record?.sourceKeys || record?.session?.keys || []).map(String))].sort();
     const repeatType = kind === 'repeat'
-      ? record?.session?._wrongOnlyV651 ? 'wrong-gtt' : 'scheduled-repeat'
+      ? record?.session?._dailyWrongDayV6666 ? 'daily-wrong-gtt-'+record.session._dailyWrongDayV6666 : record?.session?._wrongOnlyV651 ? 'wrong-gtt' : 'scheduled-repeat'
       : '';
     return { courseId, topicId, kind, sourceKeys, repeatType };
   }

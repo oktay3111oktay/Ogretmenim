@@ -20,6 +20,13 @@
     const today = dayKey();
     const old = state[FIELD] && typeof state[FIELD] === 'object' ? state[FIELD] : {};
     if (old.day !== today) {
+      if(old.day){
+        state.learningArchiveV6663=state.learningArchiveV6663||{};
+        for(const [device,segment] of Object.entries(old.segments||{})){
+          const id='daily-summary-'+old.day+'-'+device+'-'+(segment.updatedAt||old.updatedAt||'legacy');
+          if(!state.learningArchiveV6663[id])state.learningArchiveV6663[id]={id,at:nowIso(),type:'daily.summary',day:old.day,device,segment:JSON.parse(JSON.stringify(segment))};
+        }
+      }
       const active = old.active === true;
       state[FIELD] = {day: today, active, startedAt: active ? nowIso() : null, stoppedAt: null, updatedAt: nowIso(), segments: {}};
       if (save) persist();
@@ -51,7 +58,7 @@
     if (!correct) {
       const topicIndex = Number.isInteger(Number(question.t)) ? Number(question.t) : Number(topic);
       segment.wrongDetails.push({
-        id: makeId(), loggedAt: nowIso(), course: courseName,
+        id: makeId(), loggedAt: nowIso(), course: courseName, topicIndex, questionId: String(question.id||''), question: JSON.parse(JSON.stringify(question)),
         topic: topics?.[courseName]?.[topicIndex]?.[0] || `Konu ${topicIndex + 1}`,
         test: session?.kind === 'school' ? 'Okul Testi' : session?.kind === 'extra' ? 'Ekstra Test' : session?.kind === 'repeat' ? 'GTT' : 'Konu Testi',
         phase: String(phase || ''), prompt: String(question.prompt || ''),
@@ -88,28 +95,57 @@
   }
 
   function statsMarkup() {
-    const data = summary();
-    const known = (courses || []).map(item => item[0]);
-    const names = [...known.filter(name => data.byCourse[name]), ...Object.keys(data.byCourse).filter(name => !known.includes(name))];
-    const rows = names.length ? names.map(name => {
-      const row = data.byCourse[name], icon = (courses || []).find(item => item[0] === name)?.[1] || '📘';
-      return `<div class="daily-course-row-v6519"><strong>${icon} ${esc(typeof displayName === 'function' ? displayName(name) : name)}</strong><span>${row.total} soru</span><span class="daily-correct-v6519">${row.correct} doğru</span><span class="daily-wrong-v6519">${row.wrong} yanlış</span></div>`;
-    }).join('') : '<p class="muted">Başla düğmesine bastıktan sonra çözülen sorular burada görünecek.</p>';
-    return `<div class="daily-summary-v6519"><div><b>${data.total}</b><span>Toplam</span></div><div class="daily-correct-v6519"><b>${data.correct}</b><span>Doğru</span></div><button type="button" class="daily-wrong-v6519 daily-wrong-button-v6520" onclick="openDailyWrongsV6520()" ${data.wrong ? '' : 'disabled'}><b>${data.wrong}</b><span>Yanlış · Gör</span></button></div><div class="daily-course-list-v6519">${rows}</div>`;
+    const data=summary(),known=(courses||[]).map(item=>item[0]);
+    const names=[...known.filter(name=>data.byCourse[name]),...Object.keys(data.byCourse).filter(name=>!known.includes(name))];
+    const rows=names.map(name=>{
+      const r=data.byCourse[name],icon=(courses||[]).find(item=>item[0]===name)?.[1]||'📘';
+      return '<tr><th scope="row">'+esc(icon+' '+(typeof displayName==='function'?displayName(name):name))+'</th><td>'+r.total+'</td><td class="daily-correct-v6519">'+r.correct+'</td><td class="daily-wrong-v6519"><button type="button" class="daily-count-wrong-v6666" data-course="'+esc(name)+'" onclick="openDailyWrongsV6520(this.dataset.course)" '+(r.wrong?'':'disabled')+'>'+r.wrong+'</button></td></tr>';
+    }).join('');
+    const count=dailyWrongPool().length;
+    return '<div class="row between"><h3 style="margin:0 0 8px">Günlük Çalışma</h3><small>Bugün</small></div><div class="daily-summary-v6519"><div><b>'+data.total+'</b><span>Toplam</span></div><div class="daily-correct-v6519"><b>'+data.correct+'</b><span>Doğru</span></div><button type="button" class="daily-wrong-v6519 daily-wrong-button-v6520" onclick="openDailyWrongsV6520()" '+(data.wrong?'':'disabled')+'><b>'+data.wrong+'</b><span>Yanlış · Gör</span></button></div><div class="daily-table-wrap-v6666"><table class="daily-table-v6666"><colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Ders</th><th>Soru</th><th>Doğru</th><th>Yanlış</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>Toplam</th><td>'+data.total+'</td><td class="daily-correct-v6519">'+data.correct+'</td><td class="daily-wrong-v6519">'+data.wrong+'</td></tr></tfoot></table></div>'+(names.length?'':'<p class="muted">Başla düğmesine bastıktan sonra çözülen sorular burada görünecek.</p>')+'<div class="daily-actions-v6666"><button type="button" onclick="openDailyWrongsV6520()" '+(data.wrong?'':'disabled')+'>🔍 Yanlış soruları göster</button><button type="button" class="primary" id="daily-gtt-v6666" onclick="startDailyWrongGttV6666()" '+(count?'':'disabled')+'>🧠 Yanlışlardan GTT oluştur ('+count+')</button></div>';
   }
 
-  function wrongMarkup() {
-    const data = summary();
+  function dailyWrongPool(scope=''){
+    const out=new Map();
+    for(const row of summary().wrongDetails){
+      if(scope&&row.course!==scope)continue;
+      const c=row.course,raw=row.question||{};
+      const t=Number.isInteger(row.topicIndex)?row.topicIndex:Number.isInteger(raw.t)?raw.t:(topics[c]||[]).findIndex(x=>x[0]===row.topic);
+      if(!topics[c]?.[t]||!Array.isArray(row.options)||row.options.length<2||!row.options.includes(row.answer)||!row.prompt)continue;
+      const q={...raw,c,t,sourceCourseId:raw.sourceCourseId||c,sourceTopicId:raw.sourceTopicId??t,prompt:row.prompt,options:[...row.options],answer:row.answer,explain:row.explain||'',visualUrl:row.visualUrl||'',sourceLabel:row.sourceLabel||''};
+      const id=String(row.questionId||raw.id||window.__DURU_V651_TEST__?.questionId?.(q)||[c,t,q.prompt,q.answer].join('|'));
+      q.id=id;out.set(id,q);
+    }
+    return [...out.values()];
+  }
+  window.startDailyWrongGttV6666=function(scope=''){
+    const pool=dailyWrongPool(scope);if(!pool.length){alert('Bugün bu seçim için kullanılabilir yanlış soru yok.');return false;}
+    const flow=window.__DURU_V6521_TEST_FLOW__,today=dayKey();
+    flow?.stashPending?.();flow?.stashActive?.();
+    const paused=Object.entries(state.optionalRetrySessionsV6516||{}).find(([,r])=>r?.session?._dailyWrongDayV6666===today&&r.session._dailyWrongCourseV6666===scope);
+    if(paused){const [key,record]=paused;delete state.optionalRetrySessionsV6516[key];localStorage.setItem('duru_teacher_active_test_v617',JSON.stringify(record));persist();document.getElementById('daily-wrongs-modal-v6520')?.remove();return resumeSavedTestV617();}
+    const picked=pool.slice(0,10);
+    if(pool.length>10){const cursors=state.dailyWrongCursorV6666||(state.dailyWrongCursorV6666={}),key=today+'|'+scope,cursor=Number(cursors[key]||0)%pool.length;picked.splice(0,picked.length,...Array.from({length:10},(_,i)=>pool[(cursor+i)%pool.length]));cursors[key]=(cursor+10)%pool.length;persist();}
+    document.getElementById('daily-wrongs-modal-v6520')?.remove();
+    course=scope||'GTT Genel';topic=picked[0].t;
+    const keys=[...new Set(picked.map(q=>q.c+'|'+q.t))],previous=session;
+    startSession(picked,new Set(picked.map(q=>q.c)).size>1?'general':'repeat',keys);
+    if(!session||session===previous||!session.qs?.length)return false;
+    session.kind='repeat';session._wrongOnlyV651=true;session._wrongScopeV651=scope;session._dailyWrongDayV6666=today;session._dailyWrongCourseV6666=scope;session._wrongGttRunIdV6519=makeId();
+    persist();if(typeof recordTestV617==='function')recordTestV617('question');question();return true;
+  };
+  function wrongMarkup(scope='') {
+    const data = summary();data.wrongDetails=data.wrongDetails.filter(row=>!scope||row.course===scope);
     if (!data.wrongDetails.length) return '<p class="muted">Bugün kaydedilmiş yanlış cevap yok.</p>';
     return data.wrongDetails.map((row, index) => `<article class="daily-wrong-card-v6520"><div class="row between"><strong>${esc(row.course)} · ${esc(row.topic)}</strong><span>${index + 1}/${data.wrongDetails.length}</span></div><p class="muted">${esc(row.test)}</p><h3>${esc(row.prompt)}</h3>${row.visualUrl ? `<img src="${esc(row.visualUrl)}" alt="${esc(row.sourceLabel || 'Sorunun kaynak görseli')}">` : ''}<ol type="A">${row.options.map(option => `<li class="${option === row.answer ? 'daily-answer-correct-v6520' : option === row.chosen ? 'daily-answer-wrong-v6520' : ''}">${esc(option)}</li>`).join('')}</ol><p class="daily-answer-wrong-v6520"><b>Verilen cevap:</b> ${esc(row.chosen)}</p><p class="daily-answer-correct-v6520"><b>Doğru cevap:</b> ${esc(row.answer)}</p>${row.explain ? `<p><b>Açıklama:</b> ${esc(row.explain)}</p>` : ''}</article>`).join('');
   }
 
-  window.openDailyWrongsV6520 = function() {
+  window.openDailyWrongsV6520 = function(scope='') {
     document.getElementById('daily-wrongs-modal-v6520')?.remove();
     const modal = document.createElement('div');
     modal.id = 'daily-wrongs-modal-v6520';
     modal.className = 'daily-wrongs-modal-v6520';
-    modal.innerHTML = `<div class="daily-wrongs-inner-v6520" role="dialog" aria-modal="true" aria-label="Bugünün yanlış cevapları"><div class="row between"><h2>Bugünün yanlış cevapları</h2><button type="button">✕ Kapat</button></div><p class="muted">Bu kayıtlar gün değiştiğinde otomatik silinir.</p>${wrongMarkup()}</div>`;
+    modal.innerHTML = `<div class="daily-wrongs-inner-v6520" role="dialog" aria-modal="true" aria-label="Bugünün yanlış cevapları"><div class="row between"><h2>Bugünün yanlış cevapları</h2><button type="button">✕ Kapat</button></div><p class="muted">${scope?esc(scope)+' · ':''}Yalnızca bugünün yanlışları gösterilir. Geçmiş kayıtlar arşivde korunur.</p><button type="button" class="primary" data-course="${esc(scope)}" onclick="startDailyWrongGttV6666(this.dataset.course)" ${dailyWrongPool(scope).length?'':'disabled'}>🧠 Yanlışlardan GTT oluştur (${dailyWrongPool(scope).length})</button>${wrongMarkup(scope)}</div>`;
     modal.querySelector('button').onclick = () => modal.remove();
     document.body.appendChild(modal);
   };
@@ -203,6 +239,8 @@
     return result;
   };
 
+  const style=document.createElement('style');
+  style.textContent='.daily-table-wrap-v6666{width:100%;margin:14px 0;overflow:hidden}.daily-table-v6666{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(11px,3.2vw,14px);font-variant-numeric:tabular-nums}.daily-table-v6666 th,.daily-table-v6666 td{padding:10px 3px;text-align:center;vertical-align:middle;border-bottom:1px solid #8193ad44;overflow-wrap:anywhere}.daily-table-v6666 th:first-child{text-align:left;padding-left:4px}.daily-table-v6666 td+td,.daily-table-v6666 thead th+th{border-left:1px solid #8193ad33}.daily-table-v6666 tfoot{font-weight:800;background:#ffffff0b}.daily-count-wrong-v6666{padding:3px 0!important;min-width:28px;background:transparent!important;color:inherit!important;text-decoration:underline;box-shadow:none!important}.daily-count-wrong-v6666:disabled{text-decoration:none;opacity:1}.daily-actions-v6666{display:grid;gap:8px}.daily-actions-v6666 button{width:100%;text-align:center}.daily-panel-v6519 .daily-summary-v6519>div,.daily-panel-v6519 .daily-summary-v6519>button{min-width:0;padding:10px 3px}.daily-panel-v6519 .daily-summary-v6519 span{font-size:clamp(10px,3vw,13px);text-align:center}.dark .daily-table-v6666{color:#edf2ff}';document.head.append(style);
   ensureToday(true);
   if (typeof view !== 'undefined' && view === 'home') updateHome();
   setInterval(() => {
@@ -211,5 +249,5 @@
     if (before !== state[FIELD]?.day && typeof view !== 'undefined' && view === 'home') updateHome();
   }, 30000);
 
-  window.__DURU_DAILY_V6519_TEST__ = {dayKey, ensureToday, recordAnswer, summary, updateHome, wrongMarkup};
+  window.__DURU_DAILY_V6519_TEST__ = {dayKey, ensureToday, recordAnswer, summary, updateHome, wrongMarkup, dailyWrongPool};
 })();
