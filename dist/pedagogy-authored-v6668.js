@@ -31853,5 +31853,68 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
     "difficultyBasis": "Metinler arası ilişki, çıkarım veya çok koşullu uygulama"
+  },
+  {
+    "id": "PED-V6670-TR-10-MED1",
+    "c": "Türkçe",
+    "t": 10,
+    "prompt": "Bir yarışta Deniz, Ece'den sonra; Ece, Can'dan sonra bitirmiştir. Üç yarışmacı arasında ikinci kimdir?",
+    "answer": "Ece",
+    "options": [
+      "Ece",
+      "Deniz",
+      "Can",
+      "İki kişi birlikte ikinci olmuştur"
+    ],
+    "explain": "Sıralama Can – Ece – Deniz olur.",
+    "hint": "Verilen ilişkileri kısa bir çizelgede göster.",
+    "difficulty": "orta",
+    "skill": "application",
+    "origin": "pedagogy-authored",
+    "_qaGeneratedV6667": true,
+    "difficultyStatus": "author-reviewed-provisional",
+    "difficultyBasis": "Sıralama veya iki koşulun kesişimini belirleme"
+  },
+  {
+    "id": "PED-V6670-TR-10-MED2",
+    "c": "Türkçe",
+    "t": 10,
+    "prompt": "Okulun müzik çalışması salı ve perşembe, resim çalışması pazartesi ve perşembe günleri yapılıyor. İki çalışmaya da aynı gün katılmak isteyen öğrenci hangi günü seçmelidir?",
+    "answer": "Perşembe",
+    "options": [
+      "Pazartesi",
+      "Salı",
+      "Çarşamba",
+      "Perşembe"
+    ],
+    "explain": "İki etkinlik çizelgesindeki ortak gün perşembedir.",
+    "hint": "Verilen ilişkileri kısa bir çizelgede göster.",
+    "difficulty": "orta",
+    "skill": "application",
+    "origin": "pedagogy-authored",
+    "_qaGeneratedV6667": true,
+    "difficultyStatus": "author-reviewed-provisional",
+    "difficultyBasis": "Sıralama veya iki koşulun kesişimini belirleme"
+  },
+  {
+    "id": "PED-V6670-TR-10-MED3",
+    "c": "Türkçe",
+    "t": 10,
+    "prompt": "Bir rafta üst gözde atlas, orta gözde sözlük, alt gözde roman var. Atlasla roman yer değiştirince sözlük hangi konumda kalır?",
+    "answer": "Orta gözde",
+    "options": [
+      "Alt gözde",
+      "Romanla aynı gözde",
+      "Orta gözde",
+      "Üst gözde"
+    ],
+    "explain": "Yalnız atlas ve roman yer değiştirir; sözlük orta gözde kalır.",
+    "hint": "Verilen ilişkileri kısa bir çizelgede göster.",
+    "difficulty": "orta",
+    "skill": "application",
+    "origin": "pedagogy-authored",
+    "_qaGeneratedV6667": true,
+    "difficultyStatus": "author-reviewed-provisional",
+    "difficultyBasis": "Sıralama veya iki koşulun kesişimini belirleme"
   }
 ];
