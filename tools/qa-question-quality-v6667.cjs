@@ -94,7 +94,7 @@ const assert=require('node:assert/strict');
    if(scenario==='resume'){
     startQuiz('Sosyal Bilgiler',0,'normal');if(session?.qs?.length){choose(0);nextQuestion();choose(1);}
    }
-   return {scenario,...info(),balanceAudit:window.__DURU_QA_LAST_BALANCE__||null};
+   return {scenario,...info(),replayMatches:!['wrong-gtt','daily-wrong'].includes(scenario)?null:(session?.qs?.length===10&&session.qs.every(q=>sample().some(x=>x.c===q.c&&x.t===q.t&&x.prompt===q.prompt&&x.answer===q.answer))),balanceAudit:window.__DURU_QA_LAST_BALANCE__||null};
   },{scenario});
   if(scenario==='resume'&&result.n){await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);const after=await p.evaluate(()=>({options:session?.qs?.map(q=>q.options),ids:session?.qs?.map(q=>q.id),index:session?.idx,selected:chosenAnswer}));result.resumeSame=JSON.stringify(result.options)===JSON.stringify(after.options)&&JSON.stringify(result.ids)===JSON.stringify(after.ids)&&result.index===after.index&&result.selected===after.selected;}
   delete result.options;delete result.ids;followup.push(result);
@@ -105,6 +105,6 @@ const assert=require('node:assert/strict');
  const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
- assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.deepEqual(errors,[]);
+ assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
