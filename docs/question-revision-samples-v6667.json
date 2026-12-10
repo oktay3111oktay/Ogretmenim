@@ -1,0 +1,1086 @@
+{
+  "status": "draft-not-loaded",
+  "scope": "one newly authored sample per existing Social Studies and Science topic; source page check pending",
+  "questions": [
+    {
+      "id": "QA-V6667-SOS-0-01",
+      "c": "Sosyal Bilgiler",
+      "t": 0,
+      "topicTitle": "Gruplar ve Rollerimiz",
+      "prompt": "Sınıf başkanı Ece, toplantıda arkadaşlarının fikirlerini dinliyor. Evde ise kendisine verilen sofrayı hazırlama görevini yapıyor. Bu iki örnek birlikte neyi gösterir?",
+      "answer": "Bir kişi farklı gruplarda farklı rol ve sorumluluklar üstlenebilir.",
+      "options": [
+        "Bir kişi farklı gruplarda farklı rol ve sorumluluklar üstlenebilir.",
+        "Bir kişinin rolü bulunduğu gruba göre hiç değişmez.",
+        "Evdeki sorumluluklar okulda da aynen geçerlidir.",
+        "Bir grupta yönetici olmak diğer gruplardaki görevleri ortadan kaldırır."
+      ],
+      "explain": "İki ortamda üstlenilen görevlerin farklı olması, rollerin gruba göre değiştiğini gösterir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          12,
+          19
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-1-01",
+      "c": "Sosyal Bilgiler",
+      "t": 1,
+      "topicTitle": "Kültürel Zenginliklerin Birlikte Yaşamaya Katkısı",
+      "prompt": "Okul şenliğinde öğrenciler farklı yörelerin yemeklerini ve oyunlarını tanıtıyor. Bir grup, başka yöreye ait oyunları da öğreniyor. Bu etkinliğin birlikte yaşama açısından en önemli katkısı nedir?",
+      "answer": "Farklılıkları tanımayı ve karşılıklı saygıyı güçlendirmesi.",
+      "options": [
+        "Bütün öğrencilerin aynı gelenekleri benimsemesini sağlaması.",
+        "Farklılıkları tanımayı ve karşılıklı saygıyı güçlendirmesi.",
+        "Yöresel farklılıkların ortadan kalkmasını sağlaması.",
+        "Her grubun yalnızca kendi kültürünü tanımasını sağlaması."
+      ],
+      "explain": "Kültürel paylaşım farklılıkları ortadan kaldırmadan ortak yaşamı güçlendirir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          20,
+          33
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-2-01",
+      "c": "Sosyal Bilgiler",
+      "t": 2,
+      "topicTitle": "Yardımlaşma ve Dayanışmada Beraberiz",
+      "prompt": "Bir mahallede sel sonrası ailelerin ihtiyaçları farklıdır. Mahalleli yardım malzemelerini önce ihtiyaç listesine göre ayırıyor, sonra dağıtıyor. Bu yaklaşım neden daha etkilidir?",
+      "answer": "Yardımın gerçek ihtiyaca göre ve düzenli biçimde ulaşmasını sağlar.",
+      "options": [
+        "Her aileye aynı malzeme verildiği için ihtiyacı belirlemek gereksizdir.",
+        "Yalnızca en çok malzeme toplayan kişilerin yararlanmasını sağlar.",
+        "Yardımın gerçek ihtiyaca göre ve düzenli biçimde ulaşmasını sağlar.",
+        "Yardımın sadece tek bir gönüllünün sorumluluğunda olmasını sağlar."
+      ],
+      "explain": "İhtiyaçların belirlenmesi kaynakların adil ve verimli kullanımını destekler.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          34,
+          44
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-3-01",
+      "c": "Sosyal Bilgiler",
+      "t": 3,
+      "topicTitle": "İlimizin Göreceli Konumu",
+      "prompt": "Bir krokiye göre okul parkın doğusunda, kütüphane okulun kuzeyindedir. Kütüphaneye göre park hangi yöndedir?",
+      "answer": "Güneybatı",
+      "options": [
+        "Kuzeybatı",
+        "Güneydoğu",
+        "Kuzeydoğu",
+        "Güneybatı"
+      ],
+      "explain": "Park okulun batısında; okul kütüphanenin güneyindedir. Birleştirildiğinde güneybatı yönü bulunur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          50,
+          57
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-4-01",
+      "c": "Sosyal Bilgiler",
+      "t": 4,
+      "topicTitle": "Doğal ve Beşerî Çevremizdeki Değişim",
+      "prompt": "Bir ilçede tarım alanlarının bir kısmı konutlara dönüştürülmüş, araç trafiği artmıştır. Bu iki bilgiye dayanarak hangi sonuç en iyi desteklenir?",
+      "answer": "İnsan faaliyetleri hem arazi kullanımını hem ulaşım koşullarını değiştirebilir.",
+      "options": [
+        "İnsan faaliyetleri hem arazi kullanımını hem ulaşım koşullarını değiştirebilir.",
+        "Tarım alanlarının azalması doğal olayların hiç gerçekleşmediğini gösterir.",
+        "Trafiğin artması ilçedeki bütün doğal alanların yok olduğunu kanıtlar.",
+        "Konut yapılması her zaman tarımsal üretimi artırır."
+      ],
+      "explain": "Konutlaşma beşerî çevreyi ve arazi kullanımını değiştirir; trafik de insan faaliyetlerinden etkilenir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          58,
+          69
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-5-01",
+      "c": "Sosyal Bilgiler",
+      "t": 5,
+      "topicTitle": "İlimizde Yaşanabilecek Afetler ve Etkileri",
+      "prompt": "Aynı büyüklükteki iki depremden sonra A ilçesinde hasar az, B ilçesinde hasar fazladır. B ilçesindeki binaların önemli bölümünün dayanıksız olduğu biliniyor. Hangi çıkarım yapılabilir?",
+      "answer": "Afetin etkisi, yapıların dayanıklılığı ve hazırlık düzeyine göre değişebilir.",
+      "options": [
+        "Depremin büyüklüğü hasarı tek başına her durumda açıklar.",
+        "Afetin etkisi, yapıların dayanıklılığı ve hazırlık düzeyine göre değişebilir.",
+        "Dayanıklı binalar depremin oluşmasını engeller.",
+        "A ilçesinde deprem gerçekleşmemiş olmalıdır."
+      ],
+      "explain": "Tehlikenin büyüklüğü aynı olsa bile kırılganlık ve hazırlık hasarı etkileyebilir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          70,
+          81
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-6-01",
+      "c": "Sosyal Bilgiler",
+      "t": 6,
+      "topicTitle": "Ülkemize Komşu Devletler",
+      "prompt": "Bir öğrenci Türkiye'nin komşularını gruplandırıyor: Bulgaristan ve Yunanistan batıda; Gürcistan ve Ermenistan doğuda; Irak ve Suriye güneyde. İran'ı hangi gruba eklemelidir?",
+      "answer": "Doğudaki kara komşuları",
+      "options": [
+        "Batıdaki kara komşuları",
+        "Güneydeki deniz komşuları",
+        "Doğudaki kara komşuları",
+        "Kuzeydeki deniz komşuları"
+      ],
+      "explain": "İran, Türkiye'nin doğu sınırındaki kara komşularındandır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          82,
+          92
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-7-01",
+      "c": "Sosyal Bilgiler",
+      "t": 7,
+      "topicTitle": "Ortak Kültürel Mirasımız",
+      "prompt": "Bir tarihî yapıyı ziyaret eden öğrenci grubunun amacı hem yapıyı tanıtmak hem gelecek kuşaklara korunarak aktarılmasına katkı sağlamaktır. Hangi çalışma bu iki amacı birlikte karşılar?",
+      "answer": "Yapının geçmişini araştırıp zarar vermeden fotoğraflarla tanıtmak.",
+      "options": [
+        "Yapıdan küçük taşlar alıp okulda sergilemek.",
+        "Yapının duvarına ziyaret tarihini kazımak.",
+        "Yapının eski bölümlerini izin almadan modern malzemeyle değiştirmek.",
+        "Yapının geçmişini araştırıp zarar vermeden fotoğraflarla tanıtmak."
+      ],
+      "explain": "Belgeleme ve tanıtma kültürel mirasın korunmasıyla birlikte yürütülebilir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          100,
+          109
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-8-01",
+      "c": "Sosyal Bilgiler",
+      "t": 8,
+      "topicTitle": "Anadolu’nun İlk Yerleşim Yerlerinde Yaşam",
+      "prompt": "Kazıda tahıl depoları, kalıcı evler ve öğütme taşları bulunmuştur. Bu bulguların birlikte desteklediği en güçlü çıkarım hangisidir?",
+      "answer": "İnsanlar yerleşik yaşam sürmüş ve tarımsal ürünleri işlemiştir.",
+      "options": [
+        "İnsanlar yerleşik yaşam sürmüş ve tarımsal ürünleri işlemiştir.",
+        "İnsanlar yalnızca avcılık yapmış ve sürekli yer değiştirmiştir.",
+        "Yerleşimde yazı kesinlikle kullanılmıştır.",
+        "Yerleşimde hiçbir üretim yapılmamıştır."
+      ],
+      "explain": "Kalıcı evler yerleşik yaşama, depolar ve öğütme taşları tarımsal ürünlere işaret eder.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          110,
+          127
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-9-01",
+      "c": "Sosyal Bilgiler",
+      "t": 9,
+      "topicTitle": "Mezopotamya ve Anadolu Medeniyetlerinin Ortak Kültürel Mirasa Katkıları",
+      "prompt": "Bir kazıda ticaret işlemlerinin kaydedildiği kil tabletler bulunuyor. Başka bir yerleşimde benzer kayıt işaretlerine rastlanıyor. Hangi yorum kanıtların sınırını aşmaz?",
+      "answer": "Yazılı kayıt yöntemlerinin toplumlar arasında yayılmış olması mümkündür.",
+      "options": [
+        "İki yerleşimde yaşayan herkes aynı dili konuşmuştur.",
+        "Yazılı kayıt yöntemlerinin toplumlar arasında yayılmış olması mümkündür.",
+        "İki yerleşim kesinlikle aynı devlet tarafından yönetilmiştir.",
+        "Yazı yalnızca bu iki yerleşimde kullanılmıştır."
+      ],
+      "explain": "Benzer kayıtlar kültürel etkileşim olasılığını destekler; ortak devlet veya dil kesinleşmez.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          128,
+          144
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-10-01",
+      "c": "Sosyal Bilgiler",
+      "t": 10,
+      "topicTitle": "Demokrasi ve Cumhuriyetin Temel Nitelikleri",
+      "prompt": "Sınıf temsilcisi seçilirken adaylar düşüncelerini açıklıyor, öğrenciler gizli oy veriyor ve sonuçlar açıkça sayılıyor. Seçilmeyen adayların görüşlerine de saygı gösteriliyor. Bu süreç hangi iki demokratik ilkeyi birlikte yansıtır?",
+      "answer": "Katılım ve farklı görüşlere saygı",
+      "options": [
+        "Tek kişinin karar vermesi ve zorunlu destek",
+        "Çoğunluğun bütün haklara sahip olması ve denetimsizlik",
+        "Katılım ve farklı görüşlere saygı",
+        "Adayların eşit olmayan oy hakkı ve kapalı sayım"
+      ],
+      "explain": "Seçime katılma ve farklı görüşlerin korunması demokratik yaşamın temelidir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          12,
+          23
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-11-01",
+      "c": "Sosyal Bilgiler",
+      "t": 11,
+      "topicTitle": "Etkin Vatandaşın Özellikleri",
+      "prompt": "Bir parkın bakımsız olduğunu gören Deniz fotoğraf çekip belediyeye başvuruyor, arkadaşlarıyla gönüllü temizlik etkinliği düzenliyor. Bu davranışlar hangi özelliği birlikte gösterir?",
+      "answer": "Hak arama ve toplumsal sorumluluk üstlenme",
+      "options": [
+        "Yalnızca kişisel çıkarını gözetme",
+        "Kamu kurumlarının görevini bütünüyle üstlenme",
+        "Sorunu görmezden gelerek başkalarını bekleme",
+        "Hak arama ve toplumsal sorumluluk üstlenme"
+      ],
+      "explain": "Kurumlara başvurma ve ortak çalışmaya katılma etkin vatandaşlık davranışlarıdır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          24,
+          33
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-12-01",
+      "c": "Sosyal Bilgiler",
+      "t": 12,
+      "topicTitle": "Temel Hak ve Sorumluluklarımız",
+      "prompt": "Okul kütüphanesinden herkes kitap ödünç alabiliyor. Öğrencilerin kitapları zamanında ve zarar vermeden iade etmeleri isteniyor. Bu kuralla ilgili hangi yorum doğrudur?",
+      "answer": "Bir haktan yararlanırken başkalarının da aynı haktan yararlanmasını sağlayan sorumluluklar vardır.",
+      "options": [
+        "Bir haktan yararlanırken başkalarının da aynı haktan yararlanmasını sağlayan sorumluluklar vardır.",
+        "Kitap ödünç alma hakkı yalnızca ilk gelen öğrencilere aittir.",
+        "Kitapları iade etmek hakkın ortadan kaldırılmasıdır.",
+        "Kitabı alan öğrenci başkalarının kullanımını düşünmek zorunda değildir."
+      ],
+      "explain": "Zamanında iade, diğer öğrencilerin kullanım hakkını korur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          34,
+          49
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-13-01",
+      "c": "Sosyal Bilgiler",
+      "t": 13,
+      "topicTitle": "Sorunlarımızın Çözümünde Kurumlar",
+      "prompt": "Mahallede sokak lambaları çalışmıyor, bir öğrencinin okul kaydıyla ilgili de sorun var. İki sorun için sırasıyla hangi başvuru yolu daha uygundur?",
+      "answer": "İlgili elektrik dağıtım birimi ve okul yönetimi",
+      "options": [
+        "Okul yönetimi ve kütüphane",
+        "İlgili elektrik dağıtım birimi ve okul yönetimi",
+        "Hastane ve elektrik dağıtım birimi",
+        "Kütüphane ve hastane"
+      ],
+      "explain": "Kurumların görev alanı farklıdır; sorun ilgili birime iletilmelidir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          50,
+          60
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-14-01",
+      "c": "Sosyal Bilgiler",
+      "t": 14,
+      "topicTitle": "Kaynaklarımızın Verimli Kullanımı",
+      "prompt": "Bir okulda muslukların açık unutulması nedeniyle su tüketimi artıyor. Yönetim kaçakları onarıyor ve öğrenciler tüketimi haftalık ölçüyor. Bu iki adımın ortak amacı nedir?",
+      "answer": "Su kaybını azaltmak ve tasarrufun etkisini ölçmek.",
+      "options": [
+        "Su kullanımını tamamen durdurmak.",
+        "Yalnızca su faturası tutarını tahmin etmek.",
+        "Su kaybını azaltmak ve tasarrufun etkisini ölçmek.",
+        "Suyun doğal bir kaynak olma özelliğini değiştirmek."
+      ],
+      "explain": "Onarım israfı azaltır, düzenli ölçüm sonuçların değerlendirilmesini sağlar.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          68,
+          84
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-15-01",
+      "c": "Sosyal Bilgiler",
+      "t": 15,
+      "topicTitle": "Bütçemi Planlıyorum",
+      "prompt": "Elif'in 300 TL haftalık bütçesi vardır. Ulaşım için 120 TL, yemek için 100 TL ayırmıştır. 60 TL'lik kitap almak ve en az 30 TL biriktirmek istiyor. Hangi karar bütçeye uygundur?",
+      "answer": "Kitap için 50 TL veya daha düşük fiyatlı bir seçenek aramak.",
+      "options": [
+        "60 TL'lik kitabı alıp 30 TL biriktirdiğini kabul etmek.",
+        "Ulaşım ve yemek parasını değiştirmeden 80 TL'lik kitap almak.",
+        "Kitabı alıp kalan 20 TL'yi 30 TL olarak kaydetmek.",
+        "Kitap için 50 TL veya daha düşük fiyatlı bir seçenek aramak."
+      ],
+      "explain": "Zorunlu harcamalardan sonra 80 TL kalır. 30 TL birikim için kitap bütçesi en fazla 50 TL'dir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          85,
+          99
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-16-01",
+      "c": "Sosyal Bilgiler",
+      "t": 16,
+      "topicTitle": "İlimizdeki Ekonomik Faaliyetler",
+      "prompt": "Bir kıyı ilçesinde balıkçılık, liman taşımacılığı ve otel işletmeciliği yaygındır. Bu faaliyetler hakkında hangi çıkarım daha güçlüdür?",
+      "answer": "Coğrafi özellikler birden fazla ekonomik faaliyetin gelişmesini destekleyebilir.",
+      "options": [
+        "Coğrafi özellikler birden fazla ekonomik faaliyetin gelişmesini destekleyebilir.",
+        "Kıyıda bulunmak sanayi ve tarımın hiçbir yerde gelişemeyeceğini gösterir.",
+        "Ekonomik faaliyetler çevre özelliklerinden bağımsızdır.",
+        "Balıkçılık ve otelcilik aynı tür üretim faaliyetidir."
+      ],
+      "explain": "Kıyı konumu balıkçılık, ulaşım ve turizmi destekleyebilir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          100,
+          112
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-17-01",
+      "c": "Sosyal Bilgiler",
+      "t": 17,
+      "topicTitle": "Teknolojik Gelişmelerin Toplum Hayatına Etkileri",
+      "prompt": "Bir belediye ulaşım saatlerini mobil uygulamaya taşımıştır. Bazı yaşlı vatandaşlar akıllı telefon kullanamamaktadır. Hangi çözüm teknolojinin yararını korurken sorunu azaltır?",
+      "answer": "Uygulamayı sürdürüp duraklarda ve telefon hattında da saat bilgisi sunmak.",
+      "options": [
+        "Bütün basılı bilgileri kaldırıp herkesin telefon almasını beklemek.",
+        "Uygulamayı sürdürüp duraklarda ve telefon hattında da saat bilgisi sunmak.",
+        "Uygulamayı kaldırıp hiçbir ulaşım bilgisi sunmamak.",
+        "Saat bilgilerini yalnızca ücretli üyelerle paylaşmak."
+      ],
+      "explain": "Birden fazla erişim kanalı, teknolojinin sağladığı kolaylığı korurken dışlanmayı azaltır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          120,
+          129
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-SOS-18-01",
+      "c": "Sosyal Bilgiler",
+      "t": 18,
+      "topicTitle": "Teknolojik Ürünlerin Bilinçli Kullanımı",
+      "prompt": "Bir oyun sitesinden Duru'ya ödül kazanması için hesap şifresini paylaşmasını isteyen mesaj gelir. Mesajda tanıdığı bir oyunun logosu da vardır. En güvenli davranış hangisidir?",
+      "answer": "Şifreyi paylaşmadan mesajı bir yetişkine göstermek ve resmî kanalı kontrol etmek.",
+      "options": [
+        "Logo bulunduğu için mesajı güvenilir kabul etmek.",
+        "Şifreyi gönderdikten sonra hesabı kontrol etmek.",
+        "Şifreyi paylaşmadan mesajı bir yetişkine göstermek ve resmî kanalı kontrol etmek.",
+        "Mesajdaki bağlantıya girip kişisel bilgileri doğrulamak."
+      ],
+      "explain": "Logo tek başına güvenilirlik kanıtı değildir; şifre paylaşılmamalıdır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          130,
+          142
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-0-01",
+      "c": "Fen Bilimleri",
+      "t": 0,
+      "topicTitle": "Güneş’in yapısı ve dönme hareketi",
+      "prompt": "Güneş yüzeyindeki bir leke, birkaç gün boyunca görüntülerde doğudan batıya doğru yer değiştiriyor. Bu gözlem hangi sonucu destekler?",
+      "answer": "Güneş kendi ekseni etrafında döner.",
+      "options": [
+        "Güneş Dünya'nın çevresinde dolanır.",
+        "Güneş'in bütün yüzeyi her gün yok olur.",
+        "Güneş yalnızca Dünya'dan ışık alır.",
+        "Güneş kendi ekseni etrafında döner."
+      ],
+      "explain": "Yüzeydeki işaretin zamanla konum değiştirmesi dönme hareketine kanıt oluşturur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          21,
+          25
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-1-01",
+      "c": "Fen Bilimleri",
+      "t": 1,
+      "topicTitle": "Ay’ın özellikleri ve hareketleri",
+      "prompt": "Bir öğrenci Ay modelini aydınlatmak için el feneri kullanıyor. Fener kapatıldığında model karanlık kalıyor. Bu model Ay'ın hangi özelliğini açıklamak için uygundur?",
+      "answer": "Ay'ın Güneş ışığını yansıtarak görünmesi",
+      "options": [
+        "Ay'ın Güneş ışığını yansıtarak görünmesi",
+        "Ay'ın kendiliğinden ışık üretmesi",
+        "Ay'ın Dünya'dan daha sıcak olması",
+        "Ay'ın hiç dönmemesi"
+      ],
+      "explain": "Fener Güneş'i temsil eder; model ışığı kendisi üretmez.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          27,
+          34
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-2-01",
+      "c": "Fen Bilimleri",
+      "t": 2,
+      "topicTitle": "Ay’ın evreleri",
+      "prompt": "Bir öğrenci Ay'ı ilk dördün evresinde gözlemliyor. Yaklaşık bir hafta sonra hava açıksa hangi ana evreyi görmeyi bekler?",
+      "answer": "Dolunay",
+      "options": [
+        "Yeni ay",
+        "Dolunay",
+        "Son dördün",
+        "Yine ilk dördün"
+      ],
+      "explain": "Ana evreler sırasıyla yeni ay, ilk dördün, dolunay, son dördündür.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          35,
+          43
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-3-01",
+      "c": "Fen Bilimleri",
+      "t": 3,
+      "topicTitle": "Güneş, Dünya ve Ay’ın hareketleri",
+      "prompt": "Bir modelde Dünya'nın kendi ekseni etrafındaki dönmesi durduruluyor ancak Güneş çevresindeki dolanması sürdürülüyor. Hangi olayın olağan günlük döngüsü doğrudan bozulur?",
+      "answer": "Gece ve gündüzün düzenli olarak yaklaşık 24 saatte değişmesi",
+      "options": [
+        "Dünya'nın Güneş çevresindeki yıllık dolanması",
+        "Ay'ın Dünya çevresindeki dolanması",
+        "Gece ve gündüzün düzenli olarak yaklaşık 24 saatte değişmesi",
+        "Güneş'in kendi ekseni çevresinde dönmesi"
+      ],
+      "explain": "Günlük gece-gündüz değişiminin temel nedeni Dünya'nın kendi ekseninde dönmesidir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          45,
+          49
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-4-01",
+      "c": "Fen Bilimleri",
+      "t": 4,
+      "topicTitle": "Kuvvetin özellikleri ve ölçülmesi",
+      "prompt": "Bir dinamometrede 10 eşit aralık vardır ve en büyük değer 20 N'dur. Cisim asıldığında gösterge altıncı aralığı gösteriyor. Kuvvet kaç N'dur?",
+      "answer": "12 N",
+      "options": [
+        "6 N",
+        "10 N",
+        "16 N",
+        "12 N"
+      ],
+      "explain": "Her aralık 2 N; altı aralık 12 N'dur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          60,
+          68
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-5-01",
+      "c": "Fen Bilimleri",
+      "t": 5,
+      "topicTitle": "Kütle ve ağırlık",
+      "prompt": "Dünya'da ağırlığı 60 N olan bir cismin Ay'daki ağırlığı daha küçüktür. Cisim aynı olduğuna göre hangi büyüklük değişmeden kalır?",
+      "answer": "Kütle",
+      "options": [
+        "Kütle",
+        "Ağırlık",
+        "Yer çekimi kuvveti",
+        "Dinamometrenin gösterdiği değer"
+      ],
+      "explain": "Kütle madde miktarıdır; ağırlık çekim kuvvetine bağlıdır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          70,
+          76
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-6-01",
+      "c": "Fen Bilimleri",
+      "t": 6,
+      "topicTitle": "Sürtünme kuvveti",
+      "prompt": "Özdeş oyuncak arabalar aynı eğimden bırakılıyor. Biri halıda 40 cm, diğeri düz zeminde 120 cm ilerliyor. Deneyin en güçlü sonucu nedir?",
+      "answer": "Diğer koşullar eşitse halıda hareketi engelleyen sürtünme daha fazladır.",
+      "options": [
+        "Halının üzerinde arabanın kütlesi artmıştır.",
+        "Diğer koşullar eşitse halıda hareketi engelleyen sürtünme daha fazladır.",
+        "Düz zemin arabaya sürekli yeni enerji üretmiştir.",
+        "Araba halıya çıkınca yer çekimi ortadan kalkmıştır."
+      ],
+      "explain": "Aynı başlangıç koşullarında daha kısa ilerleme, daha fazla sürtünmeyle uyumludur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          78,
+          89
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-7-01",
+      "c": "Fen Bilimleri",
+      "t": 7,
+      "topicTitle": "Hücre ve organelleri",
+      "prompt": "Bir hücre modelinde hücre zarı hasarlı, çekirdek sağlamdır. Hangi işlevin öncelikle aksaması beklenir?",
+      "answer": "Hücreye madde giriş ve çıkışının düzenlenmesi",
+      "options": [
+        "Kalıtsal bilginin çekirdekte bulunması",
+        "Hücrenin bütün organellerinin aynı görevi yapması",
+        "Hücreye madde giriş ve çıkışının düzenlenmesi",
+        "Bitkide kök ve yaprağın oluşması"
+      ],
+      "explain": "Hücre zarı madde alışverişini düzenler.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          100,
+          110
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-8-01",
+      "c": "Fen Bilimleri",
+      "t": 8,
+      "topicTitle": "Hücreden organizmaya",
+      "prompt": "Kalp kası hücreleri birlikte çalışarak kalp kası dokusunu oluşturur. Kalp, farklı dokulardan oluşur ve dolaşım sisteminde görev alır. Bu örnekte düzen doğru olarak nasıl sıralanır?",
+      "answer": "Hücre → doku → organ → sistem",
+      "options": [
+        "Doku → hücre → sistem → organ",
+        "Organ → hücre → doku → sistem",
+        "Hücre → organ → sistem → doku",
+        "Hücre → doku → organ → sistem"
+      ],
+      "explain": "Benzer görevli hücreler dokuyu, dokular organı, organlar sistemi oluşturur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          111,
+          115
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-9-01",
+      "c": "Fen Bilimleri",
+      "t": 9,
+      "topicTitle": "Destek ve hareket sistemi",
+      "prompt": "Bir kişi dirseğini bükerken bir kas kısalır, karşısındaki kas gevşer. Bu gözlem hareketle ilgili hangi sonucu destekler?",
+      "answer": "Kaslar kemiklerle birlikte ve karşılıklı çalışabilir.",
+      "options": [
+        "Kaslar kemiklerle birlikte ve karşılıklı çalışabilir.",
+        "Kaslar kemiklere gerek duymadan eklem oluşturur.",
+        "Kemikler kasılma yoluyla kendi uzunluklarını değiştirir.",
+        "Bütün kaslar hareket sırasında aynı anda kısalır."
+      ],
+      "explain": "Kasların karşılıklı çalışması eklem hareketlerini sağlar.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          117,
+          128
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-10-01",
+      "c": "Fen Bilimleri",
+      "t": 10,
+      "topicTitle": "Destek ve hareket sisteminin sağlığı",
+      "prompt": "Bir öğrencinin çantası çok ağırdır ve sürekli tek omzunda taşımaktadır. Ayrıca uzun süre hareketsiz oturmaktadır. Hangi değişiklik iki riskin de azaltılmasına yardımcı olur?",
+      "answer": "Çantayı hafifletip iki askıyla taşımak ve düzenli hareket etmek.",
+      "options": [
+        "Daha ağır çantayı diğer omuzda taşımak ve aynı süre oturmak.",
+        "Çantayı hafifletip iki askıyla taşımak ve düzenli hareket etmek.",
+        "Çantanın askılarını uzatıp hareketi tamamen bırakmak.",
+        "Çantayı tek elde taşımak ve daha uzun süre oturmak."
+      ],
+      "explain": "Dengeli yük taşıma ve hareket destek-hareket sistemini korumaya yardımcıdır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 1,
+        "range": [
+          129,
+          135
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-11-01",
+      "c": "Fen Bilimleri",
+      "t": 11,
+      "topicTitle": "Işığın yayılması",
+      "prompt": "Üç kartonda açılan küçük deliklerden bir mum alevi görülüyor. Ortadaki karton yana kaydırılınca alev görünmüyor. Bu deney hangi özelliği destekler?",
+      "answer": "Işığın homojen ortamda doğrusal yayılması",
+      "options": [
+        "Işığın her engelden geçebilmesi",
+        "Işığın yalnızca sıvılarda yayılması",
+        "Işığın homojen ortamda doğrusal yayılması",
+        "Işığın kaynağı olmadan oluşması"
+      ],
+      "explain": "Delikler aynı doğrultuda olmadığında ışık gözlemciye ulaşamaz.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          16,
+          23
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-12-01",
+      "c": "Fen Bilimleri",
+      "t": 12,
+      "topicTitle": "Maddenin ışık geçirgenliği",
+      "prompt": "Bir öğrenci arkasındaki yazıyı net gösteren, bulanık gösteren ve hiç göstermeyen üç malzemeyi sıralıyor. Bu sıralama sırasıyla hangi madde türlerine karşılık gelir?",
+      "answer": "Saydam, yarı saydam, opak",
+      "options": [
+        "Opak, yarı saydam, saydam",
+        "Yarı saydam, opak, saydam",
+        "Saydam, opak, yarı saydam",
+        "Saydam, yarı saydam, opak"
+      ],
+      "explain": "Net görüntü saydam, bulanık görüntü yarı saydam; görüntünün olmaması opak malzemeyi gösterir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          25,
+          33
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-13-01",
+      "c": "Fen Bilimleri",
+      "t": 13,
+      "topicTitle": "Tam gölgenin oluşumu",
+      "prompt": "Bir el feneri ve perde sabitken opak bir top ışık kaynağına yaklaştırılıyor. Diğer koşullar aynıysa tam gölgenin büyüklüğü nasıl değişir?",
+      "answer": "Artar",
+      "options": [
+        "Artar",
+        "Azalır",
+        "Değişmez",
+        "Tamamen yok olur"
+      ],
+      "explain": "Kaynağa yaklaşan cismin perde üzerinde oluşturduğu gölge genellikle büyür.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          35,
+          43
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-14-01",
+      "c": "Fen Bilimleri",
+      "t": 14,
+      "topicTitle": "Maddenin tanecikli yapısı",
+      "prompt": "Kapalı bir şırınganın ucu tıkalıyken içindeki hava sıkıştırılabiliyor. Aynı işlem suyla yapıldığında sıkıştırmak çok daha zordur. Bu gözlem hangi tanecik modeliyle açıklanır?",
+      "answer": "Gaz tanecikleri arasındaki boşluk sıvılara göre daha fazladır.",
+      "options": [
+        "Sıvı tanecikleri tamamen yok olur.",
+        "Gaz tanecikleri arasındaki boşluk sıvılara göre daha fazladır.",
+        "Gaz taneciklerinin kütlesi yoktur.",
+        "Sıvı tanecikleri hiç hareket etmez."
+      ],
+      "explain": "Gazlarda tanecikler arasındaki mesafe daha büyük olduğu için sıkıştırılabilirlik artar.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          54,
+          63
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-15-01",
+      "c": "Fen Bilimleri",
+      "t": 15,
+      "topicTitle": "Isı ve sıcaklık",
+      "prompt": "Aynı sıcaklıktaki bir bardak su ve bir kova su, özdeş koşullarda eşit miktarda enerji alıyor. Isı kayıpları ihmal edilirse hangisinin sıcaklık artışı daha büyük olur?",
+      "answer": "Bardaktaki suyun",
+      "options": [
+        "Kovadaki suyun",
+        "İkisinin kesinlikle aynı",
+        "Bardaktaki suyun",
+        "İkisinin de sıcaklığı azalır"
+      ],
+      "explain": "Daha az su miktarına aynı enerji verildiğinde sıcaklık artışı daha büyük olur.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          65,
+          73
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-16-01",
+      "c": "Fen Bilimleri",
+      "t": 16,
+      "topicTitle": "Maddenin hâl değişimi",
+      "prompt": "Bir kapta buz erirken ısı alıyor. Daha sonra aynı su dondurucuya konuyor ve donuyor. Bu iki süreçte enerji aktarımı nasıl gerçekleşir?",
+      "answer": "Erimede ısı alınır, donmada ısı verilir.",
+      "options": [
+        "Erimede ısı verilir, donmada ısı alınır.",
+        "Her iki süreçte de ısı alınır.",
+        "Her iki süreçte de ısı verilmez.",
+        "Erimede ısı alınır, donmada ısı verilir."
+      ],
+      "explain": "Erime ısı alan, donma ısı veren hâl değişimleridir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          75,
+          84
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-17-01",
+      "c": "Fen Bilimleri",
+      "t": 17,
+      "topicTitle": "Madde ve ısı iletimi",
+      "prompt": "Sıcak su bulunan iki özdeş bardaktan biri yün kumaşla sarılmıştır. Bir süre sonra sarılı bardaktaki su daha sıcaktır. Bunun nedeni nedir?",
+      "answer": "Yün, çevreye ısı aktarımını yavaşlatmıştır.",
+      "options": [
+        "Yün, çevreye ısı aktarımını yavaşlatmıştır.",
+        "Yün suya sürekli ısı üretmiştir.",
+        "Yün suyun sıcaklığını başlangıçta artırmıştır.",
+        "Yün, suyun kütlesini artırmıştır."
+      ],
+      "explain": "Yalıtım ısı kaybını yavaşlatır; kendiliğinden enerji üretmez.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          86,
+          95
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-18-01",
+      "c": "Fen Bilimleri",
+      "t": 18,
+      "topicTitle": "Devre elemanları ve devre şeması",
+      "prompt": "Pil ve ampulü sağlam olan bir basit devrede anahtar kapatıldığı hâlde ampul yanmıyor. Bir bağlantı kablosunun ucu boşta kalmış. Sorun nasıl giderilir?",
+      "answer": "Kablonun ucunu uygun bağlantı noktasına takıp devreyi tamamlamak.",
+      "options": [
+        "Ampulü devreden tamamen çıkarmak.",
+        "Kablonun ucunu uygun bağlantı noktasına takıp devreyi tamamlamak.",
+        "Pilin iki ucunu doğrudan birbirine bağlamak.",
+        "Anahtarı açık bırakıp bağlantıyı değiştirmemek."
+      ],
+      "explain": "Akımın geçebilmesi için kapalı devre gerekir.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          107,
+          119
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-19-01",
+      "c": "Fen Bilimleri",
+      "t": 19,
+      "topicTitle": "Ampul parlaklığını etkileyen değişkenler",
+      "prompt": "Bir öğrenci özdeş ampullerin parlaklığına pil sayısının etkisini araştırıyor. Hangi iki devreyi karşılaştırması en uygundur?",
+      "answer": "Bir ampul–bir pil ile bir ampul–iki özdeş seri pil",
+      "options": [
+        "Bir ampul–bir pil ile iki ampul–iki pil",
+        "İki farklı ampul–bir pil ile bir farklı ampul–iki pil",
+        "Bir ampul–bir pil ile bir ampul–iki özdeş seri pil",
+        "Bir ampul–bir pil ile iki ampul–bir pil"
+      ],
+      "explain": "Yalnız pil sayısı değiştirilmelidir; ampul sayısı ve türü sabit tutulmalıdır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          121,
+          127
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    },
+    {
+      "id": "QA-V6667-FEN-20-01",
+      "c": "Fen Bilimleri",
+      "t": 20,
+      "topicTitle": "Evsel atıklar ve geri dönüşüm",
+      "prompt": "Evde temiz karton, cam şişe ve yemek artıkları birikiyor. Hangi uygulama geri dönüşümü kolaylaştırır ve atıkların kirlenmesini azaltır?",
+      "answer": "Karton ve camı uygun ayrı toplama kutularına, yemek artıklarını organik atık bölümüne koymak.",
+      "options": [
+        "Bütün atıkları aynı torbada karıştırmak.",
+        "Kartonları yemek artıklarıyla ıslatıp cam kutusuna atmak.",
+        "Cam şişeleri kırıp yemek artıklarının arasına koymak.",
+        "Karton ve camı uygun ayrı toplama kutularına, yemek artıklarını organik atık bölümüne koymak."
+      ],
+      "explain": "Atıkları türüne göre ve kirletmeden ayırmak geri dönüşüm sürecini kolaylaştırır.",
+      "origin": "qa-original-draft",
+      "difficulty": "orta",
+      "difficultyStatus": "provisional-content-review",
+      "sourceRef": {
+        "book": 2,
+        "range": [
+          138,
+          153
+        ],
+        "verifiedAgainstPage": false
+      },
+      "answerKeyUploaded": false
+    }
+  ]
+}
