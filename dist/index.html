@@ -6367,8 +6367,12 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     const fresh=all.filter(q=>!normal.has(questionId(q))&&!used.has(questionId(q)));
     const unused=all.filter(q=>!used.has(questionId(q))&&!fresh.some(x=>questionId(x)===questionId(q)));
     const attempt=Number(state.requiredExtraV651[k]?.extraAttempts||0),fallback=all.length?all.slice((attempt*10)%all.length).concat(all.slice(0,(attempt*10)%all.length)):[];
-    const seen=new Set(),selected=[];
-    [...fresh,...unused,...fallback].forEach(q=>{const id=questionId(q);if(selected.length>=10||seen.has(id))return;seen.add(id);selected.push(q)});
+    const seen=new Set(),seenPrompt=new Set(),selected=[];
+    [...fresh,...unused,...fallback].forEach(q=>{
+      const id=questionId(q),promptKey=String(q.prompt||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')+'|'+String(q.visualUrl||'');
+      if(selected.length>=10||seen.has(id)||seenPrompt.has(promptKey))return;
+      seen.add(id);seenPrompt.add(promptKey);selected.push(q);
+    });
     if(selected.length===10){recordQuestionHistory('extraQuestionHistoryV651',c,t,selected);persist()}
     return selected;
   }
