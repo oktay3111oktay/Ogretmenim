@@ -15,11 +15,36 @@ const sourceLocked=q=>!!q&&!!(q.sourceId||q.din511Source||q.deepPageVerifiedV665
 const locked=q=>!q||sourceLocked(q)||quality.protectedQuestion(q);
 function eligible(q){
  if(locked(q))return false;
- return q._qaGeneratedV6667===true||q.origin==='meb-source-adapted'||((q.origin==='source-adapted'||q.origin==='source-based-original')&&q.sourceType==='MEB'&&q.schoolSource===false)||/^T6520-[AC]-|^MEB-TR-|^TR-MEB-V6570-|^FEN-\d+-\d+-(?:normal|extra)$|^SOS-\d+-\d+-[EN]$|^v621-extra-|^MAT\.5\.\d+\.\d+\|\d+$/.test(String(q.id||''));
+ return q._qaGeneratedV6667===true||q.origin==='meb-source-adapted'||((q.origin==='source-adapted'||q.origin==='source-based-original')&&q.sourceType==='MEB'&&q.schoolSource===false)||/^T6520-[AC]-|^T6520-OLD-T-|^MEB-TR-|^TR-MEB-V6570-|^FEN-\d+-\d+-(?:normal|extra)$|^SOS-\d+-\d+-[EN]$|^v621-extra-|^MAT\.5\.\d+\.\d+\|\d+$/.test(String(q.id||''));
+}
+// Reviewed difficulty by stable ID for application-authored Turkish questions.
+// K = direct identification, O = application/interpretation; no source answer-key row is retagged.
+const turkishLevels={
+ 'ilelev-nokta-virgul':'OKKKKKKOKO',
+ 'ilelev-buyuk-harf':'-KKKKOKKKK',
+ 'ilelev-deyim-atasozu':'KKOOKKKOKO',
+ 'ilelev-ikileme-pekistirme':'KKKKOOKKOO',
+ 'ilelev-isim-fiil':'OKOKKOOOOO',
+ 'turkish_eck_1':'OOKOKOOOOO',
+ 'turkish_eck_2':'OKOOOOOOOO'
+};
+const themeLevels=['OOOOKOKOKK','KOKKKOOOKO','KKOKOKOKOO','KKOKKOKOKO','KOKKOOOKKO','KOKOKOKOKO'];
+function reviewedTurkish(q){
+ if(q.c!=='Türkçe'||sourceLocked(q))return null;
+ const id=String(q.id||'');
+ let m=id.match(/^T6520-A-(.+)-(\d+)$/),letter;
+ if(m)letter=turkishLevels[m[1]]?.[Number(m[2])];
+ m=id.match(/^T6520-OLD-T-(turkish_eck_[12])-(\d+)$/);
+ if(m)letter=turkishLevels[m[1]]?.[Number(m[2])];
+ m=id.match(/^MEB-TR-(\d+)-(\d+)$/);
+ if(m)letter=themeLevels[Number(m[1])]?.[Number(m[2])];
+ return letter==='K'?'kolay':letter==='O'?'orta':null;
 }
 function classify(q){
  if(!eligible(q))return q;
  if(q.origin==='pedagogy-authored')return q;
+ const trReviewed=reviewedTurkish(q);
+ if(trReviewed)return {...q,difficulty:trReviewed,difficultyStatus:'author-reviewed-provisional',difficultyBasis:trReviewed==='kolay'?'Doğrudan bilgi veya tek kavram tanıma':'Dil kuralını uygulama veya metin bağlamını yorumlama'};
  if(q.difficultyStatus==='rule-reviewed-provisional'||q.difficultyStatus==='individual-review-required')return q;
  const p=norm(q.prompt),s=q.skillType||q.skill||'';
  let level=null,basis='';
@@ -119,6 +144,9 @@ for(const api of [root.__DURU_LANGUAGE_V6550_TEST__,root.__DURU_RELIGION_V6560__
  for(const [c,ts] of Object.entries(api?.content||{}))for(const [t,topic] of ts.entries())topic.questions=enrich(c,t,topic.questions);
 }
 const tr=root.__DURU_TURKISH_V6520_TEST__;
-for(const [t,topic] of (tr?.curriculum||[]).entries())topic.topicQuestions=enrich('Türkçe',t,topic.topicQuestions);
+for(const [t,topic] of (tr?.curriculum||[]).entries()){
+ const generated=(topic.topicQuestions||[]).map(q=>sourceLocked(q)||quality.protectedQuestion(q)?q:{...q,c:'Türkçe',t,_qaGeneratedV6667:true});
+ topic.topicQuestions=enrich('Türkçe',t,generated);
+}
 root.__DURU_PEDAGOGY_V6668__={classify,enrich,select,eligible,authored,version:'V6.66.8'};
 })(window);
