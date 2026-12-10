@@ -5155,7 +5155,12 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     'schoolNewQuestionResolvedV6513', 'schoolNewQuestionEligibleV6513',
     'din511SourceGttResolvedV6514', 'din511SourceGttEligibleV6514',
     'optionalRetrySessionsV6516', 'completedExtraTestsV6516',
-    'completedSchoolTestsV6519', 'wrongGttMasteryV6519'
+    'completedSchoolTestsV6519', 'wrongGttMasteryV6519',
+    'days', 'mathPractice', 'schoolNextV6520', 'gttAttemptsV649',
+    'performanceV6657', 'learningArchiveV6663', 'performanceCoachHistoryV6657',
+    'turkishV6520', 'languageBankV6550', 'religionBankV6560',
+    'coreBankAttemptsV6570', 'dailyStudyV6519', 'dailyWrongCursorV6666',
+    'blindMansBuffRewardsV6530', 'unlockAllV651', 'learningProgressReset'
   ]);
   const LEARNING_PROGRESS_AUX = new Set(['activeTest', 'testRecovery', 'lastScreen', 'route', 'gtt']);
 
@@ -5185,6 +5190,29 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     clean.wrongGttMasteryV6519 = {};
     clean.wrongLegacyMigratedV651 = true;
     clean.wrongLegacyUnmatchedV651 = 0;
+    // Reset all newer learning modules as well as the original lesson state.
+    // Keep the separately displayed lifetime points, badges, designs, collection,
+    // avatar, world, preferences, and imported source materials.
+    clean.days = [];
+    clean.mathPractice = {};
+    clean.schoolNextV6520 = {};
+    clean.gttAttemptsV649 = {};
+    clean.performanceV6657 = {};
+    clean.learningArchiveV6663 = {};
+    clean.performanceCoachHistoryV6657 = [];
+    clean.turkishV6520 = {version:clean.turkishV6520?.version,completed:{},history:{},started:{},schoolDone:{},schoolNext:{},normalNextV6570:{},deepSchoolDoneV6653:{},deepSchoolNextV6653:{}};
+    clean.languageBankV6550 = {version:6550,attempts:{},speaking:{},updatedAt:marker.at};
+    clean.religionBankV6560 = {version:6560,attempts:{},updatedAt:marker.at};
+    clean.coreBankAttemptsV6570 = {};
+    clean.dailyStudyV6519 = {day:'',active:false,segments:{},updatedAt:marker.at};
+    clean.dailyWrongCursorV6666 = {};
+    clean.unlockAllV651 = false;
+    const oldReward=clean.blindMansBuffRewardsV6530||{},oldStore=oldReward.rewardStoreV6600||{};
+    clean.blindMansBuffRewardsV6530={version:1,rights:0,used:0,completions:{},testLimits:{},createdAt:oldReward.createdAt||marker.at,updatedAt:marker.at,
+      rewardStoreV6600:{version:6649,balance:0,inventory:{},sushiQueue:[],transactions:[],migratedLegacyRights:true,migratedAt:marker.at,updatedAt:marker.at,
+        recoveryV6630:{targetBalance:0,added:0,appliedAt:marker.at,reason:'learning-progress-reset'},
+        sushiAdventureV6649:{saved:0,rate:oldStore.sushiAdventureV6649?.rate||0,claims:{},days:{},newTopics:{},firstUsed:{}}}};
+
     delete clean.pendingSession;
     delete clean.lastTestScore;
     delete clean.homeReaction;
@@ -5229,12 +5257,9 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     if (!marker || item.progressResetId === marker.id) return operations;
     return operations.flatMap((operation) => {
       const joined = Array.isArray(operation.path) ? operation.path.join('/') : '';
-      if (joined === 'appState' && operation.type === 'set') {
-        return [Object.assign({}, operation, { value: clearLearningAppState(operation.value, marker) })];
-      }
-      if (joined === 'aux' && operation.type === 'set') {
-        return [Object.assign({}, operation, { value: clearLearningAux(operation.value) })];
-      }
+      // A stale whole-state write must not overwrite newly earned progress
+      // on another device after the reset. Drop it instead of replacing the snapshot.
+      if (joined === 'appState' || joined === 'aux') return [];
       return isLearningProgressPath(operation.path) ? [] : [operation];
     });
   }
@@ -5307,7 +5332,20 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
         updatedAt: String(l.updatedAt||'')>=String(r.updatedAt||'')?(l.updatedAt||''):(r.updatedAt||'')
       });
     }
-    return { schemaVersion: 1, appVersion: SYNC_VERSION, appState: merged, aux: Object.assign({}, remoteSnapshot.aux || {}, localSnapshot.aux || {}) };
+    let aux=Object.assign({}, remoteSnapshot.aux || {}, localSnapshot.aux || {});
+    const lr=local.learningProgressReset,rr=remote.learningProgressReset;
+    if(lr?.id!==rr?.id&&(lr?.id||rr?.id)){
+      // Never merge pre-reset progress into a newer reset generation.
+      const latest=String(lr?.at||'')>=String(rr?.at||'')?localSnapshot:remoteSnapshot;
+      for(const name of new Set([...Object.keys(merged),...LEARNING_PROGRESS_FIELDS])){
+        if(!isLearningProgressPath(['appState',name]))continue;
+        if(Object.prototype.hasOwnProperty.call(latest.appState,name))merged[name]=clone(latest.appState[name]);else delete merged[name];
+      }
+      for(const name of LEARNING_PROGRESS_AUX){
+        if(Object.prototype.hasOwnProperty.call(latest.aux||{},name))aux[name]=clone(latest.aux[name]);else delete aux[name];
+      }
+    }
+    return { schemaVersion: 1, appVersion: SYNC_VERSION, appState: merged, aux };
   }
 
   async function captureChange() {
@@ -5443,9 +5481,10 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
   function applySnapshotLocally(snapshot, rerender) {
     if (!snapshot || !snapshot.appState) return;
     const localPoints = Math.max(0, Number(state?.points) || 0);
-    const retainedArchive=state?.learningArchiveV6663||{};
-     state = clone(snapshot.appState);
-     state.learningArchiveV6663=Object.assign({},state.learningArchiveV6663||{},retainedArchive);
+    const sameGeneration=state?.learningProgressReset?.id===snapshot.appState.learningProgressReset?.id;
+    const retainedArchive=sameGeneration?(state?.learningArchiveV6663||{}):{};
+    state = clone(snapshot.appState);
+    state.learningArchiveV6663=Object.assign({},state.learningArchiveV6663||{},retainedArchive);
     state.points = Math.max(localPoints, Number(state.points) || 0, 0);
     localStorage.setItem(KEY, JSON.stringify(state));
     const aux = snapshot.aux || {};
@@ -5758,7 +5797,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     const badgeCount = Array.isArray(state && state.badges) ? state.badges.length : 0;
     const targetText = linked ? 'Bu öğrenci hesabındaki tüm bağlı cihazlar' : 'Yalnızca bu tarayıcı';
     const approved = confirm(
-      targetText + ' için testler, sonuçlar, yanlış düzeltmeleri, ekstra test/GTT ilerlemeleri ve tamamlanan konu durumları sıfırlanacak.\n\n' +
+      targetText + ' için testler, sonuçlar, yanlış düzeltmeleri, ekstra test/GTT ilerlemeleri, tamamlanan konular, günlük/analiz kayıtları ve ödül cüzdanı/çantası sıfırlanacak.\n\n' +
       pointCount + ' puan ve ' + badgeCount + ' rozet; koleksiyon, dünya, avatar, tema, PDF/kaynaklar ve veli ayarları korunacak. ' +
       'Testler yeniden tamamlandığında yeni puan ve ödüller kazanılabileceği için toplam puan eski test geçmişiyle birebir eşleşmeyecek.\n\n' +
       'Tam yedek indirildi. Kontrollü sıfırlamaya devam edilsin mi?'
@@ -5814,7 +5853,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     document.body.appendChild(badge);
     const modal = document.createElement('div');
     modal.id = 'duru-sync-modal-v646';
-    modal.innerHTML = `<section class="sync-panel" role="dialog" aria-modal="true" aria-label="Cihazlar arası senkronizasyon"><div class="sync-row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">☁ Cihazlar arası kayıt</h2><button type="button" id="duru-sync-close-v646">✕ Kapat</button></div><p id="duru-sync-detail-v646">${lastStatus}</p><details id="duru-sync-parent-setup-v646"><summary><b>⚙ Veli kurulumu</b></summary><div class="sync-note">Kurulum yapılıncaya kadar Öğretmenim yalnızca bu cihazda çalışır. Aşağıdaki teknik bilgiler veli tarafından bir kez girilir. Service role anahtarı veya yönetici şifresi kesinlikle girilmez.</div><label>Supabase proje adresi<input id="duru-sync-url-v646" inputmode="url" placeholder="https://...supabase.co"></label><label>Publishable key<input id="duru-sync-key-v646" autocomplete="off" placeholder="sb_publishable_..."></label><label>Senkronizasyon e-posta adresi<input id="duru-sync-email-v646" type="email" autocomplete="email"></label><div class="sync-row"><button type="button" id="duru-sync-save-config-v646">Veli kurulumunu kaydet</button></div></details><hr><div class="sync-note">Tek kullanıcı vardır. Duru yalnızca şifreyi girer; e-posta adresi ve teknik ayarlar cihazda hatırlanır. Şifre hiçbir dosyaya kaydedilmez.</div><label>Öğretmenim şifresi<input id="duru-sync-password-v646" type="password" autocomplete="current-password"></label><div class="sync-row"><button type="button" id="duru-sync-signin-v646">Giriş yap</button><button type="button" id="duru-sync-signout-v646">Bu cihazın oturumunu kapat</button></div><hr><div class="sync-row"><button type="button" id="duru-sync-safety-v646">1. Güvenlik yedeğini indir</button><button type="button" id="duru-sync-migrate-v646">2. Mevcut kaydı hesaba aktar</button><button type="button" id="duru-sync-now-v646">Şimdi eşitle</button></div><div class="sync-row"><button type="button" id="duru-sync-backup-v646">Tam yedek indir</button><button type="button" id="duru-sync-list-backups-v646">Kurtarma kayıtlarını göster</button></div><div id="duru-sync-backups-v646"></div><hr><div class="sync-note"><b>Kontrollü ilerleme sıfırlama</b><br>Önce tam yedek indirir; yalnızca test ve tamamlanan konu ilerlemesini temizler. Puanlar, rozetler, kişisel ayarlar ve kaynaklar korunur.</div><div class="sync-row"><button type="button" id="duru-sync-reset-progress-v649">Tüm testleri ve işlenmiş dersleri sıfırla</button></div></section>`;
+    modal.innerHTML = `<section class="sync-panel" role="dialog" aria-modal="true" aria-label="Cihazlar arası senkronizasyon"><div class="sync-row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">☁ Cihazlar arası kayıt</h2><button type="button" id="duru-sync-close-v646">✕ Kapat</button></div><p id="duru-sync-detail-v646">${lastStatus}</p><details id="duru-sync-parent-setup-v646"><summary><b>⚙ Veli kurulumu</b></summary><div class="sync-note">Kurulum yapılıncaya kadar Öğretmenim yalnızca bu cihazda çalışır. Aşağıdaki teknik bilgiler veli tarafından bir kez girilir. Service role anahtarı veya yönetici şifresi kesinlikle girilmez.</div><label>Supabase proje adresi<input id="duru-sync-url-v646" inputmode="url" placeholder="https://...supabase.co"></label><label>Publishable key<input id="duru-sync-key-v646" autocomplete="off" placeholder="sb_publishable_..."></label><label>Senkronizasyon e-posta adresi<input id="duru-sync-email-v646" type="email" autocomplete="email"></label><div class="sync-row"><button type="button" id="duru-sync-save-config-v646">Veli kurulumunu kaydet</button></div></details><hr><div class="sync-note">Tek kullanıcı vardır. Duru yalnızca şifreyi girer; e-posta adresi ve teknik ayarlar cihazda hatırlanır. Şifre hiçbir dosyaya kaydedilmez.</div><label>Öğretmenim şifresi<input id="duru-sync-password-v646" type="password" autocomplete="current-password"></label><div class="sync-row"><button type="button" id="duru-sync-signin-v646">Giriş yap</button><button type="button" id="duru-sync-signout-v646">Bu cihazın oturumunu kapat</button></div><hr><div class="sync-row"><button type="button" id="duru-sync-safety-v646">1. Güvenlik yedeğini indir</button><button type="button" id="duru-sync-migrate-v646">2. Mevcut kaydı hesaba aktar</button><button type="button" id="duru-sync-now-v646">Şimdi eşitle</button></div><div class="sync-row"><button type="button" id="duru-sync-backup-v646">Tam yedek indir</button><button type="button" id="duru-sync-list-backups-v646">Kurtarma kayıtlarını göster</button></div><div id="duru-sync-backups-v646"></div><hr><div class="sync-note"><b>Kontrollü ilerleme sıfırlama</b><br>Önce tam yedek indirir; test, tamamlanan konu, analiz geçmişi ve ödül cüzdanı/çantasını temizler. Ana puanlar, rozetler, kişisel ayarlar ve kaynaklar korunur.</div><div class="sync-row"><button type="button" id="duru-sync-reset-progress-v649">Tüm testleri ve işlenmiş dersleri sıfırla</button></div></section>`;
     document.body.appendChild(modal);
     document.getElementById('duru-sync-close-v646').onclick = () => modal.classList.remove('open');
     modal.addEventListener('click', (event) => { if (event.target === modal) modal.classList.remove('open'); });
