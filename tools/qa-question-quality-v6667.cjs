@@ -200,7 +200,13 @@ const assert=require('node:assert/strict');
     const before=JSON.stringify(input),out=api.resetLearningSnapshot(input),a=out.appState;
     const oldProgress=['performanceV6657','learningArchiveV6663','turkishV6520','languageBankV6550','religionBankV6560','coreBankAttemptsV6570','dailyStudyV6519','blindMansBuffRewardsV6530'].filter(k=>JSON.stringify(a[k])===JSON.stringify(input.appState[k]));
     const pathCoverage=oldProgress.map(k=>({field:k,protectedFromStaleReplay:api.isLearningProgressPath(['appState',k])}));
-    return {scenario,nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
+    const current=JSON.parse(JSON.stringify(out));current.appState.done['Matematik|1']=stamp;current.appState.performanceV6657.new={finalizedAt:stamp};
+    const stale={progressResetId:null,operations:[{type:'set',path:['appState'],value:input.appState},{type:'set',path:['aux'],value:input.aux},{type:'set',path:['appState','turkishV6520'],value:input.appState.turkishV6520},{type:'set',path:['appState','performanceV6657'],value:input.appState.performanceV6657},{type:'set',path:['appState','blindMansBuffRewardsV6530'],value:input.appState.blindMansBuffRewardsV6530}]};
+    const filtered=api.filterOperationsForReset(stale,current),replayed=api.applyOps(current,filtered),merged=api.conservativeInitialMerge(input,current),reverse=api.conservativeInitialMerge(current,input);
+    const safe=x=>!!x.appState.done['Matematik|1']&&!x.appState.done['Matematik|0']&&!!x.appState.performanceV6657.new&&!x.appState.performanceV6657.qa&&!Object.keys(x.appState.turkishV6520.completed).length&&x.appState.blindMansBuffRewardsV6530.rewardStoreV6600.balance===0;
+    const reward=a.blindMansBuffRewardsV6530.rewardStoreV6600;
+    const allCleared=Object.keys(a.performanceV6657).length===0&&Object.keys(a.learningArchiveV6663).length===0&&Object.keys(a.turkishV6520.completed).length===0&&Object.keys(a.turkishV6520.schoolDone).length===0&&Object.keys(a.languageBankV6550.attempts).length===0&&Object.keys(a.languageBankV6550.speaking).length===0&&Object.keys(a.religionBankV6560.attempts).length===0&&Object.keys(a.coreBankAttemptsV6570).length===0&&!a.dailyStudyV6519.active&&!Object.keys(a.dailyStudyV6519.segments).length&&reward.balance===0&&!Object.keys(reward.inventory).length&&!reward.sushiQueue.length&&reward.recoveryV6630.targetBalance===0&&a.unlockAllV651===false;
+    return {scenario,allCleared,staleBlocked:filtered.length===0&&safe(replayed)&&safe(merged)&&safe(reverse),nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
    }
    if(scenario==='protected-balance'){
     const keyed={...sample()[0],id:'fixed',answer:'D',options:['A','B','C','D'],privateSource:{sourceId:'qa-fixed'}};
@@ -303,6 +309,7 @@ const assert=require('node:assert/strict');
  assert.deepEqual(reward.afterReload,{balance:reward.balance,inventory:reward.inventory,queue:reward.queue,txn:reward.txn},'reward persistence');
  assert.ok(reset.nonMutating&&reset.pointsPreserved&&reset.badgesPreserved&&reset.collectionPreserved&&reset.materialsPreserved&&reset.basicReset,'basic reset snapshot regression');
  assert.equal(reset.oldProgress.length,0,'reset leaves newer learning/reward fields behind');
+ assert.ok(reset.allCleared&&reset.staleBlocked,'reset scope or stale cross-device replay regression');
  assert.ok(dg.pool===5&&dg.sourceExact&&dg.today&&dg.scoped&&dg.noYesterday,'daily GTT date and course scope');
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
  const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
