@@ -17602,15 +17602,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6669-MAT-10-zor-235",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 12×15 birim kare. İki farklı köşeden 3×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "172",
+    "prompt": "12×15 birim karelik panodan çakışmayan iki 3×2 parça çıkarılıyor. Sonra 4 kare ekleniyor. Son alanı 180'e döndürmek için kaç kare daha gerekir?",
+    "answer": "8",
     "options": [
-      "196",
-      "178",
-      "172",
-      "168"
+      "4",
+      "12",
+      "8",
+      "16"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "180−12+4=172; 180−172=8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17618,21 +17618,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-236",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 9×13 birim kareden oluşuyor. Köşedeki 4×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "109",
+    "prompt": "9×13 birim karelik levhadan 4×2 parça çıkarılıyor. Kalan alan 100 birim karelik levhadan kaç birim kare büyüktür?",
+    "answer": "9",
     "options": [
-      "115",
-      "109",
-      "113",
-      "125"
+      "8",
+      "9",
+      "17",
+      "21"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "117−8−100=9.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17640,21 +17641,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-237",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 13×16 birim kare. İki farklı köşeden 4×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "198",
+    "prompt": "13×16 birim karelik panodan çakışmayan 4×2 ve 3×2 parçalar çıkarılıyor. Alanın 200 olması için kaç kare eklenmelidir?",
+    "answer": "6",
     "options": [
-      "198",
-      "194",
-      "226",
-      "204"
+      "6",
+      "4",
+      "8",
+      "14"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "208−8−6=194; 200−194=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17662,21 +17664,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-238",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 10×14 birim kareden oluşuyor. Köşedeki 2×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "136",
+    "prompt": "10×14 birim karelik levhadan 2×2 parça çıkarılıyor. Kalan alan dört eşit alanlı bölüme ayrılırsa her bölüm kaç birim karedir?",
+    "answer": "34",
     "options": [
-      "138",
-      "144",
-      "137",
-      "136"
+      "35",
+      "36",
+      "32",
+      "34"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "140−4=136; 136÷4=34.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17684,21 +17687,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-239",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 14×17 birim kare. İki farklı köşeden 2×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "232",
+    "prompt": "14×17 birim karelik panodan çakışmayan 2×2 ve 3×2 parçalar çıkarılıp 4 kare ekleniyor. İlk alana göre net değişim nedir?",
+    "answer": "6 kare azalma",
     "options": [
-      "252",
-      "238",
-      "232",
-      "228"
+      "10 kare azalma",
+      "4 kare artış",
+      "6 kare azalma",
+      "6 kare artış"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "4+6=10 kare çıkarılır, 4 eklenir; net 6 azalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17706,21 +17710,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-240",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 11×15 birim kareden oluşuyor. Köşedeki 3×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "159",
+    "prompt": "11×15 birim karelik levhadan 3×2 parça çıkarılıyor. Kalan alanın 150 birim kare olması için kaç kare daha çıkarılmalıdır?",
+    "answer": "9",
     "options": [
-      "163",
-      "159",
-      "162",
-      "171"
+      "6",
+      "9",
+      "15",
+      "19"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "165−6=159; 159−150=9.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17728,21 +17733,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-241",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 15×18 birim kare. İki farklı köşeden 3×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "262",
+    "prompt": "15×18 birim karelik panodan çakışmayan iki 3×2 parça çıkarılıyor. Bir başka panonun alanı 264 birim karedir. İlk panonun alanını ikincisine eşitlemek için kaç kare eklenmelidir?",
+    "answer": "6",
     "options": [
-      "262",
-      "258",
-      "286",
-      "268"
+      "6",
+      "4",
+      "8",
+      "12"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "270−12=258; 264−258=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17750,7 +17756,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-kolay-242",
@@ -17764,7 +17771,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "28",
       "8"
     ],
-    "explain": "Alan kısa kenara bölünür.",
+    "explain": "Alan kısa kenara bölünür. Sonuç: 8.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17772,21 +17779,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-11-orta-243",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 32 cm² olan dikdörtgenin kısa kenarı 4 cm. Çevresi kaç cm?",
-    "answer": "24",
+    "prompt": "Alanı 32 cm² olan dikdörtgenin kısa kenarı 4 cm'dir. Uzun kenar 2 cm artırılırsa yeni çevre kaç cm olur?",
+    "answer": "28",
     "options": [
-      "32",
-      "20",
       "24",
-      "12"
+      "26",
+      "28",
+      "32"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Uzun kenar 8 cm, yeni kenar 10 cm; 2×(4+10)=28.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17794,21 +17802,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-244",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 4 ve 8 cm; B'nin 3 ve 9 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "A dikdörtgeni 4×8, B dikdörtgeni 3×9 cm'dir. Çevreleri aynı olan bu şekillerden B'nin alanını A'nın alanına eşitlemek için kaç cm² ek alan gerekir?",
+    "answer": "5",
     "options": [
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla.",
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla."
+      "3",
+      "5",
+      "8",
+      "9"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "32−27=5 cm².",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17816,7 +17825,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-kolay-245",
@@ -17830,7 +17840,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "18",
       "40"
     ],
-    "explain": "Alan kısa kenara bölünür.",
+    "explain": "Alan kısa kenara bölünür. Sonuç: 9.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17838,21 +17848,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-11-orta-246",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 45 cm² olan dikdörtgenin kısa kenarı 5 cm. Çevresi kaç cm?",
-    "answer": "28",
+    "prompt": "Alanı 45 cm² olan dikdörtgenin bir kenarı 5 cm'dir. Aynı çevreli karenin kenarı kaç cm'dir?",
+    "answer": "7",
     "options": [
+      "9",
       "14",
-      "45",
-      "23",
-      "28"
+      "5",
+      "7"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Diğer kenar 9; çevre 28; 28÷4=7.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17860,21 +17871,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-247",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 5 ve 9 cm; B'nin 4 ve 10 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "5×9 ve 4×10 cm boyutlarındaki iki dikdörtgen aynı çevreye sahiptir. Hangisinin alanı daha büyüktür?",
+    "answer": "5×9; 5 cm²",
     "options": [
-      "Alanlar eşit; A'nın çevresi fazla.",
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla.",
-      "Çevreler eşit; B'nin alanı 5 cm² fazla."
+      "4×10; 5 cm²",
+      "5×9; 9 cm²",
+      "5×9; 5 cm²",
+      "Alanları eşit"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "45−40=5 cm².",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17882,7 +17894,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-kolay-248",
@@ -17896,7 +17909,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "6",
       "20"
     ],
-    "explain": "Alan kısa kenara bölünür.",
+    "explain": "Alan kısa kenara bölünür. Sonuç: 10.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17904,21 +17917,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-11-orta-249",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 60 cm² olan dikdörtgenin kısa kenarı 6 cm. Çevresi kaç cm?",
-    "answer": "32",
+    "prompt": "Alanı 60 cm² olan dikdörtgenin kısa kenarı 6 cm'dir. Uzun ve kısa kenarlarının farkı kaç cm'dir?",
+    "answer": "4",
     "options": [
-      "32",
-      "16",
-      "60",
-      "26"
+      "4",
+      "6",
+      "10",
+      "16"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "60÷6=10; 10−6=4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17926,21 +17940,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-250",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 6 ve 10 cm; B'nin 5 ve 11 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "6×10 ve 5×11 cm dikdörtgenlerin her birinden 8 cm² alan çıkarılıyor. Kalan alanlar arasındaki fark nedir?",
+    "answer": "5",
     "options": [
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla.",
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla."
+      "3",
+      "8",
+      "13",
+      "5"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "Alanlar 60 ve 55; eşit azaltım farkı değiştirmez.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17948,7 +17963,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-kolay-251",
@@ -17962,7 +17978,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "11",
       "7"
     ],
-    "explain": "Alan kısa kenara bölünür.",
+    "explain": "Alan kısa kenara bölünür. Sonuç: 11.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17970,21 +17986,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-11-orta-252",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 77 cm² olan dikdörtgenin kısa kenarı 7 cm. Çevresi kaç cm?",
-    "answer": "36",
+    "prompt": "Alanı 77 cm² olan dikdörtgenin bir kenarı 7 cm'dir. Etrafına iki sıra şerit çekilecekse kaç cm şerit gerekir?",
+    "answer": "72",
     "options": [
-      "29",
       "36",
-      "18",
+      "72",
+      "44",
       "77"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Diğer kenar 11; çevre 36; iki sıra 72.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17992,21 +18009,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-253",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 7 ve 11 cm; B'nin 6 ve 12 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "7×11 cm dikdörtgen ile çevresi aynı olan 6×12 cm dikdörtgenin alanları toplamı kaç cm²'dir?",
+    "answer": "149",
     "options": [
-      "Çevreler eşit; A'nın alanı 5 cm² fazla.",
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla.",
-      "Alanlar ve çevreler eşit."
+      "149",
+      "144",
+      "154",
+      "108"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "77+72=149.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18014,7 +18032,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-kolay-254",
@@ -18028,7 +18047,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "88",
       "12"
     ],
-    "explain": "Alan kısa kenara bölünür.",
+    "explain": "Alan kısa kenara bölünür. Sonuç: 12.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18036,21 +18055,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-11-orta-255",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 96 cm² olan dikdörtgenin kısa kenarı 8 cm. Çevresi kaç cm?",
-    "answer": "40",
+    "prompt": "Alanı 96 cm², kısa kenarı 8 cm olan dikdörtgenin çevresi ile 10 cm kenarlı karenin çevresi nasıl karşılaştırılır?",
+    "answer": "Eşittir",
     "options": [
-      "96",
-      "32",
-      "40",
-      "20"
+      "Kare 4 cm fazla",
+      "Dikdörtgen 4 cm fazla",
+      "Eşittir",
+      "Kare 8 cm fazla"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Diğer kenar 12; her iki çevre 40 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18058,21 +18078,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-256",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 8 ve 12 cm; B'nin 7 ve 13 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "8×12 cm dikdörtgenin çevresi korunarak kısa kenar 9 cm yapılırsa alan kaç cm² artar?",
+    "answer": "3",
     "options": [
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla.",
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla."
+      "1",
+      "3",
+      "4",
+      "5"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "Yeni uzun kenar 11; 99−96=3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18080,21 +18101,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-orta-257",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 117 cm² olan dikdörtgenin kısa kenarı 9 cm. Çevresi kaç cm?",
-    "answer": "44",
+    "prompt": "Alanı 117 cm², kısa kenarı 9 cm olan dikdörtgenin uzun kenarı 1 cm azaltılırsa alan kaç cm² azalır?",
+    "answer": "9",
     "options": [
-      "44",
+      "9",
+      "13",
       "22",
-      "117",
-      "35"
+      "1"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Her 1 cm azalma 9×1=9 cm² alan kaybı oluşturur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18102,21 +18124,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-258",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 9 ve 13 cm; B'nin 8 ve 14 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "9×13 ve 8×14 cm dikdörtgenlerden hangisi aynı çevreyle daha fazla alan sağlar?",
+    "answer": "9×13; 5 cm² fazla",
     "options": [
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla.",
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla."
+      "8×14; 5 cm² fazla",
+      "9×13; 9 cm² fazla",
+      "Alanları eşit",
+      "9×13; 5 cm² fazla"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "117−112=5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18124,21 +18147,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-orta-259",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 140 cm² olan dikdörtgenin kısa kenarı 10 cm. Çevresi kaç cm?",
-    "answer": "48",
+    "prompt": "Alanı 140 cm² olan dikdörtgenin kısa kenarı 10 cm'dir. Çevresinin yarısı kaç cm'dir?",
+    "answer": "24",
     "options": [
-      "140",
-      "38",
-      "48",
-      "24"
+      "14",
+      "28",
+      "24",
+      "48"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "Diğer kenar 14; yarı çevre 10+14=24.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18146,21 +18170,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-260",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 10 ve 14 cm; B'nin 9 ve 15 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "10×14 cm dikdörtgen ile aynı çevreli karenin alan farkı kaç cm²'dir?",
+    "answer": "4",
     "options": [
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla.",
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla."
+      "5",
+      "4",
+      "12",
+      "24"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "Çevre 48; kare 12×12=144; fark 4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18168,21 +18193,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-orta-261",
     "c": "Matematik",
     "t": 11,
-    "prompt": "Alanı 165 cm² olan dikdörtgenin kısa kenarı 11 cm. Çevresi kaç cm?",
-    "answer": "52",
+    "prompt": "Alanı 165 cm², kısa kenarı 11 cm olan dikdörtgenin iki kısa kenarına toplam kaç cm şerit gerekir?",
+    "answer": "22",
     "options": [
-      "52",
-      "26",
-      "165",
-      "41"
+      "22",
+      "15",
+      "30",
+      "52"
     ],
-    "explain": "Önce uzun kenar, sonra çevre.",
+    "explain": "İki kısa kenar 2×11=22.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18190,21 +18216,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-11-zor-262",
     "c": "Matematik",
     "t": 11,
-    "prompt": "A'nın kenarları 11 ve 15 cm; B'nin 10 ve 16 cm. Çevreleri ve alanları nasıl karşılaştırılır?",
-    "answer": "Çevreler eşit; A'nın alanı 5 cm² fazla.",
+    "prompt": "11×15 cm ve 10×16 cm dikdörtgenlerin çevrelerine ayrı ayrı şerit çekiliyor. Toplam şerit uzunluğu ve alan farkı nedir?",
+    "answer": "104 cm; 5 cm²",
     "options": [
-      "Çevreler eşit; B'nin alanı 5 cm² fazla.",
-      "Alanlar eşit; A'nın çevresi fazla.",
-      "Alanlar ve çevreler eşit.",
-      "Çevreler eşit; A'nın alanı 5 cm² fazla."
+      "52 cm; 5 cm²",
+      "104 cm; 10 cm²",
+      "104 cm; 0 cm²",
+      "104 cm; 5 cm²"
     ],
-    "explain": "Kenar toplamları aynı; alan çarpımları karşılaştırılır.",
+    "explain": "Her çevre 52; alanlar 165 ve 160.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18212,7 +18239,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-kolay-263",
@@ -18226,7 +18254,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "32",
       "24"
     ],
-    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır.",
+    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır. Sonuç: 32.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18234,21 +18262,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-12-orta-264",
     "c": "Matematik",
     "t": 12,
-    "prompt": "4 m×8 m bahçenin 2 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "22",
+    "prompt": "4×8 m bahçenin 2 m kapısı hariç çevresine tel çekiliyor. 25 m telin kaç metresi artar?",
+    "answer": "3",
     "options": [
-      "30",
-      "22",
-      "24",
-      "26"
+      "1",
+      "3",
+      "2",
+      "5"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "24−2=22 m gerekir; 25−22=3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18256,21 +18285,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-265",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 6×11 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 2×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "64 m, 62 m²",
+    "prompt": "6×11 m bahçede 2 m kapı boşluğu bırakılarak iki sıra tel çekiliyor. Telin metresi 5 TL ise maliyet nedir?",
+    "answer": "320",
     "options": [
-      "64 m, 62 m²",
-      "68 m, 62 m²",
-      "32 m, 62 m²",
-      "64 m, 66 m²"
+      "320",
+      "160",
+      "340",
+      "330"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "2×(34−2)=64 m; 64×5=320 TL.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18278,7 +18308,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-kolay-266",
@@ -18292,7 +18323,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "50",
       "45"
     ],
-    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır.",
+    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır. Sonuç: 45.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18300,21 +18331,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-12-orta-267",
     "c": "Matematik",
     "t": 12,
-    "prompt": "5 m×9 m bahçenin 3 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "25",
+    "prompt": "5×9 m bahçenin çevresine tek sıra tel çekiliyor. 3 m kapı boşluğu bırakılıyor. 5 metrelik rulolardan kaç tane gerekir?",
+    "answer": "5",
     "options": [
-      "31",
-      "42",
-      "25",
-      "28"
+      "4",
+      "6",
+      "5",
+      "7"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "28−3=25 m; 25÷5=5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18322,21 +18354,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-268",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 7×12 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 3×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "72 m, 78 m²",
+    "prompt": "7×12 m bahçede 3×2 m havuz ve çakışmayan 4×3 m oyun alanı var. Geriye kaç m² kalır?",
+    "answer": "66",
     "options": [
-      "72 m, 84 m²",
-      "72 m, 78 m²",
-      "76 m, 78 m²",
-      "36 m, 78 m²"
+      "72",
+      "66",
+      "78",
+      "60"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "84−6−12=66.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18344,7 +18377,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-kolay-269",
@@ -18358,7 +18392,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "16",
       "66"
     ],
-    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır.",
+    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır. Sonuç: 60.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18366,21 +18400,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-12-orta-270",
     "c": "Matematik",
     "t": 12,
-    "prompt": "6 m×10 m bahçenin 4 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "28",
+    "prompt": "6×10 m bahçede 4 m kapı boşluğu bırakılıyor. 30 m tel alındığında kaç metre artar?",
+    "answer": "2",
     "options": [
-      "32",
-      "36",
-      "56",
-      "28"
+      "4",
+      "6",
+      "8",
+      "2"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "32−4=28 m; kalan 2 m.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18388,21 +18423,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-271",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 8×13 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 4×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "80 m, 96 m²",
+    "prompt": "8×13 m bahçenin çevresine 2 m kapı hariç iki sıra tel çekilecek. 15 metrelik rulolardan en az kaç tane gerekir?",
+    "answer": "6",
     "options": [
-      "40 m, 96 m²",
-      "80 m, 104 m²",
-      "80 m, 96 m²",
-      "84 m, 96 m²"
+      "5",
+      "7",
+      "6",
+      "8"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "2×(42−2)=80 m; 5 rulo 75 m yetmez.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18410,7 +18446,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-kolay-272",
@@ -18424,7 +18461,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "36",
       "18"
     ],
-    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır.",
+    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır. Sonuç: 77.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18432,21 +18469,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-12-orta-273",
     "c": "Matematik",
     "t": 12,
-    "prompt": "7 m×11 m bahçenin 2 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "34",
+    "prompt": "7×11 m bahçenin çevresinde 2 m kapı bırakılıyor. Telin metresi 8 TL ise tek sıra telin maliyeti kaç TL'dir?",
+    "answer": "272",
     "options": [
-      "34",
-      "36",
-      "38",
-      "75"
+      "272",
+      "288",
+      "256",
+      "304"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "36−2=34 m; 34×8=272.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18454,21 +18492,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-274",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 9×14 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 2×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "88 m, 122 m²",
+    "prompt": "9×14 m bahçenin 2×2 m havuzu dışında kalan bölümünün yarısı çimle kaplanacaktır. Çimlenecek alan kaç m²'dir?",
+    "answer": "61",
     "options": [
-      "92 m, 122 m²",
-      "44 m, 122 m²",
-      "88 m, 126 m²",
-      "88 m, 122 m²"
+      "63",
+      "59",
+      "122",
+      "61"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "126−4=122; yarısı 61.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18476,7 +18515,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-kolay-275",
@@ -18490,7 +18530,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "96",
       "40"
     ],
-    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır.",
+    "explain": "Dikdörtgenin alanı iki kenarın çarpımıdır. Sonuç: 96.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18498,21 +18538,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-12-orta-276",
     "c": "Matematik",
     "t": 12,
-    "prompt": "8 m×12 m bahçenin 3 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "37",
+    "prompt": "8×12 m bahçenin 3 m kapısı dışında çevresine tel çekilecek. 40 m telin kaç metresi kullanılmaz?",
+    "answer": "3",
     "options": [
-      "93",
-      "37",
-      "40",
-      "43"
+      "6",
+      "3",
+      "7",
+      "0"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "40−3=37 m kullanılır; 3 m artar.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18520,21 +18561,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-277",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 10×15 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 3×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "96 m, 144 m²",
+    "prompt": "10×15 m bahçede 2 m kapı hariç iki sıra tel ve 3×2 m havuz planlanıyor. Tel 100 m ise artan tel ve havuz dışı alan nedir?",
+    "answer": "4 m; 144 m²",
     "options": [
-      "96 m, 144 m²",
-      "100 m, 144 m²",
-      "48 m, 144 m²",
-      "96 m, 150 m²"
+      "4 m; 144 m²",
+      "2 m; 144 m²",
+      "4 m; 150 m²",
+      "8 m; 144 m²"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "Tel 2×(50−2)=96 m; alan 150−6=144.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18542,21 +18584,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-orta-278",
     "c": "Matematik",
     "t": 12,
-    "prompt": "9 m×13 m bahçenin 4 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "40",
+    "prompt": "9×13 m bahçede 4 m kapı boşluğu bırakılıyor. Tek sıra tel için 8 metrelik rulolardan kaç tane gerekir?",
+    "answer": "5",
     "options": [
-      "44",
-      "48",
-      "113",
-      "40"
+      "4",
+      "6",
+      "7",
+      "5"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "44−4=40; 40÷8=5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18564,21 +18607,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-279",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 11×16 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 4×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "104 m, 168 m²",
+    "prompt": "11×16 m bahçede 4×2 m havuz ile çakışmayan 6×4 m oyun alanı bulunuyor. Geriye kalan alan kaç m²'dir?",
+    "answer": "144",
     "options": [
-      "52 m, 168 m²",
-      "104 m, 176 m²",
-      "104 m, 168 m²",
-      "108 m, 168 m²"
+      "168",
+      "152",
+      "144",
+      "136"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "176−8−24=144.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18586,21 +18630,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-orta-280",
     "c": "Matematik",
     "t": 12,
-    "prompt": "10 m×14 m bahçenin 2 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "46",
+    "prompt": "10×14 m bahçenin 2 m kapısı dışında çevresine tel çekiliyor. Kapı 4 m genişliğinde olsaydı kaç metre daha az tel gerekirdi?",
+    "answer": "2",
     "options": [
-      "138",
-      "46",
-      "48",
-      "50"
+      "4",
+      "2",
+      "6",
+      "8"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "Kapı 2 m genişlerse tel uzunluğu 2 m azalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18608,21 +18653,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-281",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 12×17 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 2×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "112 m, 200 m²",
+    "prompt": "12×17 m bahçede 2 m kapı hariç iki sıra tel gerekiyor. 25 metrelik dört rulo yeterli midir?",
+    "answer": "Hayır; 12 m eksik",
     "options": [
-      "112 m, 200 m²",
-      "116 m, 200 m²",
-      "56 m, 200 m²",
-      "112 m, 204 m²"
+      "Hayır; 12 m eksik",
+      "Evet; 12 m artar",
+      "Hayır; 16 m eksik",
+      "Evet; tam yeterli"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "112 m gerekir; 100 m tel vardır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18630,21 +18676,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-orta-282",
     "c": "Matematik",
     "t": 12,
-    "prompt": "11 m×15 m bahçenin 3 m kapısı hariç çevresine tel çekilecek. Kaç m tel gerekir?",
-    "answer": "49",
+    "prompt": "11×15 m bahçenin 3 m kapısı dışında tek sıra tel çekiliyor. Telin metresi 10 TL ise 500 TL bütçeden kaç TL kalır?",
+    "answer": "10",
     "options": [
-      "52",
-      "55",
-      "162",
-      "49"
+      "20",
+      "30",
+      "40",
+      "10"
     ],
-    "explain": "Çevreden kapı genişliği çıkarılır.",
+    "explain": "52−3=49 m; 500−490=10 TL.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18652,21 +18699,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-12-zor-283",
     "c": "Matematik",
     "t": 12,
-    "prompt": "Bahçe 13×18 m. 2 m kapı boşluğu bırakılarak iki sıra tel çekilecek, 3×2 m havuz yapılacak. Tel uzunluğu ve havuz dışındaki alan nedir?",
-    "answer": "120 m, 228 m²",
+    "prompt": "13×18 m bahçede 3×2 m havuz dışındaki alanın dörtte biri sebze için ayrılıyor. Sebze alanı kaç m²'dir?",
+    "answer": "57",
     "options": [
-      "60 m, 228 m²",
-      "120 m, 234 m²",
-      "120 m, 228 m²",
-      "124 m, 228 m²"
+      "58",
+      "60",
+      "57",
+      "54"
     ],
-    "explain": "Kapı hariç çevre iki katına çıkarılır, havuz alanı toplam alandan çıkarılır.",
+    "explain": "234−6=228; 228÷4=57.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18674,7 +18722,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-kolay-284",
@@ -18688,7 +18737,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "90",
       "20"
     ],
-    "explain": "Yüzde yüz eş parçaya göre ifade edilir.",
+    "explain": "Yüzde yüz eş parçaya göre ifade edilir. Sonuç: 10.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18696,21 +18745,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-13-orta-285",
     "c": "Matematik",
     "t": 13,
-    "prompt": "40 kitabın %25'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "10",
+    "prompt": "40 kitabın %25'i öyküdür. Öykü olmayan kitap sayısı kaçtır?",
+    "answer": "30",
     "options": [
-      "10",
       "30",
+      "10",
       "20",
-      "11"
+      "25"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "40'ın dörtte biri 10; kalan 30.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18718,21 +18768,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-286",
     "c": "Matematik",
     "t": 13,
-    "prompt": "80 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "44",
+    "prompt": "80 kitabın dörtte biri öykü, %20'si şiir, diğerleri bilgi kitabıdır. Bilgi kitaplarının sayısı öykü kitaplarından kaç fazladır?",
+    "answer": "24",
     "options": [
-      "60",
-      "64",
-      "36",
-      "44"
+      "20",
+      "28",
+      "44",
+      "24"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "Öykü 20, şiir 16, bilgi 44; fark 24.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18740,7 +18791,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-kolay-287",
@@ -18754,7 +18806,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "20",
       "80"
     ],
-    "explain": "Yüzde yüz eş parçaya göre ifade edilir.",
+    "explain": "Yüzde yüz eş parçaya göre ifade edilir. Sonuç: 20.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18762,21 +18814,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-13-orta-288",
     "c": "Matematik",
     "t": 13,
-    "prompt": "60 kitabın %50'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "30",
+    "prompt": "60 kitabın yarısı öyküdür. Öykü kitaplarının 5'i ödünç verilirse rafta kaç öykü kalır?",
+    "answer": "25",
     "options": [
-      "29",
       "30",
-      "15",
-      "31"
+      "25",
+      "35",
+      "55"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "60÷2−5=25.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18784,21 +18837,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-289",
     "c": "Matematik",
     "t": 13,
-    "prompt": "120 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "66",
+    "prompt": "120 kitabın 1/4'ü öykü, %20'si şiir, kalanları bilgi kitabıdır. Bilgi kitaplarının üçte biri ödünç verilirse kaç bilgi kitabı rafta kalır?",
+    "answer": "44",
     "options": [
+      "44",
+      "22",
       "66",
-      "90",
-      "96",
       "54"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "30 öykü, 24 şiir; 66 bilgi; 66−22=44.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18806,7 +18860,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-kolay-290",
@@ -18820,7 +18875,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "50",
       "25"
     ],
-    "explain": "Yüzde yüz eş parçaya göre ifade edilir.",
+    "explain": "Yüzde yüz eş parçaya göre ifade edilir. Sonuç: 25.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18828,21 +18883,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-13-orta-291",
     "c": "Matematik",
     "t": 13,
-    "prompt": "80 kitabın %75'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "60",
+    "prompt": "80 kitabın %75'i öyküdür. Öykü kitaplarının sayısı diğerlerinin kaç katıdır?",
+    "answer": "3",
     "options": [
-      "40",
-      "61",
-      "60",
-      "20"
+      "2",
+      "4",
+      "3",
+      "5"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "60 öykü ve 20 diğer kitap; 60÷20=3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18850,21 +18906,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-292",
     "c": "Matematik",
     "t": 13,
-    "prompt": "160 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "88",
+    "prompt": "160 kitabın 1/4'ü öykü, %20'si şiirdir. Öykü ve şiirlerin toplamı kaç kitap olup bütün kitapların yüzde kaçıdır?",
+    "answer": "72; %45",
     "options": [
-      "72",
-      "88",
-      "120",
-      "128"
+      "88; %55",
+      "72; %45",
+      "72; %40",
+      "40; %25"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "40+32=72; 72/160=%45.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18872,7 +18929,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-kolay-293",
@@ -18886,7 +18944,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "100",
       "51"
     ],
-    "explain": "Yüzde yüz eş parçaya göre ifade edilir.",
+    "explain": "Yüzde yüz eş parçaya göre ifade edilir. Sonuç: 50.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18894,21 +18952,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-13-orta-294",
     "c": "Matematik",
     "t": 13,
-    "prompt": "100 kitabın %20'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "20",
+    "prompt": "100 kitabın %20'si öyküdür. Kütüphaneye 10 öykü kitabı daha gelirse toplam öykü sayısı kaçtır?",
+    "answer": "30",
     "options": [
-      "80",
-      "50",
-      "25",
-      "20"
+      "20",
+      "22",
+      "110",
+      "30"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "20+10=30.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18916,21 +18975,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-295",
     "c": "Matematik",
     "t": 13,
-    "prompt": "200 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "110",
+    "prompt": "200 kitabın 1/4'ü öykü, %20'si şiir, kalanı bilgi kitabıdır. 10 bilgi kitabı çıkarılırsa kalan bilgi kitaplarının sayısı kaçtır?",
+    "answer": "100",
     "options": [
-      "160",
       "90",
       "110",
+      "100",
       "150"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "200−50−40−10=100.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -18938,7 +18998,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-kolay-296",
@@ -18952,7 +19013,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "25",
       "85"
     ],
-    "explain": "Yüzde yüz eş parçaya göre ifade edilir.",
+    "explain": "Yüzde yüz eş parçaya göre ifade edilir. Sonuç: 75.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -18960,21 +19021,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-13-orta-297",
     "c": "Matematik",
     "t": 13,
-    "prompt": "120 kitabın %25'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "30",
+    "prompt": "120 kitabın %25'i öyküdür. Öykü kitaplarının yarısı bir rafa konursa bu rafta kaç kitap vardır?",
+    "answer": "15",
     "options": [
+      "15",
       "30",
-      "90",
-      "60",
-      "31"
+      "20",
+      "60"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "120÷4÷2=15.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -18982,21 +19044,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-298",
     "c": "Matematik",
     "t": 13,
-    "prompt": "240 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "132",
+    "prompt": "240 kitabın 1/4'ü öykü, %20'si şiirdir. Kalan bilgi kitapları 12 rafa eşit dağıtılırsa raf başına kaç kitap düşer?",
+    "answer": "11",
     "options": [
-      "180",
-      "192",
-      "108",
-      "132"
+      "9",
+      "10",
+      "12",
+      "11"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "240−60−48=132; 132÷12=11.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19004,21 +19067,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-orta-299",
     "c": "Matematik",
     "t": 13,
-    "prompt": "140 kitabın %50'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "70",
+    "prompt": "140 kitabın %50'si öyküdür. Öykü kitaplarının 20'si ödünç verilirse kaç öykü kitabı kalır?",
+    "answer": "50",
     "options": [
-      "71",
-      "69",
       "70",
-      "35"
+      "60",
+      "50",
+      "90"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "140÷2−20=50.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19026,21 +19090,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-300",
     "c": "Matematik",
     "t": 13,
-    "prompt": "280 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "154",
+    "prompt": "280 kitabın dörtte biri öykü, %20'si şiirdir. Öykü sayısı şiir sayısından kaç fazladır?",
+    "answer": "14",
     "options": [
-      "126",
-      "154",
-      "210",
-      "224"
+      "7",
+      "14",
+      "28",
+      "56"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "70−56=14.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19048,21 +19113,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-orta-301",
     "c": "Matematik",
     "t": 13,
-    "prompt": "160 kitabın %75'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "120",
+    "prompt": "160 kitabın %75'i öyküdür. Öykü olmayan kitapların sayısı kaçtır?",
+    "answer": "40",
     "options": [
-      "120",
       "40",
       "80",
-      "121"
+      "120",
+      "60"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "160−120=40.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19070,21 +19136,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-302",
     "c": "Matematik",
     "t": 13,
-    "prompt": "320 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "176",
+    "prompt": "320 kitabın 1/4'ü öykü, %20'si şiirdir. Bilgi kitaplarının sayısı öykü ve şiirlerin toplamından kaç fazladır?",
+    "answer": "32",
     "options": [
-      "240",
-      "256",
+      "16",
+      "64",
       "144",
-      "176"
+      "32"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "Bilgi 176; diğerleri 144; fark 32.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19092,21 +19159,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-orta-303",
     "c": "Matematik",
     "t": 13,
-    "prompt": "180 kitabın %20'i öykü. Kaç öykü kitabı vardır?",
-    "answer": "36",
+    "prompt": "180 kitabın %20'si öyküdür. Öykü kitaplarının üçte biri seçilirse kaç kitap seçilir?",
+    "answer": "12",
     "options": [
-      "90",
-      "45",
+      "18",
       "36",
-      "144"
+      "12",
+      "9"
     ],
-    "explain": "Yüzde verilen toplamla çarpılır.",
+    "explain": "180×20/100=36; 36÷3=12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19114,21 +19182,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-13-zor-304",
     "c": "Matematik",
     "t": 13,
-    "prompt": "360 kitabın 1/4'ü öykü, %20'si şiir; kalanlar bilgi kitabı. Bilgi kitabı sayısı kaçtır?",
-    "answer": "198",
+    "prompt": "360 kitabın 1/4'ü öykü, %20'si şiir, diğerleri bilgi kitabıdır. Bilgi kitaplarının yarısı kaç kitaptır?",
+    "answer": "99",
     "options": [
-      "162",
-      "198",
-      "270",
-      "288"
+      "90",
+      "99",
+      "108",
+      "198"
     ],
-    "explain": "Kesir ve yüzde miktarları hesaplanıp toplamdan çıkarılır.",
+    "explain": "360−90−72=198; yarısı 99.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19136,7 +19205,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-kolay-305",
@@ -19150,7 +19220,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "3/9",
       "5/9"
     ],
-    "explain": "Paydalar eşitken büyük pay büyük kesirdir.",
+    "explain": "Paydalar eşitken büyük pay büyük kesirdir. Sonuç: 6/9.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19158,21 +19228,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-14-orta-306",
     "c": "Matematik",
     "t": 14,
-    "prompt": "2/10 ve 4/10 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "2/10 < 4/10",
+    "prompt": "2/10 ve 4/10 kesirlerinin arasına, paydası 10 olan hangi kesir yerleştirilebilir?",
+    "answer": "3/10",
     "options": [
-      "2/10 > 4/10",
-      "2/10 = 4/10",
-      "Karşılaştırılamaz",
-      "2/10 < 4/10"
+      "1/10",
+      "5/10",
+      "4/10",
+      "3/10"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "2<3<4 olduğu için 3/10 aradadır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19180,21 +19251,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-307",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %40, 44/100 ve 0,42. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "Eşit büyüklükte üç kabın dolulukları %40, 44/100 ve 0,42'dir. En dolu kap ile en az dolu kap arasındaki fark nedir?",
+    "answer": "4 yüzde puan",
     "options": [
-      "C – A – B",
-      "A – B – C",
-      "A – C – B",
-      "B – C – A"
+      "2 yüzde puan",
+      "6 yüzde puan",
+      "4 yüzde puan",
+      "40 yüzde puan"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "Doluluklar %40, %44, %42; fark 4 yüzde puan.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19202,7 +19274,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-kolay-308",
@@ -19216,7 +19289,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "2/10",
       "3/10"
     ],
-    "explain": "Paydalar eşitken büyük pay büyük kesirdir.",
+    "explain": "Paydalar eşitken büyük pay büyük kesirdir. Sonuç: 6/10.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19224,21 +19297,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-14-orta-309",
     "c": "Matematik",
     "t": 14,
-    "prompt": "3/11 ve 5/11 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "3/11 < 5/11",
+    "prompt": "3/11 ve 5/11 kesirleri arasındaki fark nedir?",
+    "answer": "2/11",
     "options": [
-      "3/11 < 5/11",
-      "3/11 > 5/11",
-      "3/11 = 5/11",
-      "Karşılaştırılamaz"
+      "2/11",
+      "2/22",
+      "8/11",
+      "1/11"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "Paydalar eşit olduğundan paylar çıkarılır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19246,21 +19320,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-310",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %42, 46/100 ve 0,44. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "A, B ve C eşit hacimli kaplarının dolulukları %42, 46/100 ve 0,44'tür. A'ya kapasitesinin %5'i kadar su eklenirse en dolu kap hangisi olur?",
+    "answer": "A",
     "options": [
-      "B – C – A",
-      "C – A – B",
-      "A – B – C",
-      "A – C – B"
+      "B",
+      "C",
+      "Üçü eşit",
+      "A"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "A %47, B %46, C %44 olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19268,7 +19343,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-kolay-311",
@@ -19282,7 +19358,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "6/11",
       "2/11"
     ],
-    "explain": "Paydalar eşitken büyük pay büyük kesirdir.",
+    "explain": "Paydalar eşitken büyük pay büyük kesirdir. Sonuç: 6/11.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19290,21 +19366,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-14-orta-312",
     "c": "Matematik",
     "t": 14,
-    "prompt": "4/12 ve 6/12 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "4/12 < 6/12",
+    "prompt": "4/12 ve 6/12 kesirlerinden hangisi yarıma eşittir?",
+    "answer": "6/12",
     "options": [
-      "Karşılaştırılamaz",
-      "4/12 < 6/12",
-      "4/12 > 6/12",
-      "4/12 = 6/12"
+      "4/12",
+      "6/12",
+      "İkisi de",
+      "Hiçbiri"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "6/12=1/2, 4/12=1/3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19312,21 +19389,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-313",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %44, 48/100 ve 0,46. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "Eşit hacimli A, B ve C kapları %44, 48/100 ve 0,46 doludur. En dolu kabın kapasitesinin yüzde kaçı boştur?",
+    "answer": "%52",
     "options": [
-      "A – C – B",
-      "B – C – A",
-      "C – A – B",
-      "A – B – C"
+      "%52",
+      "%48",
+      "%54",
+      "%56"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "En dolu B %48; boş oran %52.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19334,7 +19412,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-kolay-314",
@@ -19348,7 +19427,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "5/12",
       "6/12"
     ],
-    "explain": "Paydalar eşitken büyük pay büyük kesirdir.",
+    "explain": "Paydalar eşitken büyük pay büyük kesirdir. Sonuç: 6/12.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19356,21 +19435,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-14-orta-315",
     "c": "Matematik",
     "t": 14,
-    "prompt": "5/13 ve 7/13 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "5/13 < 7/13",
+    "prompt": "5/13 ve 7/13 kesirlerinden hangisi yarımdan büyüktür?",
+    "answer": "7/13",
     "options": [
-      "5/13 = 7/13",
-      "Karşılaştırılamaz",
-      "5/13 < 7/13",
-      "5/13 > 7/13"
+      "5/13",
+      "İkisi de",
+      "7/13",
+      "Hiçbiri"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "13'ün yarısı 6,5'tir; yalnız 7 daha büyüktür.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19378,21 +19458,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-316",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %46, 50/100 ve 0,48. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "A, B ve C kaplarının kapasitesi 100 litredir. Dolulukları %46, 50/100 ve 0,48'dir. Toplam boş hacim kaç litredir?",
+    "answer": "156",
     "options": [
-      "A – B – C",
-      "A – C – B",
-      "B – C – A",
-      "C – A – B"
+      "144",
+      "156",
+      "150",
+      "162"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "Boş hacimler 54, 50 ve 52; toplam 156.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19400,7 +19481,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-kolay-317",
@@ -19414,7 +19496,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "3/13",
       "5/13"
     ],
-    "explain": "Paydalar eşitken büyük pay büyük kesirdir.",
+    "explain": "Paydalar eşitken büyük pay büyük kesirdir. Sonuç: 6/13.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19422,21 +19504,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual review; basic recall retained"
   },
   {
     "id": "PED-V6669-MAT-14-orta-318",
     "c": "Matematik",
     "t": 14,
-    "prompt": "6/14 ve 8/14 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "6/14 < 8/14",
+    "prompt": "6/14 ve 8/14 kesirleri arasında bulunan paydası 14 olan kesir hangisidir?",
+    "answer": "7/14",
     "options": [
-      "6/14 > 8/14",
-      "6/14 = 8/14",
-      "Karşılaştırılamaz",
-      "6/14 < 8/14"
+      "5/14",
+      "9/14",
+      "14/14",
+      "7/14"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "6<7<8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19444,21 +19527,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-319",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %48, 52/100 ve 0,50. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "Eşit hacimli kapların dolulukları %48, 52/100 ve 0,50'dir. En dolu kaptan kapasitesinin %5'i kadar su alınırsa en az dolu hangisi olur?",
+    "answer": "Başlangıçta %52 dolu olan",
     "options": [
-      "C – A – B",
-      "A – B – C",
-      "A – C – B",
-      "B – C – A"
+      "Başlangıçta %48 dolu olan",
+      "Başlangıçta %50 dolu olan",
+      "Başlangıçta %52 dolu olan",
+      "Üçü eşit"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "Yeni oranlar %48, %47, %50.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19466,21 +19550,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-orta-320",
     "c": "Matematik",
     "t": 14,
-    "prompt": "7/15 ve 9/15 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "7/15 < 9/15",
+    "prompt": "7/15 ile 9/15 kesirlerinin toplamı bir bütünden ne kadar fazladır?",
+    "answer": "1/15",
     "options": [
-      "Karşılaştırılamaz",
-      "7/15 < 9/15",
-      "7/15 > 9/15",
-      "7/15 = 9/15"
+      "2/15",
+      "1/15",
+      "1/30",
+      "16/15"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "Toplam 16/15; 16/15−15/15=1/15.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19488,21 +19573,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-321",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %50, 54/100 ve 0,52. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "A, B ve C eşit hacimli kaplarının dolulukları %50, 54/100 ve 0,52'dir. B'den kapasitesinin %2'si kadar su C yerine A'ya aktarılıyor. Yeni sıralama nedir?",
+    "answer": "Üçü eşit",
     "options": [
-      "A – C – B",
-      "B – C – A",
-      "C – A – B",
-      "A – B – C"
+      "Üçü eşit",
+      "B > C > A",
+      "A > B > C",
+      "C > A > B"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "A %52, B %52, C %52 olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19510,7 +19596,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-orta-322",
