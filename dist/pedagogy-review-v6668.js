@@ -53,13 +53,14 @@ function select(c,t,kind,rows,pool,used=[]){
  const count=()=>result.reduce((o,q)=>{if(q.difficulty in o)o[q.difficulty]++;return o;},{kolay:0,orta:0,zor:0});
  const candidates=enrich(c,t,pool).filter(q=>eligible(q)&&quality.valid(q));
  const usedSet=new Set(used);
- const ranked=candidates.sort((a,b)=>Number(usedSet.has(a.id))-Number(usedSet.has(b.id))||Number(b.origin==='pedagogy-authored')-Number(a.origin==='pedagogy-authored'));
+ const wasUsed=q=>usedSet.has(q.id)||usedSet.has(q._v651id)||usedSet.has(root.__DURU_V651_TEST__?.questionId?.(q));
+ const ranked=candidates.sort((a,b)=>Number(wasUsed(a))-Number(wasUsed(b))||Number(b.origin==='pedagogy-authored')-Number(a.origin==='pedagogy-authored'));
  // Preserve every locked row in its existing slot, and never reuse a prompt in one session.
  const seen=new Set(result.map(key));
  for(const level of ['zor','orta','kolay']){
   for(const q of ranked){
    const counts=count();if(counts[level]>=preferred[level])break;
-   if(q.difficulty!==level||seen.has(key(q))||usedSet.has(q.id))continue;
+   if(q.difficulty!==level||seen.has(key(q))||wasUsed(q))continue;
    const i=result.findIndex(x=>eligible(x)&&x.difficulty!==level&&(counts[x.difficulty]??0)> (preferred[x.difficulty]??-1));
    if(i<0)break;
    seen.delete(key(result[i]));result[i]={...q,options:q.options.slice()};seen.add(key(q));
@@ -68,7 +69,7 @@ function select(c,t,kind,rows,pool,used=[]){
  // Include at least one reviewed new item where possible even if its level quota is already full.
  if(!result.some(q=>q.origin==='pedagogy-authored')){
   const counts=count();
-  const replacement=ranked.find(q=>q.origin==='pedagogy-authored'&&!seen.has(key(q))&&!usedSet.has(q.id)&&result.some(x=>eligible(x)&&(x.difficulty===q.difficulty||!['kolay','orta','zor'].includes(x.difficulty)||(counts[x.difficulty]||0)>preferred[x.difficulty])));
+  const replacement=ranked.find(q=>q.origin==='pedagogy-authored'&&!seen.has(key(q))&&!wasUsed(q)&&result.some(x=>eligible(x)&&(x.difficulty===q.difficulty||!['kolay','orta','zor'].includes(x.difficulty)||(counts[x.difficulty]||0)>preferred[x.difficulty])));
   if(replacement){
    let i=result.findIndex(x=>eligible(x)&&x.difficulty===replacement.difficulty);
    if(i<0)i=result.findIndex(x=>eligible(x)&&(!['kolay','orta','zor'].includes(x.difficulty)||(counts[x.difficulty]||0)>preferred[x.difficulty]));
@@ -79,7 +80,11 @@ function select(c,t,kind,rows,pool,used=[]){
  const order={kolay:0,orta:1,zor:2,etiketsiz:3};
  const ordered=result.filter(eligible).sort((a,b)=>(order[a.difficulty]??3)-(order[b.difficulty]??3));
  let idx=0;
- return result.map(q=>eligible(q)?ordered[idx++]:q);
+ const final=result.map(q=>eligible(q)?ordered[idx++]:q);
+ const counts=final.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{});
+ const protectedSlots=rows.flatMap((q,i)=>eligible(q)?[]:[i]);
+ root.__DURU_PEDAGOGY_LAST_SELECTION__={c,t,kind,counts,preferred,eligible:final.filter(eligible).length,authored:final.filter(q=>q.origin==='pedagogy-authored').length,protectedSlots:protectedSlots.length,protectedUnchanged:protectedSlots.every(i=>JSON.stringify(rows[i])===JSON.stringify(final[i])),deficit:Object.fromEntries(Object.entries(preferred).map(([d,n])=>[d,Math.max(0,n-(counts[d]||0))]))};
+ return final;
 }
 const core=root.__DURU_CORE_V6570__;
 if(core){const original=core.normalBank;core.normalBank=(c,t)=>enrich(c,t,original(c,t));}
