@@ -13278,15 +13278,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6669-MAT-1-orta-47",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=9 cm ve AC=22 cm. BC kaç cm?",
-    "answer": "13",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=9 cm, AC=22 cm. C'den B yönüne 4 cm ilerleyerek D işaretleniyor. BD kaç cm'dir?",
+    "answer": "9 cm",
     "options": [
-      "9",
-      "26",
-      "13",
-      "22"
+      "9 cm",
+      "13 cm",
+      "17 cm",
+      "18 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "BC=22−9=13 cm. C'den B'ye doğru 4 cm gidildiğinde BD=13−4=9 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13294,21 +13294,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-48",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C doğrusal, AB=9 cm, BC=13 cm. A'dan C'ye ve C'den A'ya yönelen iki ışının ortak kısmı nedir?",
-    "answer": "AC doğru parçası, 22 cm",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=9 cm, BC=13 cm. A başlangıçlı C yönündeki ışın ile B başlangıçlı C yönündeki ışının ortak kısmı hangisidir?",
+    "answer": "B başlangıçlı C yönündeki ışın",
     "options": [
-      "Sonsuz doğru",
-      "AC doğru parçası, 22 cm",
-      "AB doğru parçası, 9 cm",
-      "BC doğru parçası, 13 cm"
+      "AB doğru parçası",
+      "B başlangıçlı C yönündeki ışın",
+      "AC doğru parçası",
+      "A başlangıçlı B yönündeki ışın"
     ],
-    "explain": "Karşılıklı ışınların ortak kısmı başlangıç noktaları arasında kalır.",
+    "explain": "İki ışın aynı yönde uzanır; B'den başlayan ışın bütünüyle A'dan başlayan ışının içindedir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13316,21 +13317,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-49",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=10 cm ve AC=24 cm. BC kaç cm?",
-    "answer": "14",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=10 cm, AC=24 cm. B, C'ye mi yoksa A'ya mı daha yakındır ve uzaklık farkı kaç cm'dir?",
+    "answer": "A'ya, 4 cm",
     "options": [
-      "14",
-      "24",
-      "10",
-      "28"
+      "C'ye, 4 cm",
+      "A'ya, 14 cm",
+      "A'ya, 4 cm",
+      "İkisine eşit"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "BC=24−10=14 cm, AB=10 cm. B, A'ya 4 cm daha yakındır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13338,21 +13340,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-50",
     "c": "Matematik",
     "t": 1,
-    "prompt": "Merkezi O ve yarıçapı 14 cm olan çemberde OP=14, OR=10, OS=16 cm. P, R, S konumları sırasıyla nedir?",
-    "answer": "Üzerinde – içinde – dışında",
+    "prompt": "O merkezli 14 cm yarıçaplı çemberde P ve R, O'dan aynı yönde uzanan ışın üzerinde olup OP=14 cm ve OR=10 cm'dir. S, O'dan zıt yönde 16 cm uzaktadır. R ile S arasındaki uzaklık ve S'nin konumu nedir?",
+    "answer": "26 cm; dışında",
     "options": [
-      "İçinde – üzerinde – dışında",
-      "Dışında – içinde – üzerinde",
-      "Üzerinde – dışında – içinde",
-      "Üzerinde – içinde – dışında"
+      "6 cm; dışında",
+      "26 cm; içinde",
+      "30 cm; üzerinde",
+      "26 cm; dışında"
     ],
-    "explain": "Üç uzaklığı yarıçapla ayrı ayrı karşılaştır.",
+    "explain": "R ve S merkezin zıt taraflarında olduğundan RS=10+16=26 cm. OS=16>14 olduğundan S çemberin dışındadır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13360,21 +13363,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-51",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=11 cm ve AC=26 cm. BC kaç cm?",
-    "answer": "15",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=11 cm, AC=26 cm. M, AC'nin orta noktasıdır. M hangi parça üzerinde ve B'den kaç cm uzaktadır?",
+    "answer": "BC üzerinde, 2 cm",
     "options": [
-      "11",
-      "30",
-      "15",
-      "26"
+      "BC üzerinde, 2 cm",
+      "AB üzerinde, 2 cm",
+      "BC üzerinde, 13 cm",
+      "AB üzerinde, 11 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "AM=26÷2=13 cm. B, A'dan 11 cm uzaktadır; M, B ile C arasında ve B'den 2 cm uzaktadır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13382,21 +13386,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-52",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C doğrusal, AB=11 cm, BC=15 cm. A'dan C'ye ve C'den A'ya yönelen iki ışının ortak kısmı nedir?",
-    "answer": "AC doğru parçası, 26 cm",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=11 cm, BC=15 cm. A başlangıçlı B yönündeki ışın ile C başlangıçlı B yönündeki ışının ortak bölümü üzerinde D noktası vardır. AD=20 cm ise D hangi parçadadır ve DC kaç cm'dir?",
+    "answer": "BC, 6 cm",
     "options": [
-      "Sonsuz doğru",
-      "AC doğru parçası, 26 cm",
-      "AB doğru parçası, 11 cm",
-      "BC doğru parçası, 15 cm"
+      "AB, 6 cm",
+      "BC, 6 cm",
+      "BC, 15 cm",
+      "AB, 20 cm"
     ],
-    "explain": "Karşılıklı ışınların ortak kısmı başlangıç noktaları arasında kalır.",
+    "explain": "AC=26 cm; D'nin A'dan uzaklığı 20 cm olduğundan B ile C arasındadır. DC=26−20=6 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13404,7 +13409,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-kolay-53",
@@ -13418,7 +13424,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "geniş",
       "doğru"
     ],
-    "explain": "Ölçü açı türlerinin sınırlarıyla karşılaştırılır.",
+    "explain": "0° ile 90° arasındaki açılar dar açıdır; 35° bu aralıktadır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13426,21 +13432,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-54",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 27° olan açı 4° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "31",
+    "prompt": "27° olan bir açı 4° büyütülüyor. Son ölçü ile 40° arasındaki fark kaç derecedir?",
+    "answer": "9°",
     "options": [
-      "23",
-      "35",
-      "41",
-      "31"
+      "9°",
+      "31°",
+      "13°",
+      "17°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "Yeni açı 27+4=31°; 40−31=9°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13448,21 +13455,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-55",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 27° sağa, 85° sağa, 2° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "110°, geniş",
+    "prompt": "Bir robot başlangıç yönünden 27° sağa ve ardından 85° sağa dönüyor. Başlangıca göre tam 90° sağa dönmüş konuma gelmesi için son hareketi ne olmalıdır?",
+    "answer": "22° sola",
     "options": [
-      "83°, dar",
-      "110°, dar",
-      "110°, geniş",
-      "114°, geniş"
+      "22° sağa",
+      "27° sola",
+      "22° sola",
+      "5° sağa"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "Toplam sağ dönüş 112°'dir. 90° için 112−90=22° sola dönmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13470,7 +13478,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-kolay-56",
@@ -13484,7 +13493,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "dar",
       "geniş"
     ],
-    "explain": "Ölçü açı türlerinin sınırlarıyla karşılaştırılır.",
+    "explain": "90° ölçüsündeki açı dik açıdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13492,21 +13501,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-57",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 32° olan açı 5° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "37",
+    "prompt": "Bir açı 32° iken 15° açılıyor, sonra 5° kapanıyor. Son ölçüsü kaç derecedir?",
+    "answer": "42°",
     "options": [
-      "37",
-      "27",
-      "42",
-      "47"
+      "42°",
+      "52°",
+      "22°",
+      "47°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "32+15−5=42°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13514,21 +13524,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-58",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 32° sağa, 85° sağa, 3° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "114°, geniş",
+    "prompt": "Bir açıölçerde bir açı 32° ve 148° olmak üzere iki olası ölçek değeri veriyor. Öğrenci doğru ölçüyü 32° olarak okuyor. Bu açının 90°'ye ulaşması için kaç derece büyütülmesi gerekir?",
+    "answer": "58°",
     "options": [
-      "120°, geniş",
-      "82°, dar",
-      "114°, dar",
-      "114°, geniş"
+      "58°",
+      "116°",
+      "148°",
+      "32°"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "32° dar açıdır. Dik açıya ulaşmak için 90−32=58° büyütülmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13536,7 +13547,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-kolay-59",
@@ -13550,7 +13562,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "geniş",
       "dar"
     ],
-    "explain": "Ölçü açı türlerinin sınırlarıyla karşılaştırılır.",
+    "explain": "90° ile 180° arasındaki açı geniş açıdır; 140° bu aralıktadır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13558,21 +13570,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-60",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 37° olan açı 6° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "43",
+    "prompt": "Bir açı başlangıçta 37°'dir. Önce 18° büyütülüyor. Yeni açı 60°'den ne kadar küçüktür?",
+    "answer": "5°",
     "options": [
-      "53",
-      "43",
-      "31",
-      "49"
+      "5°",
+      "23°",
+      "18°",
+      "55°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "37+18=55°, 60−55=5°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13580,21 +13593,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-61",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 37° sağa, 85° sağa, 4° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "118°, geniş",
+    "prompt": "Bir robot 37° sağa, 85° sağa ve 4° sola dönüyor. Ardından başlangıç yönünün tam tersine (180°) bakması isteniyor. Son dönüşü ne olmalıdır?",
+    "answer": "62° sağa",
     "options": [
-      "118°, geniş",
-      "126°, geniş",
-      "81°, dar",
-      "118°, dar"
+      "118° sola",
+      "62° sağa",
+      "58° sağa",
+      "62° sola"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "Net dönüş 37+85−4=118° sağa. Ters yöne ulaşmak için 180−118=62° daha sağa dönmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13602,7 +13616,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-kolay-62",
@@ -13616,7 +13631,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "geniş",
       "doğru"
     ],
-    "explain": "Ölçü açı türlerinin sınırlarıyla karşılaştırılır.",
+    "explain": "180° ölçüsünde kollar zıt yönlüdür; bu doğru açıdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13624,21 +13639,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-63",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 42° olan açı 7° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "49",
+    "prompt": "42°'lik bir açı 7° açılıyor. İkinci açı ilk açının iki katı olarak çiziliyor. İkinci açı yeni birinci açıdan kaç derece büyüktür?",
+    "answer": "35°",
     "options": [
-      "56",
-      "59",
-      "49",
-      "35"
+      "35°",
+      "42°",
+      "49°",
+      "84°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "Yeni birinci açı 49°, ikinci açı 84°'dir. 84−49=35°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13646,21 +13662,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-64",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 42° sağa, 85° sağa, 2° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "125°, geniş",
+    "prompt": "Bir açı 125°'ye ulaşıyor. Öğrenci önce 15° daraltıyor, ardından tam dik açı olması için bir düzeltme daha yapıyor. Bu son düzeltme ve son açı türü nedir?",
+    "answer": "20° daraltma; dik",
     "options": [
-      "125°, dar",
-      "125°, geniş",
-      "129°, geniş",
-      "83°, dar"
+      "20° büyütme; geniş",
+      "35° daraltma; dar",
+      "20° daraltma; dik",
+      "15° daraltma; doğru"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "125−15=110°. 110−90=20° daraltılırsa dik açı elde edilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13668,7 +13685,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-kolay-65",
@@ -13682,7 +13700,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "dik",
       "geniş"
     ],
-    "explain": "Ölçü açı türlerinin sınırlarıyla karşılaştırılır.",
+    "explain": "360° bir tam dönüşe karşılık gelir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13690,21 +13708,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-66",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 47° olan açı 8° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "55",
+    "prompt": "47°'lik bir açı ile 8° daha büyük ikinci açı çiziliyor. İkinci açı dik açıdan kaç derece küçüktür?",
+    "answer": "35°",
     "options": [
-      "39",
-      "63",
-      "65",
-      "55"
+      "43°",
+      "55°",
+      "39°",
+      "35°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "İkinci açı 47+8=55°; 90−55=35°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13712,21 +13731,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-67",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 47° sağa, 85° sağa, 3° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "129°, geniş",
+    "prompt": "Bir robot başlangıçtan 47° sağa, 85° sağa ve 3° sola dönüyor. Sonra toplam dönüşünü 60° sağa indirmek istiyor. Hangi hareket gerekir?",
+    "answer": "69° sola",
     "options": [
-      "82°, dar",
-      "129°, dar",
-      "129°, geniş",
-      "135°, geniş"
+      "69° sola",
+      "69° sağa",
+      "72° sola",
+      "129° sola"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "Net dönüş 47+85−3=129° sağadır; 129−60=69° sola dönmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13734,21 +13754,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-68",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 52° olan açı 9° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "61",
+    "prompt": "52°'lik bir açının bir kolu sabit. Diğer kol açıyı 9° büyüttükten sonra 4° küçültüyor. Son ölçü kaç derecedir?",
+    "answer": "57°",
     "options": [
-      "71",
-      "61",
-      "43",
-      "70"
+      "65°",
+      "57°",
+      "61°",
+      "47°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "52+9−4=57°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13756,21 +13777,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-69",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 52° sağa, 85° sağa, 4° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "133°, geniş",
+    "prompt": "Bir açı 133° iken öğrenci iki işlem öneriyor: I. 43° küçültmek, II. 47° büyütmek. Bu işlemler ayrı ayrı uygulanırsa açı türleri sırasıyla ne olur?",
+    "answer": "Dik ve doğru",
     "options": [
-      "133°, geniş",
-      "141°, geniş",
-      "81°, dar",
-      "133°, dar"
+      "Dik ve doğru",
+      "Dar ve geniş",
+      "Geniş ve dik",
+      "Doğru ve dik"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "133−43=90° dik; 133+47=180° doğru açıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13778,21 +13800,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-70",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 57° olan açı 10° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "67",
+    "prompt": "57°'lik açı 10° açılıyor. Başka bir öğrenci 75°'lik açı çiziyor. İki yeni açının farkı kaç derecedir?",
+    "answer": "8°",
     "options": [
-      "47",
-      "77",
-      "68",
-      "67"
+      "18°",
+      "12°",
+      "8°",
+      "10°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "İlk açı 57+10=67° olur; 75−67=8°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13800,21 +13823,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-71",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 57° sağa, 85° sağa, 2° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "140°, geniş",
+    "prompt": "Bir robot başlangıç yönünden 57° sağa, 85° sağa, 2° sola dönüyor. İkinci robot aynı başlangıçtan 90° sağa dönüyor. Birinci robot, ikinciyle aynı yöne bakabilmek için ne yapmalıdır?",
+    "answer": "50° sola dönmeli",
     "options": [
-      "83°, dar",
-      "140°, dar",
-      "140°, geniş",
-      "144°, geniş"
+      "50° sola dönmeli",
+      "50° sağa dönmeli",
+      "40° sola dönmeli",
+      "40° sağa dönmeli"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "İlk robot 140° sağa dönmüştür. İkinci 90° sağa baktığından ilk robot 50° sola dönmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13822,21 +13846,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-orta-72",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Ölçüsü 62° olan açı 11° açılıyor. Yeni açı kaç derecedir?",
-    "answer": "73",
+    "prompt": "Bir açı 62°'dir. Açıyı 11° büyütmek yerine yanlışlıkla 11° küçülten öğrenci ile doğru çizim arasındaki fark kaç derecedir?",
+    "answer": "22°",
     "options": [
-      "83",
-      "73",
-      "51",
-      "84"
+      "11°",
+      "22°",
+      "73°",
+      "51°"
     ],
-    "explain": "Ölçü açılma kadar artar.",
+    "explain": "Doğru ölçü 73°, yanlış ölçü 51°; fark 22°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13844,21 +13869,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-2-zor-73",
     "c": "Matematik",
     "t": 2,
-    "prompt": "Bir robot 62° sağa, 85° sağa, 3° sola dönüyor. Son dönüş ve türü nedir?",
-    "answer": "144°, geniş",
+    "prompt": "Bir açı 62° iken önce 85° büyütülüyor, sonra 3° küçültülüyor. Öğrenci son açıyı iki eş parçaya ayırıyor. Her parçanın ölçüsü ve türü nedir?",
+    "answer": "72°; dar",
     "options": [
-      "144°, geniş",
-      "150°, geniş",
-      "82°, dar",
-      "144°, dar"
+      "72°; dar",
+      "144°; geniş",
+      "36°; dar",
+      "82°; dar"
     ],
-    "explain": "Aynı yönleri topla; ters yönü çıkar ve açı türünü belirle.",
+    "explain": "62+85−3=144°. İkiye bölündüğünde 72°'lik iki dar açı oluşur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13866,7 +13892,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-kolay-74",
@@ -13880,7 +13907,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "90",
       "70"
     ],
-    "explain": "Tümler iki açının toplamı 90°.",
+    "explain": "Tümler açıların toplamı 90°'dir; 90−20=70°.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13888,21 +13915,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-75",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 24°. Komşu bütünler açı kaç derecedir?",
-    "answer": "156",
+    "prompt": "Kesişen iki doğrunun oluşturduğu açılardan biri 24°'dir. Ters açısı ve komşu açısı sırasıyla kaç derecedir?",
+    "answer": "24°, 156°",
     "options": [
-      "66",
-      "204",
-      "156",
-      "24"
+      "24°, 156°",
+      "156°, 24°",
+      "24°, 66°",
+      "156°, 156°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Ters açılar eşit, komşu doğrusal açılar bütünlerdir: 180−24=156°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13910,21 +13938,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-76",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 24°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "132",
+    "prompt": "Kesişen iki doğrunun küçük açılarının her biri 24°'dir. İki küçük açının toplamı, büyük açılardan birinden kaç derece küçüktür?",
+    "answer": "108°",
     "options": [
-      "66",
-      "132",
-      "156",
-      "24"
+      "48°",
+      "108°",
+      "132°",
+      "156°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Küçük açıların toplamı 48°, büyük açı 156°. Fark 156−48=108°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13932,7 +13961,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-kolay-77",
@@ -13946,7 +13976,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "25",
       "95"
     ],
-    "explain": "Tümler iki açının toplamı 90°.",
+    "explain": "90−25=65°; iki açı birlikte dik açı oluşturur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -13954,21 +13984,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-78",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 28°. Komşu bütünler açı kaç derecedir?",
-    "answer": "152",
+    "prompt": "Bir doğru üzerinde yan yana duran 28° ve x açısı birlikte doğru açı oluşturur. Öğrenci x=62° buluyor. Hangi düzeltme gerekir?",
+    "answer": "x=152°; toplam 180° olmalı",
     "options": [
-      "28",
-      "62",
-      "208",
-      "152"
+      "x=152°; toplam 180° olmalı",
+      "x=62°; toplam 90° olmalı",
+      "x=28°; iki açı eşit olmalı",
+      "x=208°; verilen açı eklenmeli"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Doğru açı 180° olduğundan x=180−28=152°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13976,21 +14007,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-79",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 28°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "124",
+    "prompt": "Kesişen iki doğrunun komşu açılarından biri 28°'dir. Büyük açının iki eş parçaya ayrıldığı düşünülüyor. Her parça, küçük açıdan kaç derece büyüktür?",
+    "answer": "48°",
     "options": [
-      "28",
-      "62",
-      "124",
-      "152"
+      "48°",
+      "76°",
+      "124°",
+      "62°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Büyük açı 152°, yarısı 76°; 76−28=48°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13998,7 +14030,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-kolay-80",
@@ -14012,7 +14045,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "150",
       "30"
     ],
-    "explain": "Tümler iki açının toplamı 90°.",
+    "explain": "90−30=60°; tümler açı 60°'dir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14020,21 +14053,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-81",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 32°. Komşu bütünler açı kaç derecedir?",
-    "answer": "148",
+    "prompt": "İki doğrunun kesişiminde küçük açı 32°'dir. Öğrenci bu açıyı 10° büyüten yeni bir çizim yapıyor. Yeni komşu açı kaç derecedir?",
+    "answer": "138°",
     "options": [
-      "148",
-      "32",
-      "58",
-      "212"
+      "138°",
+      "148°",
+      "142°",
+      "42°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Yeni küçük açı 42°; komşusu 180−42=138°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14042,21 +14076,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-82",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 32°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "116",
+    "prompt": "Bir kesişimde karşılıklı iki küçük açının toplamı 64°'dir. Bu kesişimdeki bir büyük açı kaç derecedir?",
+    "answer": "148°",
     "options": [
-      "148",
-      "32",
-      "58",
-      "116"
+      "116°",
+      "32°",
+      "148°",
+      "64°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Her küçük açı 32°'dir; büyük açı 180−32=148°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14064,7 +14099,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-kolay-83",
@@ -14078,7 +14114,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "55",
       "145"
     ],
-    "explain": "Tümler iki açının toplamı 90°.",
+    "explain": "90−35=55°; tümler açıların toplamı 90°'dir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14086,21 +14122,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-84",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 36°. Komşu bütünler açı kaç derecedir?",
-    "answer": "144",
+    "prompt": "Bir doğru açı 36°, 54° ve x olmak üzere üç komşu açıya ayrılıyor. x kaç derecedir?",
+    "answer": "90°",
     "options": [
-      "216",
-      "144",
-      "36",
-      "54"
+      "144°",
+      "90°",
+      "54°",
+      "36°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "36+54=90°, 180−90=90°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14108,21 +14145,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-85",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 36°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "108",
+    "prompt": "Kesişen iki doğrunun küçük açısı 36°'dir. Bir öğrenci büyük açıyı küçük açının üç katı sanıyor. Büyük açının gerçek ölçüsü bu tahminden kaç derece fazladır?",
+    "answer": "36°",
     "options": [
-      "108",
-      "144",
-      "36",
-      "54"
+      "36°",
+      "108°",
+      "72°",
+      "144°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Tahmin 3×36=108°, gerçek ölçü 180−36=144°. Fark 36°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14130,7 +14168,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-kolay-86",
@@ -14144,7 +14183,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "110",
       "50"
     ],
-    "explain": "Tümler iki açının toplamı 90°.",
+    "explain": "90−40=50°; iki açının toplamı 90°'dir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -14152,21 +14191,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-87",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 40°. Komşu bütünler açı kaç derecedir?",
-    "answer": "140",
+    "prompt": "İki komşu bütünler açıdan biri 40°'dir. Büyük açı 20° küçültülerek yeni bir açı çiziliyor. Yeni açı kaç derecedir?",
+    "answer": "120°",
     "options": [
-      "50",
-      "220",
-      "140",
-      "40"
+      "160°",
+      "120°",
+      "140°",
+      "60°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Büyük açı 140°'dir; 140−20=120°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14174,21 +14214,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-88",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 40°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "100",
+    "prompt": "Kesişen iki doğrunun dört açısı oluşuyor. Küçük açılardan biri 40°'dir. Bir büyük açı ile iki küçük açının toplamı kaç derecedir?",
+    "answer": "220°",
     "options": [
-      "50",
-      "100",
-      "140",
-      "40"
+      "220°",
+      "180°",
+      "140°",
+      "280°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Büyük açı 140°'dir. 140+40+40=220°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14196,21 +14237,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-89",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 44°. Komşu bütünler açı kaç derecedir?",
-    "answer": "136",
+    "prompt": "Kesişen iki doğrunun küçük açısı 44°'dir. Büyük açı 136° olarak ölçülüyor. Öğrenci bu iki açının tümler olduğunu söylüyor. Doğru değerlendirme nedir?",
+    "answer": "Bütünlerdir; toplamları 180°",
     "options": [
-      "136",
-      "44",
-      "46",
-      "224"
+      "Bütünlerdir; toplamları 180°",
+      "Tümlerdir; toplamları 90°",
+      "Ters açılardır; eşittir",
+      "Bütünler değildir; farkları 92°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "44+136=180° olduğundan bütünlerdir, tümler değildir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14218,21 +14260,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-90",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 44°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "92",
+    "prompt": "Bir kesişimde büyük açı 136° olarak ölçülüyor. Bu açının komşusu ve bu komşunun tümleri sırasıyla kaç derecedir?",
+    "answer": "44°, 46°",
     "options": [
-      "136",
-      "44",
-      "46",
-      "92"
+      "44°, 46°",
+      "46°, 44°",
+      "136°, 44°",
+      "44°, 136°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Komşu açı 180−136=44°; tümleri 90−44=46°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14240,21 +14283,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-91",
     "c": "Matematik",
     "t": 3,
-    "prompt": "Kesişen iki doğrunun bir açısı 48°. Komşu bütünler açı kaç derecedir?",
-    "answer": "132",
+    "prompt": "İki doğrunun bir açısı 48°'dir. Bu açının komşusu 10° küçültülerek ayrı bir açı çizilirse ölçüsü kaç derece olur?",
+    "answer": "122°",
     "options": [
-      "42",
-      "228",
-      "132",
-      "48"
+      "142°",
+      "132°",
+      "122°",
+      "58°"
     ],
-    "explain": "Bütünler toplamı 180°.",
+    "explain": "Komşu açı 180−48=132°; 132−10=122°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -14262,21 +14306,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-zor-92",
     "c": "Matematik",
     "t": 3,
-    "prompt": "İki kesişen doğrunun açılarından biri 48°. Komşu açısı ters açısından kaç derece büyüktür?",
-    "answer": "84",
+    "prompt": "Kesişen iki doğrunun bir açısı 48°'dir. İki büyük açının toplamı, iki küçük açının toplamından kaç derece fazladır?",
+    "answer": "168°",
     "options": [
-      "42",
-      "84",
-      "132",
-      "48"
+      "84°",
+      "168°",
+      "132°",
+      "96°"
     ],
-    "explain": "Ters açı v, komşu 180−v; fark 180−2v.",
+    "explain": "Büyük açılar 132'şer, küçük açılar 48'er derecedir. 264−96=168°.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -14284,7 +14329,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-3-orta-93",
