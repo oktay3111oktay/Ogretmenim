@@ -5706,14 +5706,15 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     return bytes;
   }
 
-  async function fullBackup(reason = 'manual') {
+  async function buildFullBackup(reason = 'manual') {
     const files = [];
-    try {
-      for (const row of await localSourceFiles()) {
-        const bytes = new Uint8Array(await row.file.arrayBuffer());
-        files.push({ id: row.id, name: row.file.name || row.id, type: row.file.type || 'application/octet-stream', lastModified: row.file.lastModified || 0, data: bytesToBase64(bytes) });
-      }
-    } catch (error) { console.warn('Dosyalar yedeğe eklenemedi:', error); }
+    // Fail closed: never label a backup complete when a local file cannot be read.
+    for (const row of await localSourceFiles()) {
+      if(!row.file||typeof row.file.arrayBuffer!=='function')throw new Error('Kaynak dosyası yedeklenemedi: '+row.id);
+      const bytes = new Uint8Array(await row.file.arrayBuffer());
+      const hash=await sha256(row.file);
+      files.push({id:row.id,name:row.file.name||row.id,type:row.file.type||'application/octet-stream',lastModified:row.file.lastModified||0,size:bytes.length,sha256:hash,data:bytesToBase64(bytes)});
+    }
     const payload = {
       format: 'duru-ogretmenim-full-backup',
       formatVersion: 1,
@@ -5723,6 +5724,27 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
       snapshot: currentSnapshot(),
       files
     };
+    await validateBackupPayload(payload);
+    return payload;
+  }
+
+  async function validateBackupPayload(payload) {
+    const snapshot=payload?.snapshot;
+    if(!snapshot?.appState||!isObject(snapshot.appState.done)||!isObject(snapshot.appState.collection))throw new Error('Yedek öğrenci kaydı geçersiz.');
+    if(!Array.isArray(payload.files))throw new Error('Yedek kaynak listesi geçersiz.');
+    const seen=new Set();
+    for(const item of payload.files){
+      if(typeof item.id!=='string'||!item.id||seen.has(item.id)||typeof item.data!=='string')throw new Error('Yedekte geçersiz veya tekrarlanan kaynak kaydı.');
+      seen.add(item.id);
+      const bytes=base64ToBytes(item.data);
+      if(item.size!==undefined&&item.size!==bytes.length)throw new Error('Yedek kaynak boyutu uyuşmuyor: '+item.id);
+      if(item.sha256&&await sha256(new Blob([bytes]))!==item.sha256)throw new Error('Yedek kaynak doğrulaması başarısız: '+item.id);
+    }
+    return true;
+  }
+
+  async function fullBackup(reason = 'manual') {
+    const payload=await buildFullBackup(reason);
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -5741,6 +5763,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
       const parsed = JSON.parse(await file.text());
       const snapshot = parsed && parsed.format === 'duru-ogretmenim-full-backup' ? parsed.snapshot : { schemaVersion: 1, appVersion: SYNC_VERSION, appState: parsed, aux: {} };
       if (!snapshot || !snapshot.appState || !isObject(snapshot.appState.done) || !isObject(snapshot.appState.collection)) throw new Error('Bu dosya geçerli bir Öğretmenim yedeği değil.');
+      if(parsed?.format==='duru-ogretmenim-full-backup')await validateBackupPayload(parsed);
       await fullBackup('pre-restore');
       if (!confirm('Mevcut kayıt için güvenlik yedeği indirildi. Seçtiğiniz yedek şimdi geri yüklensin mi?')) return;
       if (Array.isArray(parsed.files) && typeof v622PutFile === 'function') {
@@ -5954,7 +5977,9 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
       hasMeaningfulLearningProgress,
       resetLearningSnapshot,
       isLearningProgressPath,
-      filterOperationsForReset
+      filterOperationsForReset,
+      buildFullBackup,
+      validateBackupPayload
     };
   } else {
     boot().catch(showError);
