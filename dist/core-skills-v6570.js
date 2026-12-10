@@ -72,7 +72,7 @@
     t=Number(t);if(!['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c)||kind!=='normal')return priorStartQuiz.apply(this,arguments);
     if(typeof topicAccessibleV651==='function'&&!topicAccessibleV651(c,t))return alert('Bu konu kilitli. Önce önceki konunun Konu Testini ve varsa Okul Testlerini tamamlamalısın.');
     if(typeof savedTestV617==='function'&&savedTestV617())return resumeSavedTestV617();if(state.pendingSession)return resumePending();
-    const bank=normalBank(c,t),key=c+'|'+t,attempt=Number(state.coreBankAttemptsV6570[key]||0),rows=rotate(bank,attempt*10,10);if(rows.length<10)return alert('Bu konu için 10 farklı doğrulanmış soru hazırlanamadı.');
+    const ped=window.__DURU_PEDAGOGY_V6668__,base=normalBank(c,t),bank=ped?ped.enrich(c,t,base):base,key=c+'|'+t,attempt=Number(state.coreBankAttemptsV6570[key]||0),initial=rotate(bank,attempt*10,10),rows=ped?ped.select(c,t,'normal',initial,bank,state.normalQuestionHistoryV651?.[key]||[]):initial;if(rows.length<10)return alert('Bu konu için 10 farklı doğrulanmış soru hazırlanamadı.');
     state.coreBankAttemptsV6570[key]=attempt+1;state.startedTopicsV651=state.startedTopicsV651||{};state.startedTopicsV651[key]=state.startedTopicsV651[key]||new Date().toISOString();persist();course=c;topic=t;return startSession(rows,'normal',[key]);
   };
 
