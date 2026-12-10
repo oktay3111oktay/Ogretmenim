@@ -31,7 +31,7 @@ function classify(q){
   else if(s==='misconception-correction'&&/doğru cevabı hangisidir/.test(p))set('kolay','Aynı bilginin tekrar sorulması');
   else if(['daily-life-application','reasoning','misconception-correction','multi-statement','source-reading','outcome-inference'].includes(s))set('orta','Uygulama veya sınırlı çıkarım; üst düzey analiz ayrıca incelenmeli');
  }else if(['Fen Bilimleri','Sosyal Bilgiler'].includes(q.c)){
-  if(/açıklaması hangi kavram veya örnekle eşleşir|hangi kavrama aittir|hangi kavramın tanımıdır|ne anlama gelir|tanımı hangisidir/.test(p)||s==='source-reading'&&!p.includes('\n'))set('kolay','Doğrudan tanım ve kavram eşleştirmesi');
+  if(/açıklaması hangi kavram veya örnekle eşleşir|hangi kavrama aittir|hangi kavramın tanımıdır|ne anlama gelir|tanımı hangisidir/.test(p)||s==='source-reading'&&!String(q.prompt).includes('\n'))set('kolay','Doğrudan tanım ve kavram eşleştirmesi');
   else if(s==='multi-statement')set('orta','İki kısa bilgiyi ayrı ayrı denetleme');
   else if(s==='knowledge'&&/nedir\?|hangisidir\?|ne denir\?|neye denir\?/.test(p))set('kolay','Doğrudan bilgi tanıma');
  }else if(q.c==='Türkçe'&&s==='answer-question-match')set('orta','Cevap ile soru bağlamını eşleştirme');
@@ -65,12 +65,16 @@ function select(c,t,kind,rows,pool,used=[]){
    seen.delete(key(result[i]));result[i]={...q,options:q.options.slice()};seen.add(key(q));
   }
  }
- return result;
+ // Progress from easier to harder among generated questions; protected slots stay fixed.
+ const order={kolay:0,orta:1,zor:2,etiketsiz:3};
+ const ordered=result.filter(eligible).sort((a,b)=>(order[a.difficulty]??3)-(order[b.difficulty]??3));
+ let idx=0;
+ return result.map(q=>eligible(q)?ordered[idx++]:q);
 }
 const core=root.__DURU_CORE_V6570__;
 if(core){const original=core.normalBank;core.normalBank=(c,t)=>enrich(c,t,original(c,t));}
 for(const api of [root.__DURU_LANGUAGE_V6550_TEST__,root.__DURU_RELIGION_V6560__]){
- for(const ts of Object.values(api?.content||{}))for(const topic of ts)topic.questions=topic.questions.map(classify);
+ for(const [c,ts] of Object.entries(api?.content||{}))for(const [t,topic] of ts.entries())topic.questions=enrich(c,t,topic.questions);
 }
 const tr=root.__DURU_TURKISH_V6520_TEST__;
 for(const [t,topic] of (tr?.curriculum||[]).entries())topic.topicQuestions=enrich('Türkçe',t,topic.topicQuestions);
