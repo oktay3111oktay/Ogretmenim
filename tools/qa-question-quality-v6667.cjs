@@ -37,6 +37,23 @@ const assert=require('node:assert/strict');
   }
   return {title:document.title,bankRows,points:state.points};
  });
+ // Independently verify fixed-key optimization against exhaustive allocations.
+ const proto=require('./question-quality-draft-v6667.cjs');
+ for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(let c=0;c<=4;c++)for(let d=0;d<=4;d++)for(let n=0;n<=10;n++){
+  const fixed=[a,b,c,d],opts=['A','B','C','D'];
+  const locked=fixed.flatMap((count,pos)=>Array.from({length:count},(_,j)=>({prompt:'Fixed '+pos+' '+j,answer:opts[pos],options:opts.slice(),fixedAnswerKey:true})));
+  const generated=Array.from({length:n},(_,j)=>({prompt:'Generated '+j,answer:'Correct',options:['Correct','Wrong 1','Wrong 2','Wrong 3']}));
+  const result=proto.prepare([...locked,...generated],{isGenerated:()=>true});
+  assert.deepEqual(result.questions.slice(0,locked.length),locked);
+  const actual=proto.distribution(result.questions).counts.reduce((sum,x)=>sum+x*x,0);
+  let best=Infinity;
+  for(let i=0;i<=n;i++)for(let j=0;j<=n-i;j++)for(let k=0;k<=n-i-j;k++){
+   const allocation=[i,j,k,n-i-j-k];
+   best=Math.min(best,fixed.reduce((sum,x,p)=>sum+(x+allocation[p])**2,0));
+  }
+  assert.equal(actual,best,'optimal allocation');
+ }
+ console.log('QA_FIXED_BALANCE_OPTIMAL 6875');
  const sessions=[];
  // Every topic, both generated test types and every available source-test part.
  // Fresh reload per topic, then reset the synthetic active attempt between test parts.
@@ -138,7 +155,7 @@ const assert=require('node:assert/strict');
  const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and first answer clicked; entire tests were not solved here. GTT/GDS and resume use separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
- assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
+ assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>{if(!a||!a.optimalTarget)return false;return a.total.invalid===0&&a.total.counts.reduce((n,x)=>n+x*x,0)===a.optimalTarget.reduce((n,x)=>n+x*x,0);};assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'nonoptimal full session distribution');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
  const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance'];
  for(const name of allFollowups){
   const entry=followup.find(x=>x.scenario===name);
@@ -148,7 +165,7 @@ const assert=require('node:assert/strict');
   const entry=followup.find(x=>x.scenario===name);
   assert.ok(entry.n>0&&entry.visible,'session did not open: '+name);
   assert.ok(entry.balanceAudit?.eligibleCount>0,'balancer not exercised: '+name);
-  assert.ok(entry.balanceAudit.generated.balanced,'generated imbalance: '+name);
+  assert.ok(optimal(entry.balanceAudit),'nonoptimal distribution: '+name);
   if(entry.balanceAudit.eligibleCount===entry.n)
    assert.ok(Math.max(...entry.counts)-Math.min(...entry.counts)<=1,'visible session imbalance: '+name);
   if(name==='mixed-gtt')assert.ok(entry.courseSet.length>=2,'mixed GTT lost course coverage');
