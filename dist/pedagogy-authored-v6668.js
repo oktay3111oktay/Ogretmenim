@@ -851,35 +851,36 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "c": "Fen Bilimleri",
     "t": 0,
     "topicTitle": "Güneş’in yapısı ve dönme hareketi",
-    "prompt": "Güneş yüzeyindeki bir leke, birkaç gün boyunca görüntülerde doğudan batıya doğru yer değiştiriyor. Bu gözlem hangi sonucu destekler?",
-    "answer": "Güneş kendi ekseni etrafında döner.",
+    "prompt": "Güneş'in aynı yönde çekilmiş üç görüntüsünde bir lekenin konumu sırasıyla diskin solu, ortası ve sağıdır. Lekenin boyutu ise yaklaşık aynıdır. Hangi açıklama bu konum değişimini en iyi karşılar?",
+    "answer": "Güneş'in kendi ekseni çevresinde dönmesi",
     "options": [
-      "Güneş Dünya'nın çevresinde dolanır.",
-      "Güneş'in bütün yüzeyi her gün yok olur.",
-      "Güneş yalnızca Dünya'dan ışık alır.",
-      "Güneş kendi ekseni etrafında döner."
+      "Güneş'in Dünya'ya uzaklığının her gün azalması",
+      "Güneş'in ışık yayma gücünün değişmesi",
+      "Güneş'in bütün lekelerinin aynı yerde kalması",
+      "Güneş'in kendi ekseni çevresinde dönmesi"
     ],
-    "explain": "Yüzeydeki işaretin zamanla konum değiştirmesi dönme hareketine kanıt oluşturur.",
+    "explain": "Aynı yüzey işaretinin düzenli konum değişimi, Güneş'in dönmesini destekler.",
     "origin": "pedagogy-authored",
     "difficulty": "orta",
     "difficultyStatus": "author-reviewed-provisional",
     "answerKeyUploaded": false,
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-1-H1",
     "c": "Fen Bilimleri",
     "t": 1,
-    "prompt": "Bir modelde Ay'ın yarısı lambayla aydınlanıyor. Öğrenci gözlemciyi sabit tutup Ay'ı Dünya çevresinde hareket ettiriyor; sonra lambayı kapatıyor. İki işlemden beklenen sonuç nedir?",
-    "answer": "İlkinde görülen aydınlık bölüm değişir, ikincisinde Ay modeli ışık yansıtamaz.",
+    "prompt": "Karanlık bir odada sabit lamba Güneş'i, küre Ay'ı ve sabit gözlemci Dünya'yı temsil ediyor. Küre gözlemcinin çevresinde dolaştırılıyor ve sonra lamba kapatılıyor. Başka ışık kaynağı yoksa iki işlemin sonucu nedir?",
+    "answer": "Gözlemcinin gördüğü aydınlık oranı değişir; lamba kapanınca küre lambanın ışığını yansıtamaz.",
     "options": [
-      "İlkinde Ay'ın gerçek biçimi değişir, ikincisinde kendi ışığı artar.",
-      "İlkinde görülen aydınlık bölüm değişir, ikincisinde Ay modeli ışık yansıtamaz.",
-      "İlkinde lambanın yönü değişir, ikincisinde evreler daha belirgin olur.",
-      "İlkinde aydınlık yarımküre tamamen yok olur, ikincisinde parlaklık değişmez."
+      "Kürenin aydınlık yüzünün büyüklüğü değişir; lamba kapanınca küre kendi ışığını yayar.",
+      "Gözlemcinin gördüğü aydınlık oranı değişir; lamba kapanınca küre lambanın ışığını yansıtamaz.",
+      "Kürenin boyutu değişir; lamba kapanınca aynı parlaklık sürer.",
+      "Gözlemci her konumda aynı aydınlık oranını görür; lamba kapanınca görüntü kaybolmaz."
     ],
-    "explain": "Evre görünümü konuma, Ay'ın görünürlüğü yansıyan ışığa bağlıdır.",
+    "explain": "Normal evrelerde yaklaşık yarım küre aydınlanır; gözlemcinin gördüğü oran değişir. Modelin görünmesi dış ışığa bağlıdır.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -887,7 +888,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Ay’ın özellikleri ve hareketleri"
+    "topicTitle": "Ay’ın özellikleri ve hareketleri",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-1-M1",
@@ -914,15 +916,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-2-H1",
     "c": "Fen Bilimleri",
     "t": 2,
-    "prompt": "Ay gözlemlerinde 1. gün yeni ay, 8. gün ilk dördün, 15. gün dolunay kaydediliyor. 22. gün hava kapalı. Öğrenci 29. gün yeniden yeni ay görüyor. Hangi açıklama ölçümlere uygundur?",
-    "answer": "22. gün son dördün beklenir; hava koşulları evre sırasını değiştirmez.",
+    "prompt": "Bir gözlem kaydında yeni ay ile dolunay arasında yaklaşık 15 gün, dolunay ile sonraki yeni ay arasında yaklaşık 14 gün vardır. 22. gündeki gözlem bulut nedeniyle yapılamamıştır. Hangi yorum doğrudur?",
+    "answer": "22. gün son dördün civarı beklenir; görünür aydınlık bölüm azalmaktadır.",
     "options": [
-      "22. gün yeni ay olmuştur; bulutlar evreyi değiştirmiştir.",
-      "22. gün dolunay beklenir; dolunay iki hafta sürer.",
-      "22. gün son dördün beklenir; hava koşulları evre sırasını değiştirmez.",
-      "22. gün ilk dördün beklenir; Ay her hafta aynı evreye döner."
+      "22. gün yeni ay beklenir; bulutlar evreleri hızlandırır.",
+      "22. gün ilk dördün beklenir; dolunaydan sonra aydınlık bölüm artar.",
+      "22. gün son dördün civarı beklenir; görünür aydınlık bölüm azalmaktadır.",
+      "22. gün dolunay beklenir; görünür aydınlık bölüm iki hafta değişmez."
     ],
-    "explain": "Ana evreler yaklaşık bir hafta arayla gerçekleşir; bulut gözlemi engeller, evreyi değiştirmez.",
+    "explain": "Yeni ay → ilk dördün → dolunay → son dördün sırası yaklaşık 29,5 günlük döngüde gerçekleşir. Tarihler yaklaşık, bulutlar yalnız gözlemi etkiler.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -930,7 +932,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Ay’ın evreleri"
+    "topicTitle": "Ay’ın evreleri",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-2-M1",
@@ -957,15 +960,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-3-H1",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "Bir modelde Dünya dönerken Güneş çevresinde dolanıyor; Ay da Dünya çevresinde dolanıyor. Öğrenci yalnız Dünya'nın kendi eksenindeki dönmesini iki kat yavaşlatıyor. Hangi iki çıkarım modelin koşullarına uygundur?",
-    "answer": "Günlük gece-gündüz süresi uzar; Dünya'nın Güneş çevresindeki dolanma süresi modelde değişmez.",
+    "prompt": "Bir sınıf modelinde Dünya 24 model-saatte kendi ekseninde bir tur, 365 model-günde Güneş çevresinde bir tur atıyor. Güneş'in görünür konumundaki yıllık kayma bu basitleştirilmiş modelde ihmal ediliyor. Dünya'nın dönüş süresi 48 model-saate çıkarılıp dolanma hareketi korunursa ne olur?",
+    "answer": "Günlük aydınlık-karanlık döngüsü yaklaşık iki kat uzar; yıllık dolanma süresi sabit kalır.",
     "options": [
-      "Yıl süresi uzar, gece-gündüz aynı kalır.",
-      "Ay'ın dolanması durur, yıl kısalır.",
-      "Güneş'in dönmesi hızlanır, gece-gündüz kısalır.",
-      "Günlük gece-gündüz süresi uzar; Dünya'nın Güneş çevresindeki dolanma süresi modelde değişmez."
+      "Günlük aydınlık-karanlık döngüsü yaklaşık iki kat uzar; yıllık dolanma süresi sabit kalır.",
+      "Günlük döngü yarıya iner; yıllık dolanma süresi sabit kalır.",
+      "Günlük döngü sabit kalır; yıllık dolanma süresi iki kat uzar.",
+      "Günlük döngü ve yıllık dolanma süresi iki kat uzar."
     ],
-    "explain": "Yalnız değiştirilen dönme hareketi günlük döngüyü etkiler; diğer hareketler sabit tutulmuştur.",
+    "explain": "Modelde eksen dönüşü yavaşlar, dolanma süresi değiştirilmez. Gerçek güneş günü ile eksen dönüş süresi küçük ölçüde farklıdır.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -973,7 +976,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Güneş, Dünya ve Ay’ın hareketleri"
+    "topicTitle": "Güneş, Dünya ve Ay’ın hareketleri",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-3-M1",
@@ -1000,15 +1004,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-4-H1",
     "c": "Fen Bilimleri",
     "t": 4,
-    "prompt": "A dinamometresi 0–20 N arası 10 eşit bölmeli, B dinamometresi 0–10 N arası 10 eşit bölmelidir. 6 N ve 8 N kuvvetlerin farkını daha küçük ölçüm adımıyla görmek için hangisi seçilmeli ve göstergeler kaç bölme ilerlemelidir?",
-    "answer": "B; 6 ve 8 bölme",
+    "prompt": "A dinamometresi 0–20 N aralığında 10, B ise 0–10 N aralığında 10 eşit aralığa sahiptir. İlk olarak 8 N, sonra 12 N kuvvet ölçülecek. Her ölçümde sınırı aşmadan en küçük bölme değerli araç seçilirse araçlar ve bölme sayıları ne olur?",
+    "answer": "B: 8 bölme; A: 6 bölme",
     "options": [
-      "B; 6 ve 8 bölme",
-      "A; 6 ve 8 bölme",
-      "B; 3 ve 4 bölme",
-      "A; 3 ve 8 bölme"
+      "B: 8 bölme; A: 6 bölme",
+      "A: 4 bölme; B: 12 bölme",
+      "B: 4 bölme; A: 12 bölme",
+      "A: 4 bölme; A: 6 bölme"
     ],
-    "explain": "B'nin bölme değeri 1 N, A'nınki 2 N'dur; 6–8 N ölçümleri B'de 6 ve 8 bölme verir.",
+    "explain": "B'de 1 N/bölme, A'da 2 N/bölme vardır. 8 N için B daha küçük bölmelidir; 12 N için B'nin sınırı yetersizdir.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1016,7 +1020,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Kuvvetin özellikleri ve ölçülmesi"
+    "topicTitle": "Kuvvetin özellikleri ve ölçülmesi",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-4-M1",
@@ -1086,15 +1091,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-6-H1",
     "c": "Fen Bilimleri",
     "t": 6,
-    "prompt": "Aynı oyuncak araba, aynı rampadan A zemininde 100 cm, B'de 60 cm ilerliyor. C zemininde rampa daha yüksek tutulunca 120 cm ilerliyor. Hangi sonuç deney verilerinden güvenle çıkarılabilir?",
-    "answer": "B'nin sürtünmesi A'dan fazladır; C ile A'yı karşılaştırmak için rampa yüksekliği eşitlenmelidir.",
+    "prompt": "Özdeş arabalar aynı rampadan A zemininde üç denemede 98, 100, 102 cm; B'de 58, 60, 62 cm ilerliyor. C'de daha yüksek rampadan 120 cm ilerliyor. Hangi sonuç deneyin koşullarına uygundur?",
+    "answer": "B'nin hareketi engelleyen etkisi A'dan fazladır; C için aynı rampayla tekrar gerekir.",
     "options": [
-      "C'nin sürtünmesi kesinlikle en azdır.",
-      "B'nin sürtünmesi A'dan azdır.",
-      "B'nin sürtünmesi A'dan fazladır; C ile A'yı karşılaştırmak için rampa yüksekliği eşitlenmelidir.",
-      "Üç zeminin sürtünmesi eşittir; mesafeler önemsizdir."
+      "C zemininin hareketi en az engellediği kesinleşir.",
+      "A zemini B'den daha fazla hareketi engeller.",
+      "B'nin hareketi engelleyen etkisi A'dan fazladır; C için aynı rampayla tekrar gerekir.",
+      "C ile A arasında yalnız yüzey değiştiği için karşılaştırma adildir."
     ],
-    "explain": "A ve B yalnız zemin bakımından değişir; C'de ikinci değişken de değiştiği için adil karşılaştırma değildir.",
+    "explain": "A ve B'nin tekrarları tutarlı ve başlangıç koşulları eşittir. C'de rampa değiştiği için yüzey etkisi tek başına belirlenemez.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1102,7 +1107,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Sürtünme kuvveti"
+    "topicTitle": "Sürtünme kuvveti",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-6-M1",
@@ -1129,15 +1135,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-7-H1",
     "c": "Fen Bilimleri",
     "t": 7,
-    "prompt": "Bir bitki hücresinde kloroplastlar işlevini yitiriyor, hücre zarı çalışıyor. Başka bir hücrede zarın madde geçişini düzenleme işlevi bozuluyor, kloroplastlar sağlam. Hangi işlevler sırasıyla öncelikle etkilenir?",
-    "answer": "Işık enerjisiyle besin üretimi; madde giriş çıkışının düzenlenmesi",
+    "prompt": "İki yeşil yaprak hücresi modelinden A'da kloroplastlar, B'de hücre zarının madde geçişini düzenleyen yapıları işlevsizdir. Diğer yapılar başlangıçta sağlamdır. Hangi işlevlerin doğrudan etkilenmesi beklenir?",
+    "answer": "A: ışığa bağlı besin üretimi; B: madde alışverişinin düzenlenmesi",
     "options": [
-      "Madde giriş çıkışı; kalıtsal bilginin saklanması",
-      "Kalıtsal bilgi; ışık enerjisiyle besin üretimi",
-      "Hücre bölünmesi; hücre duvarının oluşması",
-      "Işık enerjisiyle besin üretimi; madde giriş çıkışının düzenlenmesi"
+      "A: madde alışverişi; B: ışığa bağlı besin üretimi",
+      "A: kalıtsal bilginin saklanması; B: madde alışverişi",
+      "A: ışığa bağlı besin üretimi; B: hücre duvarının mekanik desteği",
+      "A: ışığa bağlı besin üretimi; B: madde alışverişinin düzenlenmesi"
     ],
-    "explain": "İki organelin görevleri farklıdır ve ayrı bozulmalar ayrı süreçleri etkiler.",
+    "explain": "Kloroplast fotosentezde, hücre zarı seçici madde alışverişinde görev alır. Dolaylı etkiler daha sonra başka yapılara da ulaşabilir.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1145,7 +1151,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Hücre ve organelleri"
+    "topicTitle": "Hücre ve organelleri",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-7-M1",
@@ -1172,15 +1179,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-8-H1",
     "c": "Fen Bilimleri",
     "t": 8,
-    "prompt": "Bir organın dokularından biri zarar görüyor. Öğrenci 'yalnız o dokudaki hücreler etkilenir, organ ve sistem çalışması değişmez' diyor. Hangi örnek bu iddianın eksik olduğunu gösterir?",
-    "answer": "Kalp kası dokusu zarar görürse kalbin kan pompalaması ve dolaşım sistemi etkilenebilir.",
+    "prompt": "Bir modelde kalp kası hücrelerinin bir bölümü kasılamıyor, fakat diğer dokular başlangıçta sağlam. Modelde kanın pompalanması azalıyor. Bu gözleme hangi açıklama uygundur?",
+    "answer": "Kas dokusundaki işlev kaybı kalp organının görevini, dolayısıyla dolaşım sistemini etkileyebilir.",
     "options": [
-      "Kalp kası dokusu zarar görürse kalbin kan pompalaması ve dolaşım sistemi etkilenebilir.",
-      "Bir hücredeki çekirdek tüm organlardan büyüktür.",
-      "Bir organ yalnız tek hücreden oluşur.",
-      "Doku ile sistem birbirinden tamamen bağımsızdır."
+      "Kas dokusundaki işlev kaybı kalp organının görevini, dolayısıyla dolaşım sistemini etkileyebilir.",
+      "Kas dokusundaki hasar yalnız hücre düzeyinde kalır; pompalama değişmez.",
+      "Kalp kası dokusu dolaşım sisteminden büyük bir örgütlenme düzeyidir.",
+      "Kan pompalama yalnız sinir dokusunun görevidir; kas dokusunun katkısı yoktur."
     ],
-    "explain": "Hücre-doku-organ-sistem basamaklarında bir düzeyin işlev bozukluğu üst düzeyi etkileyebilir.",
+    "explain": "Hücrelerin ortak işlevi dokuyu, dokuların iş birliği organı, organların iş birliği sistemi etkiler.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1188,7 +1195,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Hücreden organizmaya"
+    "topicTitle": "Hücreden organizmaya",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-8-M1",
@@ -1258,15 +1266,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-10-H1",
     "c": "Fen Bilimleri",
     "t": 10,
-    "prompt": "A öğrencisi ağır çantasını tek omuzda taşıyor ve az hareket ediyor. B öğrencisi düzenli hareket ediyor fakat spor öncesi hiç ısınmıyor. Hangi plan iki öğrencinin farklı risklerini azaltır?",
-    "answer": "A çantayı hafifletip iki askıyla taşır ve hareket eder; B uygun ısınma yapar.",
+    "prompt": "Bir öğrencinin çantası hafif ama tek askıyla taşınıyor; diğerinin çantası iki askılı ancak çok ağır. İkisi de uzun süre hareketsiz kalıyor. Hangi plan her öğrencinin kendine özgü ve ortak risklerine yönelir?",
+    "answer": "İlk öğrenci iki askıyı kullanır, ikinci yükünü azaltır; ikisi de düzenli hareket eder.",
     "options": [
-      "A daha ağır çanta taşır; B ısınmayı azaltır.",
-      "A yalnız ısınır; B yalnız çantasını hafifletir.",
-      "A çantayı hafifletip iki askıyla taşır ve hareket eder; B uygun ısınma yapar.",
-      "A ve B hareketi tamamen bırakır."
+      "İlk öğrenci yalnız yükü artırır; ikinci yalnız askıları kısaltır.",
+      "İkisi de yalnız düzenli hareket eder, çanta koşulları değişmez.",
+      "İlk öğrenci iki askıyı kullanır, ikinci yükünü azaltır; ikisi de düzenli hareket eder.",
+      "İlk öğrenci yükünü azaltır, ikinci tek askıya geçer; ikisi de düzenli hareket eder."
     ],
-    "explain": "Duruş/yük ve spor sakatlanması riskleri için uygun farklı önlemler gerekir.",
+    "explain": "Yük dağılımı, yük miktarı ve hareketsizlik ayrı koşullardır. Uygun önlemler bunların her birini hedefler.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1274,7 +1282,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Destek ve hareket sisteminin sağlığı"
+    "topicTitle": "Destek ve hareket sisteminin sağlığı",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-10-M1",
@@ -1301,15 +1310,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-11-H1",
     "c": "Fen Bilimleri",
     "t": 11,
-    "prompt": "Üç delikli karton ve bir lamba ile deney yapılıyor. Delikler aynı doğrultudayken ışık görülüyor. İkinci denemede lamba yana kaydırılıyor ve delikler sabit; üçüncüde delikler yeni lamba doğrultusuna getiriliyor. Sonuçlar sırasıyla nasıl olmalıdır?",
-    "answer": "İkinci denemede görünmez, üçüncüde tekrar görünür.",
+    "prompt": "Karanlık ortamda küçük bir lamba, üç dar delikli opak karton ve gözlemci aynı doğru üzerindedir. İkinci deneyde yalnız ortadaki kartonun deliği bu doğrunun dışına kaydırılır. Üçüncü deneyde karton eski konumuna getirilir. Işığın görülme durumu nasıl değişir?",
+    "answer": "İkinci deneyde görülmez, üçüncüde tekrar görülür.",
     "options": [
-      "İkisinde de görünür.",
-      "İkisinde de görünmez.",
-      "İkincide görünür, üçüncüde görünmez.",
-      "İkinci denemede görünmez, üçüncüde tekrar görünür."
+      "İkinci deneyde görülür, üçüncüde görülmez.",
+      "İki deneyde de görülmez.",
+      "İki deneyde de görülür.",
+      "İkinci deneyde görülmez, üçüncüde tekrar görülür."
     ],
-    "explain": "Doğrusal yayılım nedeniyle lamba ve delikler aynı doğrultuda olmalıdır.",
+    "explain": "Küçük delikler ve diğer koşullar sabitken ışık yolu engellenir; eski hizalama yeniden kurulduğunda ışık gözlemciye ulaşır.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1317,28 +1326,30 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Işığın yayılması"
+    "topicTitle": "Işığın yayılması",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-11-M1",
     "c": "Fen Bilimleri",
     "t": 11,
     "topicTitle": "Işığın yayılması",
-    "prompt": "Üç kartonda açılan küçük deliklerden bir mum alevi görülüyor. Ortadaki karton yana kaydırılınca alev görünmüyor. Bu deney hangi özelliği destekler?",
-    "answer": "Işığın homojen ortamda doğrusal yayılması",
+    "prompt": "Bir LED lamba, üç küçük delikli karton ve gözlemci aynı doğru üzerindeyken ışık görülüyor. Yalnız ortadaki karton yana kaydırılınca ışık görünmüyor. Bu deney hangi özelliği destekler?",
+    "answer": "Işık homojen ortamda doğrusal yayılır.",
     "options": [
-      "Işığın her engelden geçebilmesi",
-      "Işığın yalnızca sıvılarda yayılması",
-      "Işığın homojen ortamda doğrusal yayılması",
-      "Işığın kaynağı olmadan oluşması"
+      "Işık bütün maddelerden aynı oranda geçer.",
+      "Işık yalnız kaynağın yakınında ilerleyebilir.",
+      "Işık homojen ortamda doğrusal yayılır.",
+      "Işığın doğrultusu yalnız parlaklığına bağlıdır."
     ],
-    "explain": "Delikler aynı doğrultuda olmadığında ışık gözlemciye ulaşamaz.",
+    "explain": "Kartonu kaydırmak dar ışık yolunu keser; homojen ortamda doğrusal yayılım gözlemle uyumludur.",
     "origin": "pedagogy-authored",
     "difficulty": "orta",
     "difficultyStatus": "author-reviewed-provisional",
     "answerKeyUploaded": false,
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-12-H1",
@@ -1367,7 +1378,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "c": "Fen Bilimleri",
     "t": 12,
     "topicTitle": "Maddenin ışık geçirgenliği",
-    "prompt": "Bir öğrenci arkasındaki yazıyı net gösteren, bulanık gösteren ve hiç göstermeyen üç malzemeyi sıralıyor. Bu sıralama sırasıyla hangi madde türlerine karşılık gelir?",
+    "prompt": "Eşit kalınlıktaki A, B ve C örnekleri aynı lambayla test ediliyor. A arkasındaki yazıyı net, B bulanık gösteriyor. C'nin arkasına ışık ölçer konulduğunda ışık geçmediği belirleniyor. A, B, C nasıl sınıflandırılır?",
     "answer": "Saydam, yarı saydam, opak",
     "options": [
       "Opak, yarı saydam, saydam",
@@ -1375,27 +1386,28 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Saydam, opak, yarı saydam",
       "Saydam, yarı saydam, opak"
     ],
-    "explain": "Net görüntü saydam, bulanık görüntü yarı saydam; görüntünün olmaması opak malzemeyi gösterir.",
+    "explain": "A görüntüyü net iletir, B ışığı dağıtarak geçirir, C ışığı geçirmez. Yalnız yazının görünmemesi opaklığı kanıtlamaz.",
     "origin": "pedagogy-authored",
     "difficulty": "orta",
     "difficultyStatus": "author-reviewed-provisional",
     "answerKeyUploaded": false,
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-13-H1",
     "c": "Fen Bilimleri",
     "t": 13,
-    "prompt": "Işık kaynağı ve perde sabit. Top önce ışığa yaklaştırılıyor, sonra eski yerine getiriliyor; ikinci işlemde aynı konumda daha büyük opak top kullanılıyor. Gölgenin büyüklüğü iki işlemde ilk duruma göre nasıl değişir?",
+    "prompt": "Küçük bir ışık kaynağı ve perde sabit, opak disk perdeye paraleldir. Önce disk kaynağa yaklaştırılır, sonra ilk konumuna döndürülerek daha büyük bir diskle değiştirilir. Gölge boyutu ilk duruma göre nasıl değişir?",
     "answer": "Her iki işlemde de artar.",
     "options": [
       "İlkinde azalır, ikincide artar.",
       "Her iki işlemde de artar.",
       "İlkinde artar, ikincide azalır.",
-      "İkisinde de aynı kalır."
+      "İkisinde de değişmez."
     ],
-    "explain": "Işığa yaklaşmak ve cismin boyutunu artırmak, diğer koşullar sabitken gölgeyi büyütür.",
+    "explain": "Küçük kaynakla oluşan geometrik gölge, disk kaynağa yaklaşınca ve disk çapı büyüyünce büyür.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1403,28 +1415,30 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Tam gölgenin oluşumu"
+    "topicTitle": "Tam gölgenin oluşumu",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-13-M1",
     "c": "Fen Bilimleri",
     "t": 13,
     "topicTitle": "Tam gölgenin oluşumu",
-    "prompt": "Bir el feneri ve perde sabitken opak bir top ışık kaynağına yaklaştırılıyor. Diğer koşullar aynıysa tam gölgenin büyüklüğü nasıl değişir?",
+    "prompt": "Küçük ışık kaynağı ve perde sabitken aralarındaki opak disk, perdeye paralel tutularak kaynağa yaklaştırılıyor. Gölgenin çapı nasıl değişir?",
     "answer": "Artar",
     "options": [
       "Artar",
       "Azalır",
       "Değişmez",
-      "Tamamen yok olur"
+      "Sıfır olur"
     ],
-    "explain": "Kaynağa yaklaşan cismin perde üzerinde oluşturduğu gölge genellikle büyür.",
+    "explain": "Kaynak noktasına yakın diskin perdedeki izdüşümü büyür.",
     "origin": "pedagogy-authored",
     "difficulty": "orta",
     "difficultyStatus": "author-reviewed-provisional",
     "answerKeyUploaded": false,
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-14-H1",
@@ -1473,15 +1487,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-15-H1",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Eşit miktarda ve aynı sıcaklıktaki su A ve B kaplarında ısıtılıyor. A 4 dakika, B 2 dakika özdeş ısıtıcıyla ısıtılıyor. C kabında iki kat su 4 dakika aynı ısıtıcıyla ısıtılıyor. Isı kaybı yoksa hangi sıcaklık artışları beklenir?",
-    "answer": "A'nın artışı B ve C'ninkinden büyüktür; B ve C'nin artışları eşittir.",
+    "prompt": "A ve B kaplarında 100'er mL, C kabında 200 mL su aynı başlangıç sıcaklığındadır. Aynı güçlü ısıtıcılarla A ve C dört dakika, B iki dakika ısıtılır. Isı kayıpları ve kapların aldığı enerji ihmal ediliyor; su hâl değiştirmiyor. Sıcaklık artışları nasıl sıralanır?",
+    "answer": "A > B = C",
     "options": [
-      "Üçü de eşittir.",
-      "C'nin artışı A'nın iki katıdır.",
-      "B'nin artışı A'dan büyüktür.",
-      "A'nın artışı B ve C'ninkinden büyüktür; B ve C'nin artışları eşittir."
+      "A = B = C",
+      "C > A > B",
+      "B > A = C",
+      "A > B = C"
     ],
-    "explain": "A ve B eşit kütlede farklı enerji alır; C'nin iki kat kütlesi A ile aynı enerjiyi alır.",
+    "explain": "A aynı miktar suya B'nin iki katı enerji alır. C'nin su miktarı A'nın iki katı olduğundan aynı enerjiyle artışı yaklaşık yarısıdır.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1489,7 +1503,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Isı ve sıcaklık"
+    "topicTitle": "Isı ve sıcaklık",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-15-M1",
@@ -1516,15 +1531,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-16-H1",
     "c": "Fen Bilimleri",
     "t": 16,
-    "prompt": "Bir miktar buz ısıtılırken sıcaklık bir süre 0°C'de sabit kalıyor. Tamamen eridikten sonra sıcaklık artıyor. Aynı su dondurulurken yine sıcaklık bir süre sabit kalıyor. Hangi açıklama bu üç aşamayı birleştirir?",
-    "answer": "Erime ve donma sırasında enerji alışverişi hâl değişimine gider; sıvı su ısınırken sıcaklığı artar.",
+    "prompt": "Normal basınçta saf buz ısıtılırken 0 °C'de bir süre sabit sıcaklık görülüyor. Buz tamamen eriyince sıcaklık artıyor. Aynı saf su soğutulup donarken sıcaklık yine 0 °C'de sabitleniyor. Hangi açıklama doğrudur?",
+    "answer": "Erime enerji alır, donma enerji verir; bu hâl değişimleri sırasında sıcaklık sabit kalabilir.",
     "options": [
-      "Erime ve donma sırasında enerji alışverişi hâl değişimine gider; sıvı su ısınırken sıcaklığı artar.",
-      "Sıcaklık sabitse hiçbir enerji aktarılmaz.",
-      "Donma sırasında su enerji alır, erimede verir.",
-      "Erime sırasında buzun sıcaklığı sürekli artmak zorundadır."
+      "Erime enerji alır, donma enerji verir; bu hâl değişimleri sırasında sıcaklık sabit kalabilir.",
+      "Erime ve donma enerji alır; sıcaklık her iki durumda düşer.",
+      "Sıcaklık sabit kaldığı için iki hâl değişiminde enerji aktarımı yoktur.",
+      "Erime enerji verir, donma enerji alır; sıvı su ısıtılırken sıcaklık değişmez."
     ],
-    "explain": "Saf maddenin hâl değişiminde sıcaklık sabit kalabilir; enerji alınır veya verilir.",
+    "explain": "Erime ve donma ters hâl değişimleridir. Sabit sıcaklık, enerji alışverişinin olmadığı anlamına gelmez.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1532,7 +1547,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Maddenin hâl değişimi"
+    "topicTitle": "Maddenin hâl değişimi",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-16-M1",
@@ -1559,15 +1575,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-FEN-17-H1",
     "c": "Fen Bilimleri",
     "t": 17,
-    "prompt": "Özdeş bardaklardaki sıcak sular 10 dakika sonra A'da 45°C, B'de 55°C, C'de 60°C. Başlangıç hepsinde 70°C; A çıplak, B kâğıtla, C yünle sarılı. Hangi çıkarım ve deney koşulu birlikte doğrudur?",
-    "answer": "C'de ısı kaybı en azdır; kap, su miktarı ve ortam sıcaklığı aynı tutulmalıdır.",
+    "prompt": "Eşit su miktarı, özdeş kap ve aynı ortamla yapılan deneyde başlangıç sıcaklığı 70 °C'dir. On dakika sonra çıplak kap 45 °C, kâğıt sarılı 55 °C, yün sarılı 60 °C ölçülür. Yün ve kâğıt sarımının kalınlığı eşittir. Hangi değerlendirme doğrudur?",
+    "answer": "Yünlü su 10 °C, kâğıtlı su 15 °C soğumuştur; yün bu deneyde daha etkili yalıtım sağlamıştır.",
     "options": [
-      "A en iyi yalıtkandır; su miktarları farklı olmalıdır.",
-      "C'de ısı kaybı en azdır; kap, su miktarı ve ortam sıcaklığı aynı tutulmalıdır.",
-      "B en iyi yalıtkandır; başlangıç sıcaklığı önemsizdir.",
-      "C ısı üretmiştir; kapların farklı olması gerekir."
+      "Kâğıtlı su 25 °C, yünlü su 15 °C soğumuştur.",
+      "Yünlü su 10 °C, kâğıtlı su 15 °C soğumuştur; yün bu deneyde daha etkili yalıtım sağlamıştır.",
+      "Yünlü su kâğıtlı sudan 5 °C daha çok soğumuştur.",
+      "Çıplak kapta 10 °C azalma olduğundan en iyi yalıtımı çıplak kap sağlar."
     ],
-    "explain": "Başlangıçtan düşüşler 25,15,10°C; adil deney için diğer değişkenler sabit tutulur.",
+    "explain": "70−60=10, 70−55=15, 70−45=25 °C. Bu koşullarda yünlü düzenek en az soğumuştur; sonuç tüm yün ve kâğıt türlerine genellenemez.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -1575,7 +1591,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Madde ve ısı iletimi"
+    "topicTitle": "Madde ve ısı iletimi",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6668-FEN-17-M1",
@@ -22822,15 +22839,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-0-1",
     "c": "Fen Bilimleri",
     "t": 0,
-    "prompt": "Güneş görüntülerinde aynı lekelerin pazartesi solda, çarşamba ortada, cuma sağda olduğu görülüyor. Cumartesi teleskop farklı yönde tutulmuş. Hangi kayıtlar dönme hakkında güvenilir karşılaştırma sağlar?",
-    "answer": "İlk üç kayıt; son kayıt için görüntü yönü eşitlenmeli.",
+    "prompt": "Dört Güneş görüntüsünde aynı leke takip ediliyor. İlk üç görüntü aynı yönelim ve ölçekte çekilmiş; dördüncü görüntü 180 derece döndürülmüş. İlk üçünde leke soldan sağa ilerliyor, dördüncüde solda görünüyor. Hangi yöntem güvenilir karşılaştırma sağlar?",
+    "answer": "Dördüncü görüntüyü ilk üçüyle aynı yönelime getirip lekenin ilerleyişini yeniden karşılaştırmak",
     "options": [
-      "İlk üç kayıt; son kayıt için görüntü yönü eşitlenmeli.",
-      "Yalnız son kayıt; diğerleri geçersiz.",
-      "İlk ve son kayıt; yönün önemi yok.",
-      "Hiçbiri; lekeler hareket edemez."
+      "Dördüncü görüntüyü ilk üçüyle aynı yönelime getirip lekenin ilerleyişini yeniden karşılaştırmak",
+      "Dördüncü görüntüdeki sola geçişi doğrudan dönüş yönünün değişmesi kabul etmek",
+      "Yalnız dördüncü görüntüye bakıp dönüş süresini hesaplamak",
+      "İlk üç görüntünün ölçeğini değiştirip yönelimi farklı bırakmak"
     ],
-    "explain": "Karşılaştırılan görüntüler aynı yönelimde olmalıdır.",
+    "explain": "Görüntü yönelimi gözlenen sağ-sol konumunu değiştirebilir; fiziksel hareketle görüntü dönüşü ayrılmalıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -22838,7 +22855,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-0-2",
@@ -22888,15 +22906,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-0-4",
     "c": "Fen Bilimleri",
     "t": 0,
-    "prompt": "Bir öğrenci Güneş'i ışık saçan katı bir kaya olarak modelliyor. Görünüşü ve yapıyı daha doğru temsil etmek için ne değiştirilmelidir?",
-    "answer": "Işık yayma korunmalı, sıcak plazma yapısı belirtilmeli.",
+    "prompt": "Güneş'in sıcak, ışık yayan plazmadan oluştuğu ve kendi ekseni çevresinde döndüğü bilgisi veriliyor. Bir öğrenci ışık saçan katı kaya modeli, diğer öğrenci ışık saçan ve üzerinde hareketli yüzey işaretleri bulunan küre modeli yapıyor. İkinci modelin üstünlüğü ve sınırı nedir?",
+    "answer": "Işık yayma ve dönmeyi temsil edebilir; katı maket gerçek plazma yapısını göstermez.",
     "options": [
-      "Yalnız boyutu küçültülmeli.",
-      "Işık yayma korunmalı, sıcak plazma yapısı belirtilmeli.",
-      "Işık yayma kaldırılmalı, kaya yapısı korunmalı.",
-      "Güneş soğuk ve katı gösterilmeli."
+      "Plazma yapısını gerçek biçimde oluşturur; ancak ışık yaymayı göstermez.",
+      "Işık yayma ve dönmeyi temsil edebilir; katı maket gerçek plazma yapısını göstermez.",
+      "Dönmeyi gösterdiği için Güneş'in gerçek boyutunu da kanıtlar.",
+      "Katı küre kullanıldığı için Güneş'in katı olduğu kanıtlanır."
     ],
-    "explain": "Güneş enerji yayan sıcak plazmadır.",
+    "explain": "Model birden fazla özelliği temsil edebilir ancak gerçek madde yapısını birebir göstermek zorunda değildir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -22904,7 +22922,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-1-1",
@@ -22976,15 +22995,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-1-4",
     "c": "Fen Bilimleri",
     "t": 1,
-    "prompt": "Bir öğrenci Ay'ın görünmediği gecede Ay'ın yok olduğunu ileri sürüyor. Hava açık ve takvim yeni ayı gösteriyor. Hangi açıklama uygundur?",
-    "answer": "Ay varlığını sürdürür; Dünya'ya bakan yüzünün aydınlık bölümü çok az görünür.",
+    "prompt": "Bir öğrenci yeni ayda Ay'ı çıplak gözle göremediğini, yaklaşık iki hafta sonra dolunay gördüğünü kaydediyor. Hangi model bu iki gözlemi Ay'ın fiziksel boyutunu değiştirmeden açıklar?",
+    "answer": "Yeni ayda aydınlık yarım kürenin büyük kısmı Dünya'nın tersine, dolunayda Dünya'ya dönüktür.",
     "options": [
-      "Ay varlığını sürdürür; Dünya'ya bakan yüzünün aydınlık bölümü çok az görünür.",
-      "Ay yeni ayda fiziksel olarak yok olur.",
-      "Hava açıksa Ay her zaman dolunay görünür.",
-      "Ay'ın kütlesi evrelere göre değişir."
+      "Yeni ayda aydınlık yarım kürenin büyük kısmı Dünya'nın tersine, dolunayda Dünya'ya dönüktür.",
+      "Yeni ayda Güneş ışığı Ay'a ulaşmaz, dolunayda Ay kendi ışığını üretir.",
+      "Yeni ayda Ay Dünya'nın gölgesinde, dolunayda Güneş'in gölgesindedir.",
+      "Yeni ayda Ay'ın yarıçapı küçülür, dolunayda eski boyutuna döner."
     ],
-    "explain": "Yeni ayda aydınlık yüzün büyük bölümü Dünya'dan görülmez.",
+    "explain": "Normal evreler Ay'ın Güneş'le ve Dünya'yla göreli konumundan doğar; yeni ayda Ay Güneş yönüne yakın olduğu için gözlenmesi zordur.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -22992,21 +23011,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-2-1",
     "c": "Fen Bilimleri",
     "t": 2,
-    "prompt": "Yeni ay 1. gün, dolunay 15. gün gözleniyor. 22. gün bulutlu ve 29. gün yeniden yeni ay görülüyor. Bulutlu gün için en uygun çıkarım nedir?",
-    "answer": "Son dördün civarıdır; bulutlar evreyi değil gözlemi etkiler.",
+    "prompt": "Bir gözlem çizelgesinde 4. gün ilk dördün, 11. gün dolunay görülüyor. 18. gün bulutlu, 25. gün yeni ay civarı görülüyor. Hangi iki bilgi boş kaydı doğru yorumlar?",
+    "answer": "18. gün son dördün civarıdır; dolunaydan sonra görünen aydınlık oranı azalır.",
     "options": [
-      "Dolunaydır; hava açılana kadar evre değişmez.",
-      "Yeni aydır; her bulutlu gün yeni ay olur.",
-      "Son dördün civarıdır; bulutlar evreyi değil gözlemi etkiler.",
-      "İlk dördündür; bulutlar döngüyü tersine çevirir."
+      "18. gün ilk dördün civarıdır; görünen aydınlık oranı artar.",
+      "18. gün dolunay civarıdır; Ay'ın fiziksel biçimi değişir.",
+      "18. gün son dördün civarıdır; dolunaydan sonra görünen aydınlık oranı azalır.",
+      "18. gün yeni ay civarıdır; bulutlar evre sırasını değiştirir."
     ],
-    "explain": "Ana evreler yaklaşık haftalık aralıklarla ilerler.",
+    "explain": "Ana evreler yaklaşık haftalık aralıklarla değişir; dolunay ile yeni ay arasındaki ana evre son dördündür.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23014,21 +23034,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-2-2",
     "c": "Fen Bilimleri",
     "t": 2,
-    "prompt": "Modelde Ay'ın yarısı sürekli aydınlatılıyor, gözlemci farklı konumlarda farklı aydınlık alan görüyor. Hangi iki özellik değişmeden kalır?",
-    "answer": "Ay'ın fiziksel boyutu ve ışık alan yaklaşık yarısı.",
+    "prompt": "Bir küre sabit lambayla aydınlatılıyor. Gözlemci modelin farklı konumlarından bakıyor; tutulma benzeri gölgelenme yok. Hangi özellikler sabit, hangisi değişkendir?",
+    "answer": "Kürenin çapı ve yaklaşık aydınlık yarım küresi sabit, görünen aydınlık oranı değişken.",
     "options": [
-      "Gözlem açısı ve Ay'ın Dünya'ya göre konumu.",
-      "Ay'ın fiziksel boyutu ve ışık alan yaklaşık yarısı.",
-      "Görünen aydınlık alan ve gözlem açısı.",
-      "Ay'ın konumu ve görünen evresi."
+      "Kürenin çapı ve görünen aydınlık oranı sabit, ışık alan toplam yüzeyi değişken.",
+      "Kürenin çapı ve yaklaşık aydınlık yarım küresi sabit, görünen aydınlık oranı değişken.",
+      "Görünen aydınlık oranı sabit, kürenin çapı değişken.",
+      "Kürenin çapı, aydınlık alanı ve görünen oranı birlikte değişken."
     ],
-    "explain": "Evre, gözlem geometrisine bağlıdır; cismin boyutu ve ışık alan yarısı değişmez.",
+    "explain": "Lamba yaklaşık yarım küreyi aydınlatır. Bakış açısı değiştiğinde bu kısmın gözlemciye görünen oranı değişir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23036,7 +23057,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-2-3",
@@ -23086,15 +23108,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-3-1",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "Bir modelde Dünya'nın dönüşü iki kat hızlandırılıyor, dolanması değişmiyor. Ay'ın hareketleri sabit. Gün ve yıl nasıl değişir?",
-    "answer": "Gün yarıya iner; yıl değişmez.",
+    "prompt": "Basitleştirilmiş bir modelde gece-gündüz döngüsü 24 saat, Dünya'nın Güneş çevresinde dolanma süresi 365 model-günüdür. Sadece eksen dönüş hızı iki katına çıkarılıyor; günlük döngüde yıllık hareketin küçük etkisi ihmal ediliyor. Ne beklenir?",
+    "answer": "Günlük döngü yaklaşık 12 saat olur; yıllık dolanma süresi aynı kalır.",
     "options": [
-      "Gün iki katına çıkar; yıl değişmez.",
-      "Gün yarıya iner; yıl değişmez.",
-      "Gün değişmez; yıl yarıya iner.",
-      "Gün ve yıl yarıya iner."
+      "Günlük döngü yaklaşık 48 saat olur; yıllık dolanma süresi aynı kalır.",
+      "Günlük döngü yaklaşık 12 saat olur; yıllık dolanma süresi aynı kalır.",
+      "Günlük döngü aynı kalır; yıllık dolanma süresi yarıya iner.",
+      "Hem günlük döngü hem yıllık dolanma süresi yarıya iner."
     ],
-    "explain": "Gün dönüşe, yıl dolanmaya bağlıdır.",
+    "explain": "Dönüş hızının iki katına çıkması dönüş süresini yarıya indirir; modelin dolanma süresi değişmemiştir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23102,21 +23124,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-3-2",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "Dünya'nın dönmesi 1 birim, Ay'ın Dünya çevresindeki dolanması 27 birim, Dünya'nın Güneş çevresindeki dolanması 365 birim sürüyor. Modelde hangi olay daha sık tekrarlanır?",
-    "answer": "Dünya'nın dönüşü; Ay dolanması da yıllık dolanmadan daha sıktır.",
+    "prompt": "Modelde Dünya'nın eksen dönüşü 1 zaman birimi, Ay'ın Dünya çevresindeki dolanması 27 birim, Dünya'nın Güneş çevresindeki dolanması 365 birim sürüyor. 54 zaman biriminde tamamlanan tur sayıları sırasıyla nedir?",
+    "answer": "54, 2, 0",
     "options": [
-      "Dünya'nın dönüşü; Ay dolanması da yıllık dolanmadan daha sıktır.",
-      "Dünya'nın dolanması; Ay en yavaştır.",
-      "Ay dolanması; Dünya dönüşü en az tekrarlanır.",
-      "Üç hareket eşit sıklıktadır."
+      "54, 2, 0",
+      "27, 2, 1",
+      "54, 1, 0",
+      "54, 2, 1"
     ],
-    "explain": "Süre kısaldıkça aynı zaman aralığında tekrar sayısı artar.",
+    "explain": "54÷1=54; 54÷27=2; 54 birim, 365 birimlik tam bir yıllık tur için yeterli değildir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23124,7 +23147,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-3-3",
@@ -23152,15 +23176,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-3-4",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "Bir öğrenci modelinde hareketler doğru, fakat Ay Dünya'dan büyük, Güneş de Dünya'dan küçük. Modeli hangi açıdan düzeltmelidir?",
-    "answer": "Boyut sıralamasını Güneş, Dünya, Ay olarak değiştirmeli; hareketleri korumalı.",
+    "prompt": "Bir Güneş-Dünya-Ay modelinde küre çapları sırasıyla 4, 8 ve 2 cm seçilmiş. Hareketleri doğru gösteriyor. Model tam ölçekli olmak zorunda değil; ancak gerçek büyüklük sırasını korumalı. Hangi düzeltme yeterlidir?",
+    "answer": "Güneş 12 cm, Dünya 8 cm, Ay 2 cm; hareketleri korumak",
     "options": [
-      "Ay'ı en büyük yapıp Dünya'yı sabitlemeli.",
-      "Güneş'i en küçük yapıp Ay'ın hareketini kaldırmalı.",
-      "Boyut sıralamasını Güneş, Dünya, Ay olarak değiştirmeli; hareketleri korumalı.",
-      "Boyutları korumalı; hareketleri ters çevirmeli."
+      "Güneş 4 cm, Dünya 8 cm, Ay 2 cm; hareketleri değiştirmek",
+      "Güneş 2 cm, Dünya 4 cm, Ay 8 cm; hareketleri korumak",
+      "Güneş 12 cm, Dünya 8 cm, Ay 2 cm; hareketleri korumak",
+      "Güneş 12 cm, Dünya 2 cm, Ay 8 cm; hareketleri korumak"
     ],
-    "explain": "Hareket doğruluğu boyut doğruluğundan bağımsız değerlendirilir.",
+    "explain": "Gerçek çap sırası Güneş > Dünya > Ay'dır; doğru hareketleri değiştirmek gerekmez. Bu yalnız sıralama modelidir, ölçekli boyut modeli değildir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23168,7 +23192,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-4-1",
@@ -23196,15 +23221,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-4-2",
     "c": "Fen Bilimleri",
     "t": 4,
-    "prompt": "10 N sınır/10 bölme ile 30 N sınır/10 bölmeli araçlardan 6 N ve 7 N kuvveti ayırt etmek için hangisi uygundur?",
-    "answer": "10 N'lik araç; bölme değeri 1 N.",
+    "prompt": "A aracı 0–10 N aralığında 10, B aracı 0–30 N aralığında 10 eşit bölmelidir. Öğrenci önce 6 ve 7 N'yi ayırmak, sonra 15 N ölçmek istiyor. Hangi seçim uygundur?",
+    "answer": "İlkinde A, ikincide B; A daha küçük bölmeli, B'nin üst sınırı daha yüksektir.",
     "options": [
-      "30 N'lik araç; bölme değeri 1 N.",
-      "İki araç aynı hassasiyette.",
-      "10 N'lik araç 7 N'u ölçemez.",
-      "10 N'lik araç; bölme değeri 1 N."
+      "Her iki işlemde B; her bölmesi 1 N'dur.",
+      "İlkinde A, ikincide B; A daha küçük bölmeli, B'nin üst sınırı daha yüksektir.",
+      "İki işlemde de A; 15 N sınırı aşmaz.",
+      "İlkinde B, ikincide A; B daha küçük bölmelidir."
     ],
-    "explain": "Birinci araç 1 N, ikinci 3 N aralıklarla ölçer.",
+    "explain": "A 1 N/bölme, B 3 N/bölmedir. A 6 ve 7 N'yi ayırt eder; 15 N için B gerekir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23212,7 +23237,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-4-3",
@@ -23306,15 +23332,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-5-3",
     "c": "Fen Bilimleri",
     "t": 5,
-    "prompt": "Bir öğrenci 5 kg cismin Ay'a gidince 5 N olduğunu söylüyor. Hangi iki hata düzeltilmelidir?",
-    "answer": "kg kütle birimidir; ağırlık N ile ölçülür ve çekim alanına bağlıdır.",
+    "prompt": "Bir cismin kütlesi 5 kg'dır. Dünya'da 50 N, Ay'da yaklaşık 8,3 N ağırlık ölçülüyor. Öğrenci Ay'da cismin kütlesinin 8,3 kg olduğunu söylüyor. Hangi düzeltme gerekir?",
+    "answer": "Kütle 5 kg kalır; 8,3 N Ay'daki ağırlığıdır.",
     "options": [
-      "Her iki büyüklük de birimsizdir.",
-      "kg kütle birimidir; ağırlık N ile ölçülür ve çekim alanına bağlıdır.",
-      "N kütle birimidir; kg kuvvet birimidir.",
-      "Kütle çekimle değişir; ağırlık hiç değişmez."
+      "Kütle 5 kg'dan 8,3 kg'a çıkar; ağırlık değişmez.",
+      "Kütle 5 kg kalır; 8,3 N Ay'daki ağırlığıdır.",
+      "Kütle 8,3 N olur; ağırlık 5 kg kalır.",
+      "Kütle ve ağırlık aynı birimle ölçüldüğünden 5 ile 8,3 karşılaştırılamaz."
     ],
-    "explain": "Kütle ve ağırlık hem birim hem fiziksel anlam bakımından ayrılır.",
+    "explain": "Kütle kg ile, ağırlık kuvvet olarak N ile ifade edilir. Kütle konumla değişmez.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23322,7 +23348,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-5-4",
@@ -23372,15 +23399,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-6-2",
     "c": "Fen Bilimleri",
     "t": 6,
-    "prompt": "Bir öğrenci yüzey pürüzlülüğünün etkisini araştırırken daha pürüzlü yüzeyde daha ağır bir araba kullanıyor. Hangi değişiklik deneyin güvenilirliğini artırır?",
-    "answer": "Her yüzeyde aynı arabayı aynı rampadan bırakmak.",
+    "prompt": "Yüzeyin etkisini incelemek için dört deney planı hazırlanıyor. A ve B yüzeyleri karşılaştırılacak. Hangisinde yalnız yüzey türü değiştirilir ve ölçüm tekrarlanır?",
+    "answer": "A ve B'de aynı araba, aynı bırakma yüksekliği, üçer deneme",
     "options": [
-      "Her denemede yüzeyi ve rampayı değiştirmek.",
-      "Her yüzeyde aynı arabayı aynı rampadan bırakmak.",
-      "Her yüzeyde farklı ağırlık kullanmayı sürdürmek.",
-      "Yalnız daha ağır arabayı daha yükseğe koymak."
+      "A'da hafif, B'de ağır araba; aynı rampa, üçer deneme",
+      "A ve B'de aynı araba, aynı bırakma yüksekliği, üçer deneme",
+      "A ve B'de aynı araba, farklı bırakma yükseklikleri, üçer deneme",
+      "A'da üç, B'de bir deneme; B'de daha ağır araba"
     ],
-    "explain": "Yalnız araştırılan yüzey değişmelidir.",
+    "explain": "Araba ve başlangıç koşulları eşit tutulmalı; tekrarlar rastlantısal değişimleri değerlendirmeyi sağlar.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23388,7 +23415,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-6-3",
@@ -23416,15 +23444,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-6-4",
     "c": "Fen Bilimleri",
     "t": 6,
-    "prompt": "Aynı kuvvetle itilen cisim kuru yüzeyde kısa, düzgün yüzeyde uzun yol alıyor. Pürüzlü zemine yağ sürüldüğünde yol artıyor. Bu gözlemler neyi destekler?",
-    "answer": "Yüzey özellikleri ve yağlama hareketi engelleyen sürtünmeyi etkiler.",
+    "prompt": "Aynı cisim eşit başlangıç hızlarıyla kuru A yüzeyinde 40 cm, aynı A yüzeyi yağlandığında 80 cm ve kuru B yüzeyinde 100 cm ilerleyip duruyor. Hangi karşılaştırmalar verilerle desteklenir?",
+    "answer": "Yağlama A'daki hareketi engelleyen etkiyi azaltmış olabilir; kuru B'de bu etki kuru A'dan azdır.",
     "options": [
-      "Sürtünme her yüzeyde aynıdır.",
-      "Yağlama cismin kütlesini yok eder.",
-      "Düzgün yüzey her zaman hareketi daha çok engeller.",
-      "Yüzey özellikleri ve yağlama hareketi engelleyen sürtünmeyi etkiler."
+      "Yağlama A'daki hareketi engelleyen etkiyi azaltmış olabilir; kuru B'de bu etki kuru A'dan azdır.",
+      "Yağlama A'daki hareketi engelleyen etkiyi artırmıştır; B en fazla engeller.",
+      "Kuru A ile yağlı A'da hareketi engelleyen etki aynıdır.",
+      "Üç yüzeyde sürtünme aynıdır; yalnız cismin kütlesi değişmiştir."
     ],
-    "explain": "Diğer koşullar aynıyken yol değişimi sürtünme farkına işaret eder.",
+    "explain": "Başlangıç koşulları aynı olduğunda daha uzun durma mesafesi daha düşük hareket direnciyle uyumludur. Sonuç verilen yüzeyler ve koşullarla sınırlıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23432,21 +23460,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-7-1",
     "c": "Fen Bilimleri",
     "t": 7,
-    "prompt": "Bitki hücresinde kloroplast hasarlı, hücre zarı sağlam. Diğer hücrede zar hasarlı, kloroplast sağlam. Hangi işlevler öncelikle etkilenir?",
-    "answer": "İlkinde besin üretimi, ikincisinde madde giriş çıkışı.",
+    "prompt": "Bir bitki hücresi modelinde A yapısı zarar gördüğünde ışık altında besin üretimi azalıyor; B yapısı zarar gördüğünde hücreye bazı maddelerin giriş çıkışı düzensizleşiyor. A ve B'nin görevlerinden hareketle hangi eşleştirme yapılır?",
+    "answer": "A: kloroplast; B: hücre zarı",
     "options": [
-      "İkisinde yalnız hücre duvarının şekli.",
-      "İlkinde besin üretimi, ikincisinde madde giriş çıkışı.",
-      "İlkinde madde giriş çıkışı, ikincisinde besin üretimi.",
-      "İkisinde yalnız çekirdeğin yönetimi."
+      "A: çekirdek; B: hücre duvarı",
+      "A: kloroplast; B: hücre zarı",
+      "A: mitokondri; B: kloroplast",
+      "A: hücre zarı; B: çekirdek"
     ],
-    "explain": "Organellerin farklı görevleri ayrı ayrı ele alınır.",
+    "explain": "Işığa bağlı besin üretimi kloroplastla, seçici madde alışverişi hücre zarıyla ilişkilidir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23454,7 +23483,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-7-2",
@@ -23482,15 +23512,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-7-3",
     "c": "Fen Bilimleri",
     "t": 7,
-    "prompt": "İki hücrede çekirdek ve zar ortak. Birinde kloroplast, diğerinde bulunmuyor. Bu tek farktan hangi sonuç çıkarılabilir?",
-    "answer": "Kloroplastlı hücre ışık enerjisiyle besin üretme özelliğine sahip olabilir.",
+    "prompt": "A hücresinde çekirdek, zar, mitokondri, hücre duvarı ve kloroplast; B hücresinde çekirdek, zar ve mitokondri görülüyor. Hangi çıkarım yalnız verilen yapılara dayanır?",
+    "answer": "A fotosentez yapabilen tipik bir bitki hücresine, B tipik bir hayvan hücresine uygun bir modeldir.",
     "options": [
-      "Kloroplastsız hücrede kesinlikle çekirdek yoktur.",
-      "Kloroplastsız hücre canlı olamaz.",
-      "İki hücre aynı miktarda fotosentez yapar.",
-      "Kloroplastlı hücre ışık enerjisiyle besin üretme özelliğine sahip olabilir."
+      "A ve B'de ışığa bağlı besin üretimi aynı olmalıdır.",
+      "A'da mitokondri olduğu için fotosentez yapılamaz.",
+      "B'de kloroplast olmadığı için hücresel solunum yapılamaz.",
+      "A fotosentez yapabilen tipik bir bitki hücresine, B tipik bir hayvan hücresine uygun bir modeldir."
     ],
-    "explain": "Çekirdek ve zar ortak olsa da kloroplast fotosentez işlevi sağlar.",
+    "explain": "Kloroplast ve hücre duvarı A'nın bitki hücresi modeline uygunluğunu destekler. Her iki modelde ortak yapılar ve enerji kullanımına ilişkin mitokondriler bulunur.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23498,7 +23528,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-7-4",
@@ -23526,15 +23557,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-8-1",
     "c": "Fen Bilimleri",
     "t": 8,
-    "prompt": "Kalp kası hücreleri zarar görüyor, kalbin pompalaması zayıflıyor. Hangi sıralama etkinin genişlemesini açıklar?",
-    "answer": "Hücre → doku → organ → sistem",
+    "prompt": "Bir organ modelinde kalp kası hücrelerinin bir bölümü çalışmıyor. Kalp kası dokusunun oluşturduğu kasılma zayıflıyor; kalbin pompaladığı kan miktarı azalıyor. Etkinin genişleme sırası hangisidir?",
+    "answer": "Hücre → kas dokusu → kalp organı → dolaşım sistemi",
     "options": [
-      "Hücre → doku → organ → sistem",
-      "Organ → hücre → sistem → doku",
-      "Sistem → doku → hücre → organ",
-      "Doku → sistem → hücre → organ"
+      "Hücre → kas dokusu → kalp organı → dolaşım sistemi",
+      "Kas dokusu → hücre → dolaşım sistemi → kalp",
+      "Kalp → dolaşım sistemi → hücre → kas dokusu",
+      "Hücre → kalp → kas dokusu → dolaşım sistemi"
     ],
-    "explain": "Örgütlenme basamaklarında alt düzeydeki sorun üst düzeyi etkileyebilir.",
+    "explain": "Sıra küçükten büyüğe hücre, doku, organ ve sistemdir. Veriler işlev kaybının üst basamaklara etkisini gösterir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23542,7 +23573,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-8-2",
@@ -23570,15 +23602,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-8-3",
     "c": "Fen Bilimleri",
     "t": 8,
-    "prompt": "Kas dokusundaki hücreler düzenli çalışırken kemiğe bağlı kas hareket oluşturur. Bu örnekte hangi iki basamak arasındaki iş birliği görülür?",
-    "answer": "Kas dokusu organ işlevini, organların iş birliği sistem işlevini destekler.",
+    "prompt": "Bir iskelet kası modelinde kas dokusu kasılmayı, bağ dokusu ise kuvvetin kemiğe iletilmesini temsil ediyor. Bağlantı kesildiğinde kasılma sürüyor ama kemik hareket etmiyor. Hangi sonuç desteklenir?",
+    "answer": "Farklı dokular bir organın işlevi için birlikte çalışabilir; kas ve kemik gibi organların iş birliği hareketi sağlar.",
     "options": [
-      "Dokular yalnız tek bir hücreden oluşur.",
-      "Organlar dokuların içinde yer alan küçük hücre parçalarıdır.",
-      "Kas dokusu organ işlevini, organların iş birliği sistem işlevini destekler.",
-      "Hücreler sistemden bağımsızdır ve hiçbir iş birliği yapmaz."
+      "Kas dokusu organın bütün işlevini tek başına gerçekleştirir.",
+      "Kuvvet iletimi olmadığı için kas dokusunun kasılması da kesinlikle durur.",
+      "Farklı dokular bir organın işlevi için birlikte çalışabilir; kas ve kemik gibi organların iş birliği hareketi sağlar.",
+      "Kemik hareket etmiyorsa kas dokusu hiçbir kuvvet oluşturmamıştır."
     ],
-    "explain": "Birlikte çalışan yapıların örgütlenme düzeyi artar.",
+    "explain": "Kasılma ve kuvvet iletimi farklı işlevlerdir. Bunların iş birliği organ ve sistem düzeyindeki hareketi sağlar.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23586,7 +23618,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-8-4",
@@ -23614,15 +23647,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-9-1",
     "c": "Fen Bilimleri",
     "t": 9,
-    "prompt": "Dirsek bükülürken ön üst kol kası kasılıyor, karşı kas gevşiyor. Kol açılırken hangi değişiklik beklenir?",
-    "answer": "Ön kas gevşer, karşı kas kasılır; kemik ters yönde hareket eder.",
+    "prompt": "Bir kol modelinde ön ve arka kasları temsil eden lastiklerden biri çekildiğinde dirsek bükülüyor, diğeri çekildiğinde açılıyor. Ön lastik koparsa ve diğer lastik sağlam kalırsa modelde hangi hareket doğrudan bozulur?",
+    "answer": "Bükme hareketi; arka lastikle açma hareketi uygun başlangıç konumundan hâlâ gösterilebilir.",
     "options": [
-      "Her iki kas da sürekli aynı biçimde kasılır.",
-      "Ön kas kasılmayı sürdürür, karşı kas gevşek kalır.",
-      "Kemik kendi kendine kasılır.",
-      "Ön kas gevşer, karşı kas kasılır; kemik ters yönde hareket eder."
+      "Açma hareketi; bükme aynen sürer.",
+      "Her iki lastik de artık eşit kuvvet uygular.",
+      "Dirseğin bütün hareketleri aynı kuvvetle sürer.",
+      "Bükme hareketi; arka lastikle açma hareketi uygun başlangıç konumundan hâlâ gösterilebilir."
     ],
-    "explain": "Karşılıklı çalışan kasların rolleri değişir.",
+    "explain": "Ön kası temsil eden lastik bükme, karşı lastik açma işlevindedir. Model kasların karşılıklı görevlerini gösterir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23630,7 +23663,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-9-2",
@@ -23724,15 +23758,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-10-2",
     "c": "Fen Bilimleri",
     "t": 10,
-    "prompt": "Bir çocuk spora hazırlanmadan ağır hareketler yapıyor, sonra uzun süre hareketsiz kalıyor. Hangi plan iki alışkanlığı da iyileştirir?",
-    "answer": "Uygun ısınma ve yaşa uygun düzenli hareket.",
+    "prompt": "Bir öğrenci spor öncesi hazırlık yapmıyor, haftanın diğer günlerinde de uzun süre hareketsiz kalıyor. Hangi haftalık plan iki alışkanlığı birlikte iyileştirir?",
+    "answer": "Spor öncesi uygun ısınma yapmak ve hafta boyunca yaşına uygun düzenli hareket etmek",
     "options": [
-      "Yalnız oturma süresini artırma.",
-      "Uygun ısınma ve yaşa uygun düzenli hareket.",
-      "Isınmadan daha ağır egzersiz, sonra tam hareketsizlik.",
-      "Yalnız ağır egzersiz miktarını artırma."
+      "Sadece spor günü ısınmak, diğer günlerde hareketsiz kalmak",
+      "Spor öncesi uygun ısınma yapmak ve hafta boyunca yaşına uygun düzenli hareket etmek",
+      "Hafta boyunca hareket etmek ancak spor öncesi hazırlığı atlamak",
+      "Spor öncesinde uzun süre oturmak, haftalık hareketi artırmak"
     ],
-    "explain": "Hazırlık ve hareket düzeni birlikte gözetilir.",
+    "explain": "Hazırlık ve düzenli hareket farklı amaçlara hizmet eder; ikisini birlikte uygulamak gerekir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23740,7 +23774,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-10-3",
@@ -23790,15 +23825,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-11-1",
     "c": "Fen Bilimleri",
     "t": 11,
-    "prompt": "Üç kartonun delikleri aynı doğrultudayken ışık görülüyor. Ortadaki karton yukarı kaydırılıyor, sonra diğer iki delik yeni doğrultuya getiriliyor. Sonuçlar nedir?",
-    "answer": "Önce ışık görülmez; doğrultu yeniden kurulunca görülür.",
+    "prompt": "Bir ışık deneyinde kaynak, üç küçük delik ve gözlemci aynı doğru üzerindedir. Öğrenci yalnız orta kartonu yukarı kaydırır. Ardından kaynak, tüm delikler ve gözlemci yeni bir doğru üzerinde hizalanır. Hangi sonuç doğrusal yayılımı destekler?",
+    "answer": "İlk değişimde görülmez; yeni doğru üzerinde tekrar görülür.",
     "options": [
-      "Her iki durumda ışık mutlaka kaybolur.",
-      "Önce ışık görülmez; doğrultu yeniden kurulunca görülür.",
-      "Her iki durumda ışık aynı görülür.",
-      "İlkinde görülür; ikincisinde ışık kaynağı söner."
+      "İlk değişimde ışık görülür, yeni hizalamada kaybolur.",
+      "İlk değişimde görülmez; yeni doğru üzerinde tekrar görülür.",
+      "İki durumda da görülür; kaynak ve gözlemci konumu önemsizdir.",
+      "İki durumda da görülmez; ışık yalnız başlangıçtaki doğruda yayılır."
     ],
-    "explain": "Homojen ortamda ışık doğrusal yayılır.",
+    "explain": "Kaynak, delikler ve gözlemci ortak doğru üzerinde olmalıdır. Işık yalnız eski doğruda yayılmaya bağlı değildir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23806,7 +23841,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-11-2",
@@ -23834,15 +23870,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-11-3",
     "c": "Fen Bilimleri",
     "t": 11,
-    "prompt": "İki delik hizalıyken ışık görülüyor. Öğrenci yalnız ışık şiddetini artırarak kaymış üçüncü delikten ışık geçireceğini düşünüyor. Hangi açıklama doğru?",
-    "answer": "Şiddet artışı yanlış doğrultuyu düzeltmez; delikler uygun hizaya getirilmeli.",
+    "prompt": "Lamba, üç dar delik ve perde hizalıyken ışık lekesi görülüyor. Orta delik yana kaydırılınca leke kayboluyor. Öğrenci ışık şiddetinin etkisini doğrultudan ayırmak istiyor. Hangi deney uygundur?",
+    "answer": "Orta delik kaymışken lambayı güçlendirip sonra aynı güçte deliği hizalamak",
     "options": [
-      "Işık şiddeti artınca ışık her köşeyi döner.",
-      "Işık şiddeti azalınca delikler hizalanır.",
-      "Işık her ortamda yönünü rastgele değiştirir.",
-      "Şiddet artışı yanlış doğrultuyu düzeltmez; delikler uygun hizaya getirilmeli."
+      "Orta delik kaymışken lambayı güçlendirip sonra aynı güçte deliği hizalamak",
+      "Lambayı güçlendirirken bütün kartonları da aynı anda değiştirmek",
+      "Lambayı kapatıp delikleri kaydırmak",
+      "Orta deliği hizalarken opak karton yerine saydam levha koymak"
     ],
-    "explain": "Işık doğrultusu ile şiddeti farklı özelliklerdir.",
+    "explain": "İlk karşılaştırma şiddetin, ikinci karşılaştırma hizalamanın etkisini ayırır. Güç artışı tek başına geometrik engeli ortadan kaldırmaz.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23850,7 +23886,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-11-4",
@@ -23878,15 +23915,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-12-1",
     "c": "Fen Bilimleri",
     "t": 12,
-    "prompt": "Üç madde arasından biri yazıyı net, biri bulanık, biri hiç göstermiyor. Bir pencere tasarımında gün ışığı isteniyor ama içerinin ayrıntıları görünmemeli. Hangisi uygundur?",
-    "answer": "Bulanık gösteren yarı saydam madde.",
+    "prompt": "Eşit kalınlıktaki üç pencere örneği aynı ışıkla deneniyor: A 90 birim ışık geçirip yazıyı net, B 70 birim geçirip bulanık gösteriyor; C ölçülebilir ışık geçirmiyor. En az 60 birim ışık ve net görüntüyü engelleme koşulu için hangisi uygundur?",
+    "answer": "B; her iki koşulu karşılar.",
     "options": [
-      "Bulanık gösteren yarı saydam madde.",
-      "Net gösteren saydam madde.",
-      "Hiç göstermeyen opak madde.",
-      "Her üçü aynı sonucu verir."
+      "B; her iki koşulu karşılar.",
+      "A; ışık miktarını karşılar ve görüntüyü engeller.",
+      "C; görüntüyü engeller ve yeterli ışığı geçirir.",
+      "A ile C üst üste; ışık geçişi artar."
     ],
-    "explain": "Yarı saydam madde ışığı geçirir, net görüntüyü engeller.",
+    "explain": "B 70 birim ışık geçirir ve görüntüyü net göstermez. A görüntü, C ışık koşulunu karşılamaz.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23894,7 +23931,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-12-2",
@@ -23922,15 +23960,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-12-3",
     "c": "Fen Bilimleri",
     "t": 12,
-    "prompt": "Bir öğrenci buzlu camın opak olduğunu çünkü yazıyı net göremediğini söylüyor. Arkasına lamba konunca ışık fark ediliyor. Sonuç nedir?",
-    "answer": "Buzlu cam yarı saydamdır; ışık geçirir ama net görüntü oluşturmaz.",
+    "prompt": "A ve B malzemelerinin arkasındaki yazı okunamıyor. Aynı lambayla yapılan ölçümde A arkasında ışık tespit ediliyor, B arkasında edilmiyor. Hangi sınıflandırma verilen iki gözlemi birlikte açıklar?",
+    "answer": "A yarı saydam, B opaktır.",
     "options": [
-      "Buzlu cam opaktır; hiçbir ışık geçirmez.",
-      "Lamba camı kendi ışık kaynağına dönüştürür.",
-      "Buzlu cam yarı saydamdır; ışık geçirir ama net görüntü oluşturmaz.",
-      "Buzlu cam saydamdır; her görüntüyü net gösterir."
+      "İkisi de opaktır.",
+      "A saydam, B yarı saydamdır.",
+      "A yarı saydam, B opaktır.",
+      "İkisi de saydamdır."
     ],
-    "explain": "Işık geçişi ile görüntü netliği ayrı ölçütlerdir.",
+    "explain": "Yazının okunamaması tek başına opaklık kanıtı değildir. A ışığı geçiriyor fakat net görüntü oluşturmuyor, B ışığı geçirmiyor.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23938,7 +23976,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-12-4",
@@ -23966,15 +24005,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-13-1",
     "c": "Fen Bilimleri",
     "t": 13,
-    "prompt": "Işık ve perde sabitken opak top ışığa yaklaştırılıyor; sonra eski yere dönüp daha küçük topla değiştiriliyor. Gölge ilk duruma göre nasıl değişir?",
-    "answer": "İlk işlemde büyür, ikinci işlemde küçülür.",
+    "prompt": "Küçük ışık kaynağı, paralel opak disk ve perde ile gölge deneyinde kaynak ve perde sabittir. Disk kaynağa yaklaştırılıp ölçüm yapılır. Ardından disk ilk konumuna döndürülür ve aynı konuma daha küçük disk takılır. İlk gölgeye göre iki sonuç nedir?",
+    "answer": "Önce büyür, sonra küçülür.",
     "options": [
-      "İlk işlemde küçülür, ikinci işlemde büyür.",
-      "İki işlemde de büyür.",
-      "İki işlemde de değişmez.",
-      "İlk işlemde büyür, ikinci işlemde küçülür."
+      "Önce küçülür, sonra büyür.",
+      "İkisi de büyür.",
+      "İkisi de aynı kalır.",
+      "Önce büyür, sonra küçülür."
     ],
-    "explain": "Kaynağa yakınlık gölgeyi büyütür; cisim boyutunun küçülmesi gölgeyi küçültür.",
+    "explain": "Kaynağa yaklaşma ve disk çapını küçültme gölgeyi zıt yönlerde etkiler.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -23982,7 +24021,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-13-2",
@@ -24010,15 +24050,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-13-3",
     "c": "Fen Bilimleri",
     "t": 13,
-    "prompt": "Aynı top, lamba ve perde ile gölge ölçülüyor. Perde topa yaklaştırılıp diğer konumlar sabit tutuluyor. Hangi değişiklik beklenir?",
-    "answer": "Gölge küçülür; çünkü perde cisme yaklaşır.",
+    "prompt": "Küçük bir ışık kaynağı ve opak disk yerlerinde sabittir. Diskle paralel perde önce kaynaktan 60 cm, sonra 40 cm uzaklıktadır. Disk her iki konumda da kaynak ile perde arasındadır. Gölge çapı nasıl değişir?",
+    "answer": "Kaynağa daha yakın perde üzerinde küçülür.",
     "options": [
-      "Işık kaynağı söner.",
-      "Gölge küçülür; çünkü perde cisme yaklaşır.",
-      "Gölge büyür; çünkü topun gerçek boyutu artar.",
-      "Gölge değişmez; perde konumu etkisizdir."
+      "Kaynağa daha yakın perde üzerinde büyür.",
+      "Kaynağa daha yakın perde üzerinde küçülür.",
+      "Disk değişmediği için mutlaka aynı kalır.",
+      "Perde kaynağa yaklaşınca ışık geçişi tamamen kesilir."
     ],
-    "explain": "Perde cisme yaklaştıkça gölgenin yayılma alanı azalır.",
+    "explain": "Geometrik ışık demeti kaynaktan uzaklaştıkça genişler; perde yaklaşınca diskin izdüşümü küçülür.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24026,7 +24066,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-13-4",
@@ -24054,15 +24095,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-14-1",
     "c": "Fen Bilimleri",
     "t": 14,
-    "prompt": "Kapalı şırıngalarda aynı kuvvet uygulanınca hava belirgin sıkışıyor, su çok az sıkışıyor. Hangi model iki sonucu açıklar?",
-    "answer": "Gaz tanecikleri arasındaki boşluk daha fazladır; sıkışma boşlukları azaltır.",
+    "prompt": "Eşit hacimli kapalı şırıngalarda aynı basınç değişimiyle A örneğinin hacmi 20 mL'den 12 mL'ye, B'ninki yaklaşık 20 mL'den 20 mL'ye değişiyor. Sızdırmazlık sağlanmıştır. Hangi tanecik modeli uygundur?",
+    "answer": "A gaz olabilir; sıkışırken tanecik aralıkları azalır, tanecik sayısı korunur.",
     "options": [
-      "Gaz taneciklerinin kendisi yok olur.",
-      "Sıvı tanecikleri tamamen hareketsizdir.",
-      "Gaz tanecikleri arasındaki boşluk daha fazladır; sıkışma boşlukları azaltır.",
-      "Su tanecikleri gazdan daha fazla boşluk bırakır."
+      "A sıvıdır; tanecikleri B'den daha uzak durur.",
+      "A'da tanecik sayısı azalır; B'de tanecik sayısı artar.",
+      "A gaz olabilir; sıkışırken tanecik aralıkları azalır, tanecik sayısı korunur.",
+      "B gazdır; gazlar sıvılardan daha zor sıkıştırılır."
     ],
-    "explain": "Tanecikler arası mesafe farklıdır.",
+    "explain": "Gaz daha kolay sıkışır. Sızdırmaz sistemde tanecik sayısı değişmez.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24070,7 +24111,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-14-2",
@@ -24098,15 +24140,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-14-3",
     "c": "Fen Bilimleri",
     "t": 14,
-    "prompt": "İki eş hacimli kapta hava ve su var. Pistonla sıkıştırılınca birinde hacim çok azalıyor. Kabın hangisi olduğunu ve nedeni nasıl belirlersin?",
-    "answer": "Hava kabıdır; gazın tanecikleri arasında daha büyük boşluklar vardır.",
+    "prompt": "Sızdırmaz iki pistonlu kapta aynı başlangıç hacminde su ve hava vardır. K kapta piston ilerleyince hacim yarıya yaklaşıyor, L kapta hacim çok az değişiyor. Her kapta madde miktarı sabit. Hangi yorum doğrudur?",
+    "answer": "K hava, L su olabilir; K'de tanecikler arası uzaklık daha fazla azalır.",
     "options": [
-      "Hava kabıdır; gazın tanecikleri arasında daha büyük boşluklar vardır.",
-      "Su kabıdır; sıvıların boşluğu gazdan büyüktür.",
-      "İkisi de aynı derecede sıkışır.",
-      "Hacmi azalan kapta tanecikler ortadan kalkar."
+      "K hava, L su olabilir; K'de tanecikler arası uzaklık daha fazla azalır.",
+      "K su, L hava olabilir; suda taneciklerin arası gazdan daha açıktır.",
+      "K'de tanecikler yok olur, L'de tanecik sayısı artar.",
+      "İki kapta da gaz vardır; hacim farkı maddenin türüyle ilişkili olamaz."
     ],
-    "explain": "Gazlar sıvılardan çok daha kolay sıkıştırılır.",
+    "explain": "Gazlarda tanecikler arası boşluk daha büyük olduğu için hacim daha kolay azalır. Madde miktarı korunur.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24114,7 +24156,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-14-4",
@@ -24164,15 +24207,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-15-2",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Aynı miktarda iki su örneği 20°C'den başlıyor. Biri 30°C, diğeri 40°C oluyor. Özdeş koşullarda hangi örneğin sıcaklık artışı ve aldığı enerji daha büyüktür?",
-    "answer": "40°C olan; artışı 20°C, diğerinin 10°C'dir.",
+    "prompt": "A ve B kaplarında eşit miktar su 20 °C'den başlıyor. Özdeş kaplarda hâl değişimi yok. A 30 °C, B 40 °C oluyor. Suya aktarılan net enerji açısından hangi yorum doğrudur?",
+    "answer": "B'nin sıcaklık artışı A'nın iki katıdır; yaklaşık iki kat net enerji almıştır.",
     "options": [
-      "40°C olan; artışı 20°C, diğerinin 10°C'dir.",
-      "30°C olan; artışı 20°C'dir.",
-      "İkisi aynı miktarda enerji almıştır.",
-      "40°C olanın sıcaklığı 10°C artmıştır."
+      "B'nin sıcaklık artışı A'nın iki katıdır; yaklaşık iki kat net enerji almıştır.",
+      "A'nın sıcaklık artışı B'nin iki katıdır; daha fazla net enerji almıştır.",
+      "Sıcaklıklar başlangıçta eşit olduğundan net alınan enerjiler aynıdır.",
+      "B 40 °C olduğu için A'nın dört katı net enerji almıştır."
     ],
-    "explain": "Başlangıç aynı olduğundan artışlar karşılaştırılır.",
+    "explain": "Artışlar A için 10, B için 20 °C'dir. Eşit su miktarında ve hâl değişimi olmadan net enerji artışla orantılıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24180,21 +24223,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-15-3",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Bir deneyde su miktarı ve ısıtma süresi aynı anda değişiyor. Öğrenci yalnız miktarın etkisini bulduğunu söylüyor. Nasıl düzeltilmeli?",
-    "answer": "Isıtıcı gücü ve süre sabit, sadece su miktarı farklı olmalı.",
+    "prompt": "Bir öğrenci su miktarının sıcaklık artışına etkisini araştırıyor. A: 100 mL, 2 dakika; B: 200 mL, 4 dakika; C: 200 mL, 2 dakika; D: 100 mL, 4 dakika. Tüm örnekler aynı başlangıç sıcaklığında, aynı güçlü ısıtıcıyla ve benzer koşullarda ısıtılıyor. Hangi iki çift miktar etkisini ayrı ayrı sınar?",
+    "answer": "A–C ve B–D",
     "options": [
-      "Su miktarı ve süre her zaman birlikte artırılmalı.",
-      "Her deneyde farklı güçte ısıtıcı kullanılmalı.",
-      "Başlangıç sıcaklığı ölçülmemeli.",
-      "Isıtıcı gücü ve süre sabit, sadece su miktarı farklı olmalı."
+      "A–B ve C–D",
+      "A–D ve B–C",
+      "A–C ve A–D",
+      "A–C ve B–D"
     ],
-    "explain": "Tek bağımsız değişkenle güvenilir karşılaştırma yapılır.",
+    "explain": "A–C iki dakika, B–D dört dakika ısıtılır. Her çiftte yalnız su miktarı farklıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24202,7 +24246,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-15-4",
@@ -24274,15 +24319,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-16-3",
     "c": "Fen Bilimleri",
     "t": 16,
-    "prompt": "Bir kapta buz ve su birlikte 0°C'de bulunuyor. Isıtma sürüyor ve sıcaklık sabit. Öğrenci ısıtıcı çalışmıyor sanıyor. Hangi ek gözlem iddiayı sınar?",
-    "answer": "Buz miktarının azalmasını ve sıvı su miktarının artmasını izlemek.",
+    "prompt": "Saf buz ve su birlikte 0 °C'dedir. Isıtıcı açıkken sıcaklık sabit kalıyor. Öğrenci ısı aktarılmadığını iddia ediyor. Hangi gözlem ve kontrol bu iddiayı en iyi sınar?",
+    "answer": "Isıtıcı açıkken ve kapalıyken benzer ortamda buz miktarının zamanla değişimini karşılaştırmak",
     "options": [
-      "Isıtıcıyı kapatıp buzu eklemek.",
-      "Sıcaklık sabitse madde miktarı kesin değişmez demek.",
-      "Buz miktarının azalmasını ve sıvı su miktarının artmasını izlemek.",
-      "Yalnız kabın rengini değiştirmek."
+      "Isıtıcı açıkken ve kapalıyken benzer ortamda buz miktarının zamanla değişimini karşılaştırmak",
+      "Yalnız ısıtıcı açıkken termometrenin rengini incelemek",
+      "Isıtıcı açıkken daha fazla buz ekleyip ilk deneyle karşılaştırmak",
+      "Sıcaklık sabit kaldığından başka hiçbir ölçüm yapmamak"
     ],
-    "explain": "Erime sürüyorsa enerji aktarımı gerçekleşmektedir.",
+    "explain": "Isıtma durumunu tek değişken olarak değiştirip erime miktarını izlemek, sabit sıcaklıkta enerji aktarımını sınamaya yardım eder.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24290,7 +24335,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-16-4",
@@ -24318,15 +24364,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-17-1",
     "c": "Fen Bilimleri",
     "t": 17,
-    "prompt": "Üç özdeş kapta başlangıç 70°C. On dakika sonra çıplak kap 42°C, kağıt sarılı 53°C, yün sarılı 60°C. Hangi sonuç ve koşul doğrudur?",
-    "answer": "Yünlü kap en az soğumuş; su miktarı ve ortam aynı olmalı.",
+    "prompt": "Özdeş kap, eşit su ve aynı ortamda başlangıç 70 °C'dir. On dakika sonra çıplak kap 42 °C, kâğıt sarılı 53 °C, yün sarılı 60 °C'dir. Sarım kalınlıkları eşittir. Çıplak kaba göre yünlü düzenekte sıcaklık düşüşü ne kadar daha azdır?",
+    "answer": "18 °C; yünlü düzenek bu koşullarda en az soğumuştur.",
     "options": [
-      "Çıplak kap en iyi yalıtılmış; su miktarı önemsiz.",
-      "Kağıt sarılı kap en az soğumuş; başlangıç sıcaklığı farklı olmalı.",
-      "Üç kap aynı hızda soğumuş.",
-      "Yünlü kap en az soğumuş; su miktarı ve ortam aynı olmalı."
+      "7 °C; kâğıt yünden daha az soğumuştur.",
+      "10 °C; çıplak kapla yünlü kap aynı soğumuştur.",
+      "17 °C; kâğıtlı kap en az soğumuştur.",
+      "18 °C; yünlü düzenek bu koşullarda en az soğumuştur."
     ],
-    "explain": "Isı kaybı başlangıç ile son sıcaklık farkından karşılaştırılır.",
+    "explain": "Çıplak kap 28 °C, yünlü kap 10 °C soğur. Fark 18 °C'dir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24334,7 +24380,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-17-2",
@@ -24362,15 +24409,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-17-3",
     "c": "Fen Bilimleri",
     "t": 17,
-    "prompt": "Bir öğrenci yalıtım deneyinde yünlü kaba daha fazla sıcak su koyuyor. Son sıcaklık daha yüksek. Yünün etkisini ayırmak için ne yapmalı?",
-    "answer": "Özdeş kap ve eşit su miktarında yalnız yalıtım malzemesini değiştirmeli.",
+    "prompt": "Yalıtım deneyinde A kabı 100 mL suyla çıplak, B kabı 200 mL suyla yün sarılı, C kabı 100 mL suyla yün sarılıdır. Kaplar, ortam, ölçüm süresi ve başlangıç sıcaklığı eşittir. Yünün ve su miktarının etkisini hangi çiftlerle ayrı ayrı incelersin?",
+    "answer": "Yün: A–C; miktar: B–C",
     "options": [
-      "Ölçüm zamanlarını farklılaştırmalı.",
-      "Özdeş kap ve eşit su miktarında yalnız yalıtım malzemesini değiştirmeli.",
-      "Su miktarını ve yalıtımı birlikte değiştirmeli.",
-      "Yalnız daha sıcak suyu yünlü kaba koymalı."
+      "Yün: A–B; miktar: A–C",
+      "Yün: A–C; miktar: B–C",
+      "Yün: B–C; miktar: A–B",
+      "İki etki için yalnız A–B"
     ],
-    "explain": "Su miktarı da soğuma hızını etkileyebilir.",
+    "explain": "A–C'de yalnız sarım, B–C'de yalnız su miktarı değişir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24378,7 +24425,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-17-4",
@@ -24406,15 +24454,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-18-1",
     "c": "Fen Bilimleri",
     "t": 18,
-    "prompt": "Devrede pil ve ampul sağlam, anahtar kapalı ama ampul yanmıyor. Bir kablo değişince yanıyor, eski kablo takılınca sönüyor. Hangi sonuç en güçlüdür?",
-    "answer": "Eski kablo veya bağlantısı sorunlu olabilir; aynı koşullarda tekrar sınanmalı.",
+    "prompt": "Öğretmen gözetiminde düşük gerilimli bir devrede ampul yanmıyor. Kablo X yerine sağlam kablo Y takılınca yanıyor. X yeniden aynı noktalara bağlandığında sönüyor. Sorunu kablonun kendisinden mi bağlantısından mı ayırmak için hangi kontrol uygundur?",
+    "answer": "X'in uçlarını kontrol edip sağlam olduğu bilinen aynı bağlantı noktalarında yeniden denemek",
     "options": [
-      "Ampul kesinlikle bozulmuştur.",
-      "Anahtarın açık tutulması gerekir.",
-      "Eski kablo veya bağlantısı sorunlu olabilir; aynı koşullarda tekrar sınanmalı.",
-      "Pil kesinlikle bitmiştir."
+      "Pil sayısını artırarak X ve Y'yi farklı devrelerde denemek",
+      "X'in uçlarını kontrol edip sağlam olduğu bilinen aynı bağlantı noktalarında yeniden denemek",
+      "Ampulü değiştirip X ve Y'nin bağlantı noktalarını da değiştirmek",
+      "Y'nin çalışmasını X'in kesinlikle içten kopuk olduğunun kanıtı kabul etmek"
     ],
-    "explain": "Kablo değişimi tek değişken olarak sorunun yerini daraltır.",
+    "explain": "Sorun X'in iç yapısında veya temasında olabilir; temas koşulu kontrol edilmeden ikisi ayırt edilemez.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24422,7 +24470,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-18-2",
@@ -24494,15 +24543,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-19-1",
     "c": "Fen Bilimleri",
     "t": 19,
-    "prompt": "Devre X: 1 pil, 1 ampul; Y: 2 özdeş seri pil, 1 ampul; Z: 1 pil, 2 özdeş seri ampul. Pil sayısı ve ampul sayısı etkisi hangi çiftlerle ayrı ölçülür?",
-    "answer": "Pil: X–Y; ampul: X–Z.",
+    "prompt": "Dört uygun düşük gerilimli devrede özdeş pil ve ampuller kullanılıyor. A: 1 pil, 1 ampul; B: 2 seri pil, 1 ampul; C: 1 pil, 2 seri ampul; D: 2 seri pil, 2 seri ampul. Ampul sayısının etkisini hangi iki çiftle ayrı ayrı sınayabiliriz?",
+    "answer": "A–C ve B–D",
     "options": [
-      "Her iki etki için yalnız Y–Z.",
-      "Pil: X–Y; ampul: X–Z.",
-      "Pil: Y–Z; ampul: X–Y.",
-      "Pil: X–Z; ampul: Y–Z."
+      "A–B ve C–D",
+      "A–C ve B–D",
+      "A–D ve B–C",
+      "A–B ve B–D"
     ],
-    "explain": "Her karşılaştırmada tek değişken farklıdır.",
+    "explain": "A–C'de bir pil, B–D'de iki pil sabit kalır; her çiftte yalnız ampul sayısı değişir.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24510,7 +24559,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-19-2",
@@ -24560,15 +24610,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-19-4",
     "c": "Fen Bilimleri",
     "t": 19,
-    "prompt": "Aynı pil sayısında bir ve iki özdeş seri ampullü devreler karşılaştırılıyor. İki ampullü devrenin parlaklığı daha az. Bu sonucu güvenle yorumlamak için başka hangi koşul önemlidir?",
-    "answer": "Ampullerin ve pillerin özdeş olması, bağlantı düzeninin aynı tutulması.",
+    "prompt": "Özdeş ve uygun ampullerle yapılan iki devrede aynı sayıda seri pil bulunuyor. Birinde tek ampul, diğerinde iki seri ampul var. Öğrenci ikinci devrede her ampulün daha sönük olduğunu ölçüyor. Hangi ek kontrol bu sonucu daha güvenilir yapar?",
+    "answer": "Pillerin aynı özellikte ve benzer dolulukta olmasını sağlayıp aynı ölçüm koşullarında tekrar yapmak",
     "options": [
-      "Pil gerilimlerinin farklı olması.",
-      "Her ölçümde farklı kablo bağlantısı yapılması.",
-      "Ampullerin ve pillerin özdeş olması, bağlantı düzeninin aynı tutulması.",
-      "Ampullerin farklı özelliklerde olması."
+      "Tek ampullü devreye daha yeni pil takmak, diğerini değiştirmemek",
+      "Bir devrede farklı tipte ampul kullanıp sonucu karşılaştırmak",
+      "Pillerin aynı özellikte ve benzer dolulukta olmasını sağlayıp aynı ölçüm koşullarında tekrar yapmak",
+      "İki ampulü paralel bağlayarak ilk deneyle aynı koşul olduğunu varsaymak"
     ],
-    "explain": "Ampul sayısı dışındaki etkiler kontrol edilmelidir.",
+    "explain": "Pil özellikleri, bağlantı türü ve parlaklık ölçüm koşulları sonucu etkiler. Bunlar sabit tutulmalıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24576,7 +24626,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-20-1",
@@ -24648,15 +24699,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-20-4",
     "c": "Fen Bilimleri",
     "t": 20,
-    "prompt": "Cam, temiz kâğıt ve yemek artığı karışıyor. Bir öğrenci geri dönüşüm kutularını çoğaltıyor fakat etiket koymuyor. Hangi ikinci adım amaca ulaşmayı güçlendirir?",
-    "answer": "Kutuları malzeme türüne göre açıkça etiketleyip ayrı toplama konusunda bilgilendirmek.",
+    "prompt": "Bir okulda üç atık kutusu konulmasına rağmen temiz kâğıdın 5 kg'ı yemek atığıyla kirleniyor. Kutularda etiket bulunmuyor. Etiketlemenin etkisini sınamak için hangi plan uygundur?",
+    "answer": "Aynı kutu düzenine açık etiketler ekleyip benzer süre ve öğrenci sayısında kirlenen kâğıdı yeniden ölçmek",
     "options": [
-      "Geri dönüşümü tamamen kaldırmak.",
-      "Kutuları malzeme türüne göre açıkça etiketleyip ayrı toplama konusunda bilgilendirmek.",
-      "Tüm kutuları aynı tür atık için kullanmak.",
-      "Kâğıtları yemek artıklarıyla ıslatmak."
+      "Kutu sayısını iki katına çıkarırken etiket eklemek ve öğrenci sayısını değiştirmek",
+      "Aynı kutu düzenine açık etiketler ekleyip benzer süre ve öğrenci sayısında kirlenen kâğıdı yeniden ölçmek",
+      "Etiket ekleyip yalnız toplanan cam miktarını ölçmek",
+      "Kâğıt kutusunu kaldırıp bütün atıkları tek yerde toplamak"
     ],
-    "explain": "Fiziksel imkan ve doğru davranış birlikte gereklidir.",
+    "explain": "Kutular ve gözlem koşulları sabit kalır, etiketleme değişir. Ölçülen sonuç kirlenen kâğıt miktarıdır.",
     "hint": "Verilen gözlemleri, değişkenleri ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -24664,7 +24715,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme"
+    "difficultyBasis": "Birden fazla kanıt, değişken veya fiziksel ilişkiyi değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-0-H3",
@@ -24733,22 +24785,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-1-H3",
     "c": "Fen Bilimleri",
     "t": 1,
-    "prompt": "Bir Ay modelinin yarısı lambayla aydınlanıyor. Gözlemci lambanın karşı tarafına geçince aydınlık kısmı daha çok görüyor. Lamba kapatılınca model görünmez oluyor. Hangi iki çıkarım uygundur?",
-    "answer": "Görülen aydınlık oranı konuma bağlıdır; Ay kendi ışığını üretmez.",
+    "prompt": "Karanlık bir odada küre Ay'ı, sabit lamba Güneş'i temsil ediyor. Gözlemci önce kürenin lambaya dönük tarafına, sonra lambanın aydınlattığı yüzün ters tarafına geçiyor. Son olarak lamba kapatılıyor. Hangi gözlemler beklenir?",
+    "answer": "İlk konumda daha çok, ikinci konumda daha az aydınlık yüz görünür; lamba kapanınca yansıyan lamba ışığı ortadan kalkar.",
     "options": [
-      "Ay'ın fiziksel biçimi değişir; lamba gereksizdir.",
-      "Gözlemci hareket ettikçe Ay büyür; ışık üretir.",
-      "Ay yalnız ışık kaynağı kapalıyken görünür.",
-      "Görülen aydınlık oranı konuma bağlıdır; Ay kendi ışığını üretmez."
+      "İlk konumda daha az aydınlık yüz görünür; lamba kapanınca küre kendi ışığını üretir.",
+      "Her iki konumda aynı aydınlık oranı görünür; lamba kapanınca küre büyür.",
+      "İlk konumda daha çok aydınlık yüz görünür; ikinci konumda kürenin fiziksel çapı küçülür.",
+      "İlk konumda daha çok, ikinci konumda daha az aydınlık yüz görünür; lamba kapanınca yansıyan lamba ışığı ortadan kalkar."
     ],
-    "explain": "Aydınlanma kaynağı ve gözlem konumu birlikte değerlendirilir.",
+    "explain": "Lambaya bakan aydınlık yüzün bulunduğu taraftan daha fazla aydınlık alan görülür. Küre boyutu değişmez; ışığı kendisi üretmez.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-1-H4",
@@ -24796,22 +24849,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-2-H3",
     "c": "Fen Bilimleri",
     "t": 2,
-    "prompt": "Gözlem çizelgesi: 2. gün yeni ay, 9. gün ilk dördün, 16. gün dolunay, 23. gün bulutlu. 30. gün yeniden yeni ay. Çizelgedeki boşluk nasıl yorumlanır?",
-    "answer": "23. gün yaklaşık son dördün beklenir; gözlem eksikliği evrenin gerçekleşmediğini göstermez.",
+    "prompt": "Bir çizelgede 2. gün yeni ay, 9. gün ilk dördün, 16. gün dolunay gözlenmiş; 23. gün kayıt yoktur. Öğrenci iki tahmin yapıyor: 23. gün görünür aydınlık bölüm yaklaşık yarıdır ve 30. gün civarında yeni ay beklenir. Tahminler nasıl değerlendirilir?",
+    "answer": "İkisi de olağan evre döngüsüne yaklaşık olarak uygundur.",
     "options": [
-      "23. gün ilk dördün olmalıdır; sıralama tersine döner.",
-      "30. gün dolunay beklenir.",
-      "23. gün yaklaşık son dördün beklenir; gözlem eksikliği evrenin gerçekleşmediğini göstermez.",
-      "23. gün Ay mutlaka kaybolmuştur."
+      "Birincisi uygun, ikincisi uygun değil; yeni aydan sonra dolunay olmaz.",
+      "İkincisi uygun, birincisi uygun değil; 23. gün dolunay olmalıdır.",
+      "İkisi de olağan evre döngüsüne yaklaşık olarak uygundur.",
+      "İkisi de uygun değil; bulutlar Ay'ın evre sırasını değiştirir."
     ],
-    "explain": "Ana evreler yaklaşık bir haftalık aralıkla sırayla gerçekleşir.",
+    "explain": "Dolunaydan yaklaşık bir hafta sonra son dördün, yaklaşık iki hafta sonra yeni ay beklenir. Evre aralıkları tam yedi gün olmak zorunda değildir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-2-H4",
@@ -24859,22 +24913,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-3-H3",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "Bir modelde Dünya'nın kendi eksenindeki dönme süresi iki katına çıkarılıyor; Güneş çevresindeki dolanma süresi sabit. Hangi olaylar nasıl etkilenir?",
-    "answer": "Bir gün uzar; modelde bir yılın süresi değişmez.",
+    "prompt": "Bir modelde Dünya 24 saatte kendi ekseninde dönüyor ve Güneş çevresinde bir tam turunu 240 model-saatte bitiriyor. Yıllık kaymanın günlük döngüye etkisi ihmal ediliyor. Dönüş süresi 48 saate çıkarılırsa bir dolanma süresinde kaç eksen dönüşü tamamlanır?",
+    "answer": "5",
     "options": [
-      "Ay'ın çapı iki katına çıkar.",
-      "Bir gün uzar; modelde bir yılın süresi değişmez.",
-      "Bir gün ve bir yıl aynı oranda uzar.",
-      "Bir gün değişmez; yıl iki katına çıkar."
+      "20",
+      "5",
+      "10",
+      "48"
     ],
-    "explain": "Gün dönmeyle, yıl dolanmayla ilişkilidir.",
+    "explain": "240÷48=5 tam dönüş. Dolanma süresi sabitken eksen dönüşü yavaşlar.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-3-H4",
@@ -24901,43 +24956,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-3-H5",
     "c": "Fen Bilimleri",
     "t": 3,
-    "prompt": "A modelinde Dünya 24 saatte bir dönüyor, B modelinde 48 saatte bir dönüyor; iki model de Güneş çevresinde eşit sürede dolanıyor. Hangi karşılaştırma doğrudur?",
-    "answer": "B'de gün uzunluğu A'nın iki katıdır; yıl uzunlukları eşittir.",
+    "prompt": "A modelinde Dünya'nın eksen dönüş süresi 24, B'de 48 model-saattir. İkisinin dolanma süresi eşit ve 480 model-saattir. Hangi yorum doğrudur?",
+    "answer": "A'da 20, B'de 10 eksen dönüşü tamamlanır; dolanma süreleri aynıdır.",
     "options": [
-      "B'de yıl iki kat, günler eşittir.",
-      "Gün ve yıl süreleri iki modelde de eşittir.",
-      "A'da gece-gündüz hiç oluşmaz.",
-      "B'de gün uzunluğu A'nın iki katıdır; yıl uzunlukları eşittir."
+      "A'da 10, B'de 20 eksen dönüşü tamamlanır.",
+      "İki modelde 20'şer eksen dönüşü tamamlanır.",
+      "B'nin dolanma süresi iki katına çıkar.",
+      "A'da 20, B'de 10 eksen dönüşü tamamlanır; dolanma süreleri aynıdır."
     ],
-    "explain": "Dönme ve dolanma süreleri ayrı karşılaştırılır.",
+    "explain": "480/24=20 ve 480/48=10; dönme ve dolanma süreleri ayrı değerlendirilir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-4-H3",
     "c": "Fen Bilimleri",
     "t": 4,
-    "prompt": "0–30 N aralığı 15 eşit bölmeli bir dinamometre ile 0–12 N aralığı 12 bölmeli bir dinamometre var. 9 N kuvveti daha hassas ölçmek için hangisi ve kaç bölme uygundur?",
-    "answer": "0–12 N olan; 9 bölme",
+    "prompt": "0–30 N aralığında 15 bölmeli A ile 0–12 N aralığında 12 bölmeli B dinamometresi var. 9 N ve 18 N'yi ayrı ayrı ölçmek için her seferinde yeterli aralığı olan en küçük bölmeli aracı seç. Sonuç nedir?",
+    "answer": "9 N: B'de 9 bölme; 18 N: A'da 9 bölme",
     "options": [
-      "0–12 N olan; 9 bölme",
-      "0–30 N olan; 9 bölme",
-      "0–12 N olan; 4,5 bölme",
-      "0–30 N olan; 18 bölme"
+      "9 N: B'de 9 bölme; 18 N: A'da 9 bölme",
+      "9 N: A'da 9 bölme; 18 N: B'de 18 bölme",
+      "9 N: B'de 4,5 bölme; 18 N: A'da 18 bölme",
+      "9 N: A'da 4,5 bölme; 18 N: A'da 9 bölme"
     ],
-    "explain": "İlk araç 2 N/bölme, ikinci 1 N/bölme ölçer; 9 N ikinci aralıkta ölçülür.",
+    "explain": "B 1 N/bölme ile 9 N'yi daha küçük aralıkta ölçer; 18 N için üst sınırı yeterli olan A 2 N/bölme ile 9 bölme gösterir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-4-H4",
@@ -25111,43 +25168,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-7-H3",
     "c": "Fen Bilimleri",
     "t": 7,
-    "prompt": "Bitki hücresi modelinde kloroplast ve hücre duvarı, hayvan hücresi modelinde bunların bulunmadığı gösteriliyor. İki modelde de zar ve çekirdek var. Hangisi doğru çıkarımdır?",
-    "answer": "Kloroplast ve duvar bitki hücresini ayırt eder; zar ve çekirdek ortak yapılardır.",
+    "prompt": "Üç hücre modelinde şu yapılar gözleniyor: A: zar, çekirdek, duvar, kloroplast; B: zar, çekirdek, duvar; C: zar, çekirdek. Hangi yorum verilen yapıları aşırı genellemeden açıklar?",
+    "answer": "A tipik yeşil bitki hücresine, B kloroplastı olmayan bir bitki hücresi modeline, C tipik hayvan hücresine uygun olabilir.",
     "options": [
-      "İki hücre arasındaki tek fark büyüklüktür.",
-      "Kloroplast ve duvar bitki hücresini ayırt eder; zar ve çekirdek ortak yapılardır.",
-      "Zar yalnız hayvan hücresine özgüdür.",
-      "Çekirdek yalnız bitki hücresinde bulunur."
+      "Yalnız A canlı olabilir; B ve C'de kloroplast yoktur.",
+      "A tipik yeşil bitki hücresine, B kloroplastı olmayan bir bitki hücresi modeline, C tipik hayvan hücresine uygun olabilir.",
+      "B kesinlikle hayvan hücresidir; hücre duvarının önemi yoktur.",
+      "A ve B'nin hücre zarı olamaz, çünkü hücre duvarları vardır."
     ],
-    "explain": "Ortak ve ayırt edici hücre yapıları birlikte değerlendirilir.",
+    "explain": "Her bitki hücresinde kloroplast bulunması gerekmez; örneğin birçok kök hücresinde bulunmaz. Hücre duvarı ve zar ayrı yapılardır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-7-H4",
     "c": "Fen Bilimleri",
     "t": 7,
-    "prompt": "Hücre modelinde zar madde geçişini, çekirdek yönetimi, mitokondri enerji üretimini temsil ediyor. Zar hasarlı, diğer yapılar sağlam. Öncelikle hangi işlem aksar ve bu durum diğerlerini neden etkileyebilir?",
-    "answer": "Madde alışverişi aksar; gerekli maddeler alınamazsa diğer işlevler de etkilenebilir.",
+    "prompt": "Hücre modelinde zar madde alışverişini, çekirdek yönetimi, mitokondri besinlerden hücrenin kullanabileceği enerjinin elde edilmesini temsil ediyor. Zarın seçici madde geçişi bozulduğunda hangi sonuç en uygundur?",
+    "answer": "Madde alışverişi aksar; gerekli maddeler alınamazsa enerji sağlama gibi başka işlevler de etkilenebilir.",
     "options": [
-      "Madde alışverişi aksar; gerekli maddeler alınamazsa diğer işlevler de etkilenebilir.",
-      "Yalnız genetik bilgi yok olur; madde alışverişi değişmez.",
-      "Yalnız enerji üretimi artar; zarın etkisi yoktur.",
-      "Bütün organeller anında hücre dışına çıkar."
+      "Madde alışverişi aksar; gerekli maddeler alınamazsa enerji sağlama gibi başka işlevler de etkilenebilir.",
+      "Çekirdekteki bütün kalıtsal bilgi doğrudan silinir; madde alışverişi aynı kalır.",
+      "Mitokondri kendiliğinden daha fazla enerji sağlar; zar işlevi etkisizdir.",
+      "Hücre duvarı zarın bütün seçici geçiş işlevini kesin olarak üstlenir."
     ],
-    "explain": "Hücre yapılarının işlevleri birbirine bağlı olabilir.",
+    "explain": "Hücre zarı, çekirdek ve mitokondrinin görevleri ayrıdır ama birbirine bağlıdır. Enerji yoktan üretilmez; besinlerdeki enerji kullanılabilir biçime aktarılır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-7-H5",
@@ -25216,22 +25275,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-8-H5",
     "c": "Fen Bilimleri",
     "t": 8,
-    "prompt": "Bir öğrenci hücre–doku–organ–sistem sırasını ters yazıyor ve kalbi tek hücre sayıyor. Hangi düzeltme iki yanlışı da giderir?",
-    "answer": "Kalp farklı dokulardan oluşan organdır; hücre–doku–organ–sistem sırası doğrudur.",
+    "prompt": "Öğrenci dört kart hazırlıyor: 1 kalp kası hücresi, 2 dolaşım sistemi, 3 kalp, 4 kalp kası dokusu. Küçükten büyüğe sıralama ve 3. kartın düzeyi hangisidir?",
+    "answer": "1–4–3–2; kalp organdır.",
     "options": [
-      "Kalp tek hücredir; dokular sistemleri oluşturmaz.",
-      "Kalp bir sistemdir; dokular tek başına organizmayı oluşturur.",
-      "Kalp farklı dokulardan oluşan organdır; hücre–doku–organ–sistem sırası doğrudur.",
-      "Kalp dokudur; sistem–organ–doku–hücre sırası küçükten büyüğe doğrudur."
+      "1–3–4–2; kalp dokudur.",
+      "4–1–3–2; kalp sistemdir.",
+      "1–4–3–2; kalp organdır.",
+      "2–3–4–1; kalp hücredir."
     ],
-    "explain": "Kalbin düzeyi ve biyolojik örgütlenme sırası birlikte düzeltilir.",
+    "explain": "Hücre–doku–organ–sistem sırası 1–4–3–2'dir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-9-H3",
@@ -25258,22 +25318,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-9-H4",
     "c": "Fen Bilimleri",
     "t": 9,
-    "prompt": "Bir öğrenci dirseğini büküyor; üst ön kol kası kasılıyor, karşı kas gevşiyor. Sonra kolunu açıyor. İkinci harekette hangi durum beklenir?",
-    "answer": "Karşı kas kasılır, ilk kas gevşer; hareket yönü değişir.",
+    "prompt": "Kol modelinde ön lastiğin çekilmesi bükmeyi, arka lastiğin çekilmesi açmayı sağlıyor. Öğrenci açma denemesinde iki lastiği de gevşek bırakıyor. Kol hareket etmiyor. Hangi düzeltme modelin doğru çalışmasını sağlar?",
+    "answer": "Arka lastiği çekip ön lastiğin gevşemesine izin vermek",
     "options": [
-      "Kemik kasılır, kaslar tamamen işlevsizdir.",
-      "İlk kas uzamadan kemiği iter.",
-      "Karşı kas kasılır, ilk kas gevşer; hareket yönü değişir.",
-      "İki kas sürekli aynı biçimde kasılı kalır."
+      "Her iki lastiği aynı yönde çekmek",
+      "Ön lastiği çekip arka lastiği gevşetmek",
+      "Arka lastiği çekip ön lastiğin gevşemesine izin vermek",
+      "Her iki lastiği gevşek tutup kemiği kendi kendine kasılır kabul etmek"
     ],
-    "explain": "Karşılıklı kasların görevleri hareket yönüne göre değişir.",
+    "explain": "Karşılıklı kasların oluşturduğu kuvvetler farklı hareket yönlerine hizmet eder.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-9-H5",
@@ -25363,22 +25424,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-11-H3",
     "c": "Fen Bilimleri",
     "t": 11,
-    "prompt": "Üç kartonun delikleri aynı doğrultudayken lamba görülüyor. Ortadaki karton kaydırılıyor ve ışık görülmüyor. Lamba ve kartonların yeni bir doğru üzerinde yeniden hizalanması neyi sınar?",
-    "answer": "Işığın yeni doğrultuda yine doğrusal ilerleyebileceğini.",
+    "prompt": "Bir deneyde kaynak, üç dar delik ve gözlemci aynı doğru üzerindeyken ışık görülüyor. Orta karton kaydırılınca görülmüyor. Ardından kaynak, tüm delikler ve gözlemci farklı bir doğru üzerinde hizalanıyor. Sonuç neyi sınar?",
+    "answer": "Homojen ortamda yeni bir doğrultuda da doğrusal yayılabildiğini",
     "options": [
-      "Işığın doğrultudan bağımsız geçtiğini.",
-      "Işığın yeni doğrultuda yine doğrusal ilerleyebileceğini.",
-      "Işığın yalnız ilk kartonda üretildiğini.",
-      "Işığın her engelin çevresinden kıvrıldığını."
+      "Işığın yalnız ilk doğrultuda ilerleyebildiğini",
+      "Homojen ortamda yeni bir doğrultuda da doğrusal yayılabildiğini",
+      "Işığın ortadaki karton tarafından üretildiğini",
+      "Lambanın parlaklığının bütün hizalamaları gereksiz kıldığını"
     ],
-    "explain": "Hizalama değişse de homojen ortamda doğrusal yayılma beklenir.",
+    "explain": "Doğrusal yayılma belirli bir başlangıç doğrultusuna bağlı değildir; ortak hizalama yeniden sağlanabilir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-11-H4",
@@ -25426,22 +25488,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-12-H3",
     "c": "Fen Bilimleri",
     "t": 12,
-    "prompt": "Bir malzeme ışığı geçiriyor ve yazıyı net gösteriyor; ikinci ışığı geçirip yazıyı bulanık gösteriyor; üçüncü ışığı geçirmiyor. Gün ışığı alan fakat mahremiyet sağlayan pencere için hangisi uygundur?",
-    "answer": "İkinci malzeme; yarı saydamdır.",
+    "prompt": "Üç eşit kalınlıklı malzeme aynı düzenekte inceleniyor. A 85 birim ışık geçiriyor ve görüntü net; B 65 birim geçiriyor ve görüntü bulanık; C ışık geçirmiyor. Bir bölme için en az 50 birim ışık ve net görüntünün engellenmesi gerekiyor. Hangi seçim uygundur?",
+    "answer": "B; yeterli ışık geçirir ve görüntüyü dağıtır.",
     "options": [
-      "İkinci malzeme; yarı saydamdır.",
-      "Birinci malzeme; opaktır.",
-      "Üçüncü malzeme; saydamdır.",
-      "İlk ve üçüncü birlikte; ikisi de yarı saydamdır."
+      "B; yeterli ışık geçirir ve görüntüyü dağıtır.",
+      "A; ışık miktarı ve gizlilik koşulunu birlikte sağlar.",
+      "C; görüntüyü engellediği için yeterli ışık da geçirir.",
+      "A ile C üst üste; C'nin opaklığı ışık miktarını artırır."
     ],
-    "explain": "Işık geçişi ve görüntü netliği birlikte dikkate alınır.",
+    "explain": "B iki koşulu birlikte karşılar. Saydam malzeme görüntüyü net, opak malzeme ise ışığı geçirmeden gösterir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-12-H4",
@@ -25468,22 +25531,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-12-H5",
     "c": "Fen Bilimleri",
     "t": 12,
-    "prompt": "Üç örneğe aynı ışık tutuluyor. İlkinde ışık lekesi parlak, ikincisinde daha dağınık ve zayıf, üçüncüde yok. Hangi kontrol deneyin güvenilirliğini artırır?",
-    "answer": "Işık kaynağının gücü, uzaklık ve örnek kalınlığı benzer tutulur.",
+    "prompt": "Üç malzemenin ışık geçirgenliği ölçülecek. A 1 mm, B 3 mm, C 1 mm kalınlıkta hazırlanmış. Öğrenci B'de daha az ışık ölçüyor. Malzeme türünün etkisini kalınlıktan ayırmak için hangi kontrol gerekir?",
+    "answer": "Eşit kalınlıkta örnekler hazırlayıp aynı lamba, uzaklık ve ölçüm düzeninde karşılaştırmak",
     "options": [
-      "Yalnız ilk örneğin sonucu kaydedilir.",
-      "Malzemelerin sınıflandırması deneyden önce rastgele değiştirilir.",
-      "Işık kaynağının gücü, uzaklık ve örnek kalınlığı benzer tutulur.",
-      "Her malzeme için farklı güçlü ışık ve farklı uzaklık kullanılır."
+      "Yalnız B'nin ölçümünü üç kez tekrar etmek",
+      "Her örnekte farklı güçte lamba kullanmak",
+      "Eşit kalınlıkta örnekler hazırlayıp aynı lamba, uzaklık ve ölçüm düzeninde karşılaştırmak",
+      "B'nin kalınlığını artırırken lambayı yaklaştırmak"
     ],
-    "explain": "Malzeme etkisini karşılaştırmak için diğer değişkenler sabitlenir.",
+    "explain": "Kalınlık da ışık geçişini etkileyebilir; araştırılan tek değişken malzeme türü olmalıdır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-13-H3",
@@ -25510,22 +25574,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-13-H4",
     "c": "Fen Bilimleri",
     "t": 13,
-    "prompt": "İki top aynı uzaklıkta ışık ile perde arasına yerleştiriliyor. Biri daha büyük. Büyük topun gölgesi büyük çıkıyor. Sonraki deneyde küçük top kaynağa yaklaştırılıyor. Hangi sonuç çıkarılabilir?",
-    "answer": "Gölge boyutunu hem cismin büyüklüğü hem konumu etkileyebilir.",
+    "prompt": "Küçük ışık kaynağı ve perdeyle yapılan deneyde eşit konumdaki iki opak diskten büyük olanın gölgesi 12 cm, küçük olanın 6 cm ölçülüyor. Küçük disk kaynağa yaklaştırılınca gölgesi 10 cm oluyor. Hangi sonuç desteklenir?",
+    "answer": "Hem disk çapı hem kaynağa uzaklık gölge boyutunu etkileyebilir.",
     "options": [
-      "Küçük top hiçbir konumda büyük gölge oluşturamaz.",
-      "Işık kaynağı konumu her deneyde önemsizdir.",
-      "Gölge boyutunu hem cismin büyüklüğü hem konumu etkileyebilir.",
-      "Gölge boyutunu yalnız cismin rengi belirler."
+      "Gölge boyutunu yalnız disk çapı belirler.",
+      "Küçük diskin gerçek çapı ikinci deneyde büyümüştür.",
+      "Hem disk çapı hem kaynağa uzaklık gölge boyutunu etkileyebilir.",
+      "Kaynağa yaklaşmak gölgeyi küçültmüştür."
     ],
-    "explain": "İki deney farklı değişkenlerin etkisini inceler.",
+    "explain": "İlk karşılaştırmada disk çapı, sonraki karşılaştırmada konum değişmiştir; iki etki de gözlemlenir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-13-H5",
@@ -25552,22 +25617,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-14-H3",
     "c": "Fen Bilimleri",
     "t": 14,
-    "prompt": "Aynı hacimli kapalı şırıngalardan birinde hava, diğerinde su bulunuyor. Aynı kuvvetle piston itiliyor; hava hacmi belirgin küçülüyor, su çok az. Hangi tanecik yorumu uygundur?",
-    "answer": "Gaz tanecikleri arasındaki boşluk daha fazladır; sıkıştırma aralığı azaltır.",
+    "prompt": "Sızdırmaz bir pistonlu gaz kabında hacim 30 mL'den 20 mL'ye düşürülüyor. Kapalı düzeneğin kütlesi önce ve sonra aynı ölçülüyor. Hangi tanecik açıklaması iki ölçümü birlikte karşılar?",
+    "answer": "Tanecik sayısı korunur; tanecikler arasındaki ortalama uzaklık azalır.",
     "options": [
-      "Hava taneciklerinin kütlesi aniden yarıya iner.",
-      "Sıvıda tanecikler hiç bulunmaz.",
-      "Gaz tanecikleri arasındaki boşluk daha fazladır; sıkıştırma aralığı azaltır.",
-      "Su taneciklerinin hepsi yok olur."
+      "Taneciklerin sayısı azalır; her taneciğin kütlesi artar.",
+      "Taneciklerin boyutu zorunlu olarak küçülür; boşluklar aynı kalır.",
+      "Tanecik sayısı korunur; tanecikler arasındaki ortalama uzaklık azalır.",
+      "Tanecik sayısı artar; kap kütlesi değişmez."
     ],
-    "explain": "Sıkıştırma tanecik sayısını değil aralarındaki mesafeyi etkiler.",
+    "explain": "Kap sızdırmaz olduğundan madde miktarı korunur; gazın sıkışması tanecikler arasındaki mesafenin azalmasıyla açıklanır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-14-H4",
@@ -25615,85 +25681,89 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-15-H3",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Eşit miktarda iki su örneği aynı başlangıç sıcaklığında. İlkine 4 dakika, ikincisine 2 dakika özdeş ısıtıcıyla enerji veriliyor. Üçüncü örnek iki kat su içeriyor ve 4 dakika ısıtılıyor. Isı kaybı yoksa hangi karşılaştırma uygundur?",
-    "answer": "İlk örnekte sıcaklık artışı en büyük; ikinci ile üçüncüde eşit.",
+    "prompt": "A kabında 100 mL suya 4 dakika, B kabında 200 mL suya 4 dakika, C kabında 200 mL suya 8 dakika aynı güçte enerji veriliyor. Başlangıç sıcaklıkları eşit; kapların aldığı enerji, kayıp ve hâl değişimi yok sayılıyor. Hangi örneklerin sıcaklık artışları yaklaşık eşittir?",
+    "answer": "A ile C",
     "options": [
-      "İkinci örneğin artışı en büyük; üçüncü değişmez.",
-      "İlk örnekte sıcaklık artışı en büyük; ikinci ile üçüncüde eşit.",
-      "Üçünde de sıcaklık artışı eşit.",
-      "Üçüncü örneğin artışı en büyük; diğerleri eşit."
+      "A ile B",
+      "A ile C",
+      "B ile C",
+      "Üçü de eşit"
     ],
-    "explain": "Verilen enerji ve madde miktarı birlikte değerlendirilir.",
+    "explain": "C, A'nın iki katı suya iki kat süre enerji alır. B aynı süreyle daha fazla suyu ısıttığından artışı daha azdır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-15-H4",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Eşit miktarda aynı sıcaklıktaki iki su kabından biri iki özdeş ısıtıcıyla, diğeri tek ısıtıcıyla aynı süre ısıtılıyor. Sonra tek ısıtıcılı kaba eşit miktarda ek su konuluyor. Hangi çıkarım uygundur?",
-    "answer": "İki ısıtıcı daha fazla enerji verir; ek su, aynı enerji için sıcaklık artışını azaltır.",
+    "prompt": "Üç ayrı düzenekte başlangıç sıcaklıkları aynı. A: 100 mL su, tek ısıtıcı; B: 100 mL su, iki özdeş ısıtıcı; C: 200 mL su, iki özdeş ısıtıcı. Tümü aynı süre ısıtılıyor. Enerjinin tamamı suya geçiyor, hâl değişimi yok. Hangi sıralama uygundur?",
+    "answer": "B > A = C",
     "options": [
-      "İki ısıtıcı daha fazla enerji verir; ek su, aynı enerji için sıcaklık artışını azaltır.",
-      "Isıtıcı sayısı arttıkça sıcaklık artışı azalır.",
-      "Su miktarı arttıkça aynı enerjiyle sıcaklık artışı kesin artar.",
-      "Enerji ve madde miktarı sıcaklığı etkilemez."
+      "B > A = C",
+      "A > B = C",
+      "C > A > B",
+      "A = B = C"
     ],
-    "explain": "Enerji artışı ve kütle artışı sıcaklık değişimine farklı yönde etki eder.",
+    "explain": "B aynı miktar suya iki kat enerji alır. C'nin enerji ve su miktarı A'nın iki katı olduğundan artışı A ile yaklaşık aynıdır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-15-H5",
     "c": "Fen Bilimleri",
     "t": 15,
-    "prompt": "Bir öğrenci sıcaklığı eşit iki kaptaki suyun toplam ısı enerjisinin de kesin eşit olduğunu söylüyor. Kaplardan biri daha fazla su içeriyor. Hangi değerlendirme uygundur?",
-    "answer": "Sıcaklıkları eşit olsa da farklı miktardaki suların toplam iç enerjileri farklı olabilir.",
+    "prompt": "A kabında 100 mL, B kabında 200 mL su vardır. İkisi de 30 °C'dedir. Öğrenci sıcaklıkları eşit olduğu için 20 °C'ye soğurken çevreye eşit enerji vereceklerini söylüyor. Isı kaybının ölçülebildiği ideal koşullarda ne beklenir?",
+    "answer": "B yaklaşık iki kat enerji verir; sıcaklık düşüşü her ikisinde 10 °C'dir.",
     "options": [
-      "Eşit sıcaklık her zaman eşit toplam enerji demektir.",
-      "Su miktarı değişse de enerji kesinlikle sıfırdır.",
-      "Daha fazla suyun sıcaklığı mutlaka daha düşüktür.",
-      "Sıcaklıkları eşit olsa da farklı miktardaki suların toplam iç enerjileri farklı olabilir."
+      "A iki kat enerji verir; sıcaklık düşüşü aynıdır.",
+      "İkisi de enerji vermez; sıcaklıkları başlangıçta eşittir.",
+      "İkisi aynı enerji verir; madde miktarı etkisizdir.",
+      "B yaklaşık iki kat enerji verir; sıcaklık düşüşü her ikisinde 10 °C'dir."
     ],
-    "explain": "Sıcaklık ve toplam enerji aynı büyüklük değildir.",
+    "explain": "Aynı madde ve aynı sıcaklık değişiminde daha fazla kütle daha fazla enerji aktarır. Sıcaklık ile toplam iç enerji aynı kavram değildir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-16-H3",
     "c": "Fen Bilimleri",
     "t": 16,
-    "prompt": "Buz ısıtıldığında bir süre sıcaklığı sabit kalıyor, tümü eriyince yükseliyor. Aynı su dondurulurken sıcaklık yine bir süre sabit. Bu iki sabit bölge neyi gösterir?",
-    "answer": "Hâl değişimi sırasında enerji alışverişi olabilir, sıcaklık sabit kalabilir.",
+    "prompt": "Saf suyun normal basınçta hâl değişimi gözleniyor. A kaydında 0 °C'de buz miktarı azalıyor; B kaydında 0 °C'de buz miktarı artıyor. İki kayıt için enerji aktarımı yönü ve sıcaklık değişimi nedir?",
+    "answer": "A enerji alır, B enerji verir; ikisinde de hâl değişimi sürerken sıcaklık sabit kalabilir.",
     "options": [
-      "Hâl değişimi sırasında enerji alışverişi olabilir, sıcaklık sabit kalabilir.",
-      "Sıcaklık sabitse enerji alışverişi kesinlikle yoktur.",
-      "Erime sırasında ısı verilir, donarken ısı alınır.",
-      "Buz ve su her sıcaklıkta aynı fiziksel hâldedir."
+      "A enerji alır, B enerji verir; ikisinde de hâl değişimi sürerken sıcaklık sabit kalabilir.",
+      "A ve B enerji alır; ikisinde sıcaklık yükselir.",
+      "A enerji verir, B enerji alır; ikisinde sıcaklık değişmez.",
+      "Sıcaklık sabit olduğu için A ve B'de enerji alışverişi yoktur."
     ],
-    "explain": "Erime ve donma sırasında enerji alışverişinin yönleri farklıdır.",
+    "explain": "Buzun azalması erime, artması donmadır. İki süreçte enerji aktarım yönleri zıttır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-16-H4",
@@ -25741,22 +25811,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-17-H3",
     "c": "Fen Bilimleri",
     "t": 17,
-    "prompt": "Başlangıçta 70°C olan eşit sular 10 dakika sonra çıplak kapta 46°C, kâğıt sarılı kapta 54°C, yün sarılı kapta 61°C. Hangi sonuç ve kontrol uygundur?",
-    "answer": "Yünlü kap en az soğumuştur; kap türü, su miktarı ve ortam aynı olmalıdır.",
+    "prompt": "Özdeş kaplarda eşit su, aynı ortam ve eşit sarım kalınlığıyla üç deney yapılıyor. Başlangıç 70 °C. On dakika sonra çıplak kap 46 °C, kâğıtlı 54 °C, yünlü 61 °C. Kâğıtlı ve yünlü kapların sıcaklık düşüşleri arasındaki fark nedir?",
+    "answer": "7 °C; yünlü kap daha az soğumuştur.",
     "options": [
-      "Kâğıtlı kap en az soğumuştur; ortamlar farklı olmalıdır.",
-      "Çıplak kap ısıyı en iyi korumuştur.",
-      "Başlangıç sıcaklıkları farklı olursa deney daha güvenilir olur.",
-      "Yünlü kap en az soğumuştur; kap türü, su miktarı ve ortam aynı olmalıdır."
+      "5 °C; kâğıtlı kap daha az soğumuştur.",
+      "9 °C; ikisi eşit soğumuştur.",
+      "16 °C; yünlü kap daha çok soğumuştur.",
+      "7 °C; yünlü kap daha az soğumuştur."
     ],
-    "explain": "Sıcaklık düşüşleri 24, 16 ve 9°C; yalnız sarım türü değişmelidir.",
+    "explain": "Kâğıtlı kap 16 °C, yünlü 9 °C soğur. Fark 7 °C'dir; sonuç bu deney koşulları için geçerlidir.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-17-H4",
@@ -25783,22 +25854,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-17-H5",
     "c": "Fen Bilimleri",
     "t": 17,
-    "prompt": "İki eşit kapta su var. Birini yünle sarıp gölgeye, diğerini çıplak bırakıp güneşe koyuyorlar. Yalıtım etkisini ölçmek için deney nasıl düzeltilir?",
-    "answer": "İki kap aynı ortamda ve aynı başlangıç koşullarında tutulmalı; yalnız sarım değişmelidir.",
+    "prompt": "Yalıtım deneyinde A kabı yünlü ve gölgede, B çıplak ve güneşte, C çıplak ve gölgededir. Kaplar, su miktarları, başlangıç sıcaklıkları ve süreler eşit. Yün sarımı ile ortamın etkisi hangi çiftlerle ayrı ayrı incelenebilir?",
+    "answer": "Yün: A–C; ortam: B–C",
     "options": [
-      "Güneş alan kap farklı malzemeden yapılmalıdır.",
-      "İki kap aynı ortamda ve aynı başlangıç koşullarında tutulmalı; yalnız sarım değişmelidir.",
-      "İki kap farklı ortamlarda tutulup farklı miktarlarda su konmalıdır.",
-      "Yalnız yünlü kabın sıcaklığı ölçülmelidir."
+      "Yün: A–B; ortam: A–C",
+      "Yün: A–C; ortam: B–C",
+      "Yün: B–C; ortam: A–B",
+      "Her iki etki: yalnız A–B"
     ],
-    "explain": "Isı aktarımı etkileyen diğer değişkenler sabitlenmelidir.",
+    "explain": "A–C aynı ortamda farklı sarım, B–C aynı sarım durumunda farklı ortam karşılaştırmasıdır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-18-H3",
@@ -25846,22 +25918,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-18-H5",
     "c": "Fen Bilimleri",
     "t": 18,
-    "prompt": "Bir öğrenci ampulün yanmama nedenini belirlemek için aynı anda pil ve kabloyu değiştiriyor, ampul yanıyor. Hangi ikinci işlem nedenin belirlenmesini kolaylaştırır?",
-    "answer": "Pili ve kabloyu ayrı ayrı değiştirip diğer parçaları sabit tutmak.",
+    "prompt": "Öğretmen gözetimindeki düşük gerilimli devrede ampul yanmıyor. Eski pil ve eski kablo birlikte değiştirilince yanıyor. Ardından yeni pil ve eski kablo ile yanıyor; eski pil ve yeni kabloyla yanmıyor. Hangi sonuç bu kontrollere uygundur?",
+    "answer": "Eski pilin yeterli enerji sağlayamaması daha güçlü olasılıktır; eski kablo yeni pille çalışmıştır.",
     "options": [
-      "Pili ve kabloyu ayrı ayrı değiştirip diğer parçaları sabit tutmak.",
-      "Her denemede bütün parçaları birlikte değiştirmek.",
-      "Devreyi hiç tamamlamadan parlaklığı ölçmek.",
-      "Yalnız ampulün rengini değiştirmek."
+      "Eski pilin yeterli enerji sağlayamaması daha güçlü olasılıktır; eski kablo yeni pille çalışmıştır.",
+      "Eski kablonun tek arızalı parça olduğu kesinleşmiştir.",
+      "Hem eski pil hem eski kablo kesinlikle arızalıdır.",
+      "Ampulün arızalı olduğu kanıtlanmıştır."
     ],
-    "explain": "Tek değişkenli karşılaştırma arızanın nedenini ayırmaya yardım eder.",
+    "explain": "Yeni pille eski kablo çalışıyor, eski pille yeni kablo çalışmıyor. Sorun eski pil veya pil bağlantısında aranmalıdır.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-19-H3",
@@ -25951,22 +26024,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-FEN-20-H4",
     "c": "Fen Bilimleri",
     "t": 20,
-    "prompt": "Bir evde temiz kâğıt, kırılmamış cam şişe ve yemek artığı birikiyor. Aile önce hepsini birlikte atıyor, sonra ayrı topluyor. Hangi iki yarar beklenebilir?",
-    "answer": "Geri dönüştürülebilir atıkların kirlenmesi azalır; organik atık uygun sisteme yönlendirilebilir.",
+    "prompt": "Bir evde 10 kg temiz kâğıt ve cam ile 6 kg yemek artığı toplanıyor. Karışık toplamada temiz malzemenin 3 kg'ı kirleniyor. Ayrı toplamada kirlenme 1 kg'a düşüyor. Hangi sonuç doğrudur?",
+    "answer": "2 kg daha fazla temiz geri dönüştürülebilir malzeme elde edilir; yemek artıkları ayrıca uygun sisteme verilebilir.",
     "options": [
-      "Her atık aynı malzemeye dönüşür; ayırmaya gerek kalmaz.",
-      "Cam ve kâğıt yemekle karışınca geri kazanım kolaylaşır.",
-      "Atıklar ayrı toplanınca toplam madde miktarı mutlaka yok olur.",
-      "Geri dönüştürülebilir atıkların kirlenmesi azalır; organik atık uygun sisteme yönlendirilebilir."
+      "2 kg daha az temiz malzeme elde edilir; organik atık da azalır.",
+      "Toplam atık 2 kg artar; organik atık miktarı sıfırlanır.",
+      "Temiz malzeme miktarı değişmez; ayırma yalnız kutu sayısını artırır.",
+      "2 kg daha fazla temiz geri dönüştürülebilir malzeme elde edilir; yemek artıkları ayrıca uygun sisteme verilebilir."
     ],
-    "explain": "Ayrı toplama malzeme kalitesi ve uygun işleme açısından önemlidir.",
+    "explain": "İlk durumda 7, ikinci durumda 9 kg temiz malzeme kalır; toplam atık miktarı değişmeden temiz miktar 2 kg artar.",
     "hint": "Deneydeki değişkenleri, kanıtları ve çıkarımları ayrı ayrı incele.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme"
+    "difficultyBasis": "Birden fazla gözlem, kontrol değişkeni veya bilimsel ilişkiyi birlikte değerlendirme",
+    "qualitativeReview": "2026-12-10: revised scientific assumptions, stem, distractors or explanation"
   },
   {
     "id": "PED-V6670-FEN-20-H5",
