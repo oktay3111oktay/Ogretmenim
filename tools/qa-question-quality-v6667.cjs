@@ -426,3 +426,5 @@ const assert=require('node:assert/strict');
 // Revalidate all sessions with the expanded 549-item bank, including all 30 religion and biography topics.
 
 // Recheck all 464 sessions with 1,032 curriculum practice items, including the expanded mathematics bank.
+
+// Check that generated core extra selections prefer a fresh, graded set without replacing explicit source tests.
