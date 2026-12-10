@@ -4,15 +4,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-0-H1",
     "c": "Sosyal Bilgiler",
     "t": 0,
-    "prompt": "Ece sınıf temsilcisidir, okul korosunda üyedir, evde ise kardeşine bakar. Koro provasıyla kardeşinin doktor randevusu çakışıyor. Her iki gruptaki sorumluluklarını gözeten çözüm hangisidir?",
-    "answer": "Koro sorumlusuna önceden haber verip prova için telafi zamanı belirlemek ve randevuya eşlik etmek",
+    "prompt": "Ece'nin koro provası 15.00–16.00, kardeşinin doktor randevusu 15.30'dadır. Ece 15.15'te evden ayrılmalıdır. Koro sorumlusu, 15.00'te görevli öğrencilerin kısa bir hazırlık yapmasına ve kaçırılan provanın ertesi gün telafisine izin vermektedir. Hangi plan iki sorumluluğu da karşılar?",
+    "answer": "15.00'te hazırlığa katılıp sorumluya haber vererek 15.15'te ayrılmak ve ertesi gün provayı telafi etmek",
     "options": [
-      "Koro sorumlusuna önceden haber verip prova için telafi zamanı belirlemek ve randevuya eşlik etmek",
-      "Koro provasına haber vermeden gitmemek",
-      "Kardeşinin randevusunu tek başına iptal etmek",
-      "Sınıf temsilciliğinden ayrılmak"
+      "15.00'te hazırlığa katılıp sorumluya haber vererek 15.15'te ayrılmak ve ertesi gün provayı telafi etmek",
+      "15.00'te hazırlığa katılıp 15.30'da ayrılmak ve ertesi gün provayı telafi etmek",
+      "Randevuya zamanında gitmek ve koro sorumlusuna ertesi gün haber vermek",
+      "Provanın tamamına katılıp randevuyu 16.00'dan sonra gerçekleştirmeye çalışmak"
     ],
-    "explain": "Roller farklı sorumluluklar getirir; haberleşme ve telafi iki sorumluluğun da gözetilmesini sağlar.",
+    "explain": "İlk seçenek hazırlık, önceden iletişim, randevuya zamanında ulaşma ve telafi koşullarını birlikte sağlar.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20,7 +20,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Gruplar ve Rollerimiz"
+    "topicTitle": "Gruplar ve Rollerimiz",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-0-M1",
@@ -47,15 +48,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-1-H1",
     "c": "Sosyal Bilgiler",
     "t": 1,
-    "prompt": "Kültür şenliğinde üç grubun da kendi geleneklerini tanıtması, bütün öğrencilerin etkinliklere katılabilmesi ve bütçenin aşılmaması isteniyor. Hangi plan üç koşulu birlikte karşılar?",
-    "answer": "Ortak bir alan ve süre paylaşımı yapıp her gruba kendi etkinliğini hazırlama olanağı vermek",
+    "prompt": "Bir kültür şenliğinde üç grubun her birine en az 15 dakika tanıtım süresi ayrılmalıdır. Ortak salon 60 dakika kullanılabilir ve ücretsizdir. Salon dışında her grubun ayrı alan kiralaması 200 TL, toplam bütçe 400 TL'dir. Bütün öğrenciler üç tanıtımı da izlemek istiyor. Hangi plan tüm koşulları karşılar?",
+    "answer": "Ortak salonda gruplara sırasıyla 20, 20 ve 20 dakika vermek",
     "options": [
-      "En kalabalık grubun bütün alanı kullanması",
-      "Ortak bir alan ve süre paylaşımı yapıp her gruba kendi etkinliğini hazırlama olanağı vermek",
-      "Her grup için ayrı salon kiralayıp bütçeyi artırmak",
-      "Grupların yalnız kendi üyelerine gösteri yapması"
+      "Ortak salonda gruplara sırasıyla 30, 20 ve 10 dakika vermek",
+      "Ortak salonda gruplara sırasıyla 20, 20 ve 20 dakika vermek",
+      "Üç ayrı alan kiralayıp tanıtımları farklı saatlerde yapmak",
+      "Ortak salonda iki gruba 30'ar dakika verip üçüncü gruba ayrı alan kiralamak ve eş zamanlı tanıtım yapmak"
     ],
-    "explain": "Ortak kaynakların paylaşılması hem farklılıkları korur hem katılım ve bütçe koşullarını sağlar.",
+    "explain": "20'şer dakika toplam 60 dakikadır; her grup en az 15 dakika alır, bütçe aşılmaz ve tanıtımlar çakışmaz.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -63,7 +64,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Kültürel Zenginliklerin Birlikte Yaşamaya Katkısı"
+    "topicTitle": "Kültürel Zenginliklerin Birlikte Yaşamaya Katkısı",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-1-M1",
@@ -262,15 +264,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-6-H1",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Türkiye'nin kara komşularını gösteren bir tabloda batıda Yunanistan ve Bulgaristan, doğuda Gürcistan, Ermenistan, İran ve Nahçıvan üzerinden Azerbaycan, güneyde Suriye ve Irak yazıyor. Bir öğrenci yalnız doğu ve güney gruplarını sayıp toplam komşu sayısını bulduğunu söylüyor. Hatası ve doğru toplam nedir?",
-    "answer": "Batıdaki iki komşuyu saymamıştır; toplam 8",
+    "prompt": "Bir öğrenci Türkiye'nin kara komşularını bölgelere ayırıyor: batıda Bulgaristan ve Yunanistan; doğu grubunda Gürcistan, Ermenistan, İran, Nahçıvan ve Azerbaycan; güneyde Irak ve Suriye. Nahçıvan'ın Azerbaycan'a bağlı özerk bir cumhuriyet olduğu biliniyor. Öğrencinin listesinde hangi düzeltme yapılmalıdır?",
+    "answer": "Nahçıvan ayrı ülke olarak sayılmamalı; kara komşusu sayısı 8 olmalıdır.",
     "options": [
-      "Güneydekileri iki kez saymıştır; toplam 6",
-      "Nahçıvan ayrı devlet sayılmalıdır; toplam 9",
-      "Batıdaki iki komşuyu saymamıştır; toplam 8",
-      "İran güneyde sayılmalıdır; toplam 7"
+      "Nahçıvan ayrı ülke olarak sayılmamalı; kara komşusu sayısı 8 olmalıdır.",
+      "Nahçıvan ve Azerbaycan ayrı ülke sayılmalı; kara komşusu sayısı 9 olmalıdır.",
+      "Nahçıvan ve Azerbaycan'ın ikisi de çıkarılmalı; kara komşusu sayısı 7 olmalıdır.",
+      "Gürcistan çıkarılmalı, Nahçıvan ayrı ülke sayılmalı; kara komşusu sayısı 8 olmalıdır."
     ],
-    "explain": "4 doğu + 2 güney + 2 batı komşusu toplam 8 eder; Nahçıvan Azerbaycan'a bağlıdır.",
+    "explain": "Nahçıvan ayrı bir devlet değildir. Azerbaycan bir kez sayıldığında Türkiye'nin sekiz kara komşusu vardır.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -278,7 +280,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Ülkemize Komşu Devletler"
+    "topicTitle": "Ülkemize Komşu Devletler",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-6-M1",
@@ -305,15 +308,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-7-H1",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir tarihî yapıda duvarlar aşınmış, ziyaretçiler bilgi levhası olmadığı için yapıya yazı yazıyor. Koruma bütçesi yalnız iki önleme yetiyor. Hangisi hem fiziksel hasarı hem bilinçsiz davranışı azaltır?",
-    "answer": "Uzman onarım ve zarar vermeyen bilgilendirme levhaları",
+    "prompt": "Bir tarihî yapının taşları aşınıyor ve ziyaretçiler duvarlara yazı yazıyor. Bütçe 90 birimdir. Uzman taş onarımı 60, bilgilendirme levhası 30, ek güvenlik görevlisi 40, tanıtım broşürü 20 birimdir. Mevcut fiziksel hasarı gidermek ve duvarlara yazı yazılmaması gerektiğini yapının girişinde sürekli göstermek için hangi plan seçilmelidir?",
+    "answer": "Uzman onarım ve bilgilendirme levhası",
     "options": [
-      "Yalnız ziyaretçi sayısını artırmak ve reklam yapmak",
-      "Yapıyı yeni renge boyamak ve ücretsiz giriş sağlamak",
-      "Yalnız çevreye otopark yapmak ve gezi düzenlemek",
-      "Uzman onarım ve zarar vermeyen bilgilendirme levhaları"
+      "Uzman onarım ve tanıtım broşürü",
+      "Bilgilendirme levhası ve ek güvenlik görevlisi",
+      "Uzman onarım ve ek güvenlik görevlisi",
+      "Uzman onarım ve bilgilendirme levhası"
     ],
-    "explain": "Onarım mevcut hasarı, bilgilendirme yeni zararları azaltmaya yönelir.",
+    "explain": "Onarım mevcut hasarı giderir, giriş levhası sürekli bilgilendirme sağlar; toplam maliyet 90 birimdir.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -321,7 +324,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Ortak Kültürel Mirasımız"
+    "topicTitle": "Ortak Kültürel Mirasımız",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-7-M1",
@@ -520,15 +524,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-12-H1",
     "c": "Sosyal Bilgiler",
     "t": 12,
-    "prompt": "Kütüphanede 12 kitap var, 12 öğrencinin her biri bir kitap almak istiyor. Bir öğrenci üç kitap alıp süresinde iade etmiyor. Hangi düzenleme hem okuma hakkını hem sorumluluğu korur?",
-    "answer": "Önce herkese bir kitap verip zamanında iade kuralı uygulamak; kalan varsa ek kitap vermek",
+    "prompt": "Kütüphanede 12 kitap vardır. Pazartesi 12 öğrenci, cuma ise 6 yeni öğrenci kitap almak istiyor. İlk 12 öğrencinin kitapları perşembe günü iade etmesi mümkündür. Her öğrencinin en az bir kitaba erişmesini ve kitapların yeniden kullanılmasını hangi düzen sağlar?",
+    "answer": "Pazartesi herkese bir kitap verip perşembe iadesini takip etmek, cuma yeni öğrencilere kitap vermek",
     "options": [
-      "Önce herkese bir kitap verip zamanında iade kuralı uygulamak; kalan varsa ek kitap vermek",
-      "İlk gelenlere sınırsız kitap vermek",
-      "Tüm ödünç alma işlemlerini kaldırmak",
-      "Yalnız en başarılı öğrencilere kitap vermek"
+      "Pazartesi herkese bir kitap verip perşembe iadesini takip etmek, cuma yeni öğrencilere kitap vermek",
+      "Pazartesi ilk altı öğrenciye ikişer kitap verip perşembe iadesini takip etmek",
+      "Pazartesi herkese bir kitap verip iade tarihini sonraki pazartesi belirlemek",
+      "Pazartesi altı kitabı cuma için ayırıp kalan altısını ilk gelenlere vermek"
     ],
-    "explain": "Eşit erişim ve zamanında iade, ortak kaynağın herkesçe kullanılmasını sağlar.",
+    "explain": "İlk plan her iki öğrenci grubuna zamanında erişim sağlar ve iade sorumluluğunu korur.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -536,7 +540,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Temel Hak ve Sorumluluklarımız"
+    "topicTitle": "Temel Hak ve Sorumluluklarımız",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-12-M1",
@@ -672,21 +677,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "c": "Sosyal Bilgiler",
     "t": 15,
     "topicTitle": "Bütçemi Planlıyorum",
-    "prompt": "Elif'in 300 TL haftalık bütçesi vardır. Ulaşım için 120 TL, yemek için 100 TL ayırmıştır. 60 TL'lik kitap almak ve en az 30 TL biriktirmek istiyor. Hangi karar bütçeye uygundur?",
-    "answer": "Kitap için 50 TL veya daha düşük fiyatlı bir seçenek aramak.",
+    "prompt": "Elif'in 300 TL haftalık bütçesi vardır. Ulaşım için 120 TL, yemek için 100 TL ayırmıştır. En az 30 TL biriktirmek ve bir kitap almak istiyor. Kitap seçenekleri aşağıdadır. Hangisi birikim hedefini karşılayan en yüksek fiyatlı kitaptır?",
+    "answer": "50 TL",
     "options": [
-      "60 TL'lik kitabı alıp 30 TL biriktirdiğini kabul etmek.",
-      "Ulaşım ve yemek parasını değiştirmeden 80 TL'lik kitap almak.",
-      "Kitabı alıp kalan 20 TL'yi 30 TL olarak kaydetmek.",
-      "Kitap için 50 TL veya daha düşük fiyatlı bir seçenek aramak."
+      "60 TL",
+      "55 TL",
+      "45 TL",
+      "50 TL"
     ],
-    "explain": "Zorunlu harcamalardan sonra 80 TL kalır. 30 TL birikim için kitap bütçesi en fazla 50 TL'dir.",
+    "explain": "Zorunlu harcamalardan sonra 80 TL kalır. 30 TL birikim için en fazla 50 TL harcanabilir; 45 TL de uygundur fakat en yüksek uygun fiyat değildir.",
     "origin": "pedagogy-authored",
     "difficulty": "zor",
     "difficultyStatus": "author-reviewed-provisional",
     "answerKeyUploaded": false,
     "difficultyBasis": "Birden fazla kısıtı, kanıtı veya işlem adımını birlikte değerlendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-16-H1",
@@ -735,15 +741,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-SOS-17-H1",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Bir okul çevrim içi ödev sistemi kuruyor. 30 öğrencinin 24'ünün evinde internet var, 6'sının yok. Öğretmen hızlı geri bildirimden vazgeçmeden erişim eşitliği istiyor. Hangi plan uygundur?",
-    "answer": "Çevrim içi sistemi sürdürmek, interneti olmayanlara okulda erişim ve eşdeğer basılı seçenek sunmak",
+    "prompt": "Bir okul çevrim içi ödev sistemi kuruyor. 30 öğrencinin 24'ü evde internete erişebiliyor, 6'sı erişemiyor. Okulun bilgisayar odasında 3 bilgisayar var ve ödev için öğrenci başına 20 dakika gerekiyor. Oda 40 dakika açık kalabiliyor. Öğretmen tüm öğrencilerden aynı gün dijital ödev almak istiyor. Hangi plan koşulları karşılar?",
+    "answer": "Altı öğrenciyi üçer kişilik iki 20 dakikalık oturuma ayırmak",
     "options": [
-      "Tüm ödevleri yalnız çevrim içi yapmak",
-      "Çevrim içi sistemi sürdürmek, interneti olmayanlara okulda erişim ve eşdeğer basılı seçenek sunmak",
-      "İnternetli öğrencilerin ödevlerini kaldırmak",
-      "Sistemi kullanıp internetsiz öğrencilerin notunu düşürmek"
+      "Altı öğrenciyi tek 20 dakikalık oturuma çağırmak",
+      "Altı öğrenciyi üçer kişilik iki 20 dakikalık oturuma ayırmak",
+      "Altı öğrenciyi ikişer kişilik üç 20 dakikalık oturuma ayırmak",
+      "Üç öğrenciye 40 dakika ayırıp diğer üçünün ertesi gün teslim etmesini istemek"
     ],
-    "explain": "Teknoloji faydasını korurken erişim engelini gidermek gerekir.",
+    "explain": "Üç bilgisayarda iki oturumla 6 öğrenci 40 dakikada ödevini tamamlar.",
     "hint": "Verilen koşulları tek tek değerlendir; ardından hepsini birlikte karşılayan seçeneği bul.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -751,7 +757,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyBasis": "Birden fazla koşulu veya kanıtı birlikte değerlendirme",
     "difficultyStatus": "author-reviewed-provisional",
-    "topicTitle": "Teknolojik Gelişmelerin Toplum Hayatına Etkileri"
+    "topicTitle": "Teknolojik Gelişmelerin Toplum Hayatına Etkileri",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6668-SOS-17-M1",
@@ -25986,15 +25993,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-0-1",
     "c": "Sosyal Bilgiler",
     "t": 0,
-    "prompt": "Sınıf temsilcisi Deniz aynı zamanda satranç kulübü üyesidir. Kulüp toplantısı sınıfın sorunlarını görüşeceği saate denk geliyor. Her iki sorumluluğu gözeten ilk adım nedir?",
-    "answer": "İki grubun sorumlularıyla görüşüp görevlerin aksamasını önleyecek bir zaman veya temsil düzeni oluşturmak.",
+    "prompt": "Sınıf temsilcisi Deniz'in sınıf toplantısı 14.00–14.30, satranç kulübü toplantısı 14.15–14.45 arasındadır. Sınıf toplantısında 14.00'te sorunları sunması zorunludur; kulüpte ise 14.30'da görev dağılımına katılması gerekir. İki toplantının sorumluları önceden izin verilirse kısmi katılımı kabul ediyor. Hangi plan uygundur?",
+    "answer": "Önceden izin alıp 14.00'te sınıfta sorunları sunmak, 14.30'da kulüpte görev dağılımına katılmak",
     "options": [
-      "İki grubun sorumlularıyla görüşüp görevlerin aksamasını önleyecek bir zaman veya temsil düzeni oluşturmak.",
-      "Sınıf temsilciliğini haber vermeden bırakmak.",
-      "Kulüpteki görevleri yok saymak.",
-      "İki toplantıya da katıldığını söylemek."
+      "Önceden izin alıp 14.00'te sınıfta sorunları sunmak, 14.30'da kulüpte görev dağılımına katılmak",
+      "Önceden izin alıp 14.15'te kulübe katılmak ve 14.30'da sınıfta sorunları sunmak",
+      "Sınıf toplantısına 14.00'te katılıp kulübe 14.45'te gitmek",
+      "Kulübe 14.15'te katılıp sınıf toplantısını tamamen başka bir öğrenciye bırakmak"
     ],
-    "explain": "Roller çakıştığında iletişim ve görev planlaması gerekir.",
+    "explain": "Her iki zorunlu görevin zamanı ve önceden izin koşulu yalnız ilk planda karşılanır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26002,7 +26009,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-0-2",
@@ -26074,15 +26082,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-1-1",
     "c": "Sosyal Bilgiler",
     "t": 1,
-    "prompt": "Bir kültür etkinliğinde üç yöre tanıtılacak. İki grup kendi dansını, üçüncü grup yemeklerini sergilemek istiyor. Ortak sahne bir saat kullanılabilir. Hangi düzen hem çeşitliliği hem eşit katılımı destekler?",
-    "answer": "Süreyi şeffaf biçimde paylaştırıp yemek tanıtımı için uygun ayrı alan sağlamak.",
+    "prompt": "Bir kültür etkinliğinde iki dans grubu en az 20'şer dakika sahneye, yemek grubu en az 10 dakika tanıtıma ihtiyaç duyuyor. Sahne 60 dakika kullanılabilir. Her tanıtım arasında 5 dakika hazırlık gerekir. Bütün ziyaretçiler tüm grupları izleyebilmelidir. Hangi sahne planı uygundur?",
+    "answer": "Dans 20, dans 20, yemek 10 dakika; iki hazırlık için 10 dakika",
     "options": [
-      "Yalnız iki dans grubuna bütün süreyi vermek.",
-      "Üç grubu aynı dansı yapmaya zorlamak.",
-      "Etkinliği yalnız çoğunluğun yöresine ayırmak.",
-      "Süreyi şeffaf biçimde paylaştırıp yemek tanıtımı için uygun ayrı alan sağlamak."
+      "Dans 25, dans 25, yemek 10 dakika; hazırlıklar ayrıca yapılır",
+      "Dans 20, dans 15, yemek 15 dakika; iki hazırlık için 10 dakika",
+      "Dans 20, dans 20, yemek 10 dakika; iki hazırlık için 10 dakika",
+      "Dans 20, dans 20, yemek 20 dakika; hazırlıklar ayrıca yapılır"
     ],
-    "explain": "Eşit katılım her etkinliğin aynı biçimde yapılmasını gerektirmez.",
+    "explain": "20+20+10+5+5=60 dakika; her grubun asgari süresi karşılanır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26090,7 +26098,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-1-2",
@@ -26162,15 +26171,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-2-1",
     "c": "Sosyal Bilgiler",
     "t": 2,
-    "prompt": "Afet sonrasında bir ailenin içme suyuna, diğerinin barınmaya, üçüncünün ikisine de ihtiyacı var. Su ve barınma desteği ikişer aileye yetiyor. Hangi dağıtım en uygun?",
-    "answer": "Her desteği o desteğe ihtiyaç duyan iki aileye vermek.",
+    "prompt": "Afet sonrasında A ailesi 2 su paketi, B ailesi 1 barınma seti, C ailesi 1 su paketi ve 1 barınma seti istiyor. Eldeki 3 su paketi ve 2 barınma setiyle tüm ihtiyaçları hangi dağıtım karşılar?",
+    "answer": "A'ya 2 su, B'ye 1 barınma, C'ye 1 su ve 1 barınma",
     "options": [
-      "Herkese yalnız su vermek.",
-      "İki desteği ihtiyaçtan bağımsız rastgele dağıtmak.",
-      "Her desteği o desteğe ihtiyaç duyan iki aileye vermek.",
-      "Tüm desteği ilk aileye vermek."
+      "A'ya 1 su, B'ye 1 su ve 1 barınma, C'ye 1 su ve 1 barınma",
+      "A'ya 2 su ve 1 barınma, B'ye 1 barınma, C'ye 1 su",
+      "A'ya 2 su, B'ye 1 barınma, C'ye 1 su ve 1 barınma",
+      "A'ya 1 su, B'ye 1 barınma, C'ye 2 su ve 1 barınma"
     ],
-    "explain": "İhtiyaca göre planlanan dağıtım kaynakları etkili kullanır.",
+    "explain": "A'nın iki su paketi, B'nin bir barınma seti ve C'nin her iki ihtiyacı karşılanır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -26178,7 +26187,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-2-2",
