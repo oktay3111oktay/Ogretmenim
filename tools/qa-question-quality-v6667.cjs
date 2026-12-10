@@ -80,7 +80,7 @@ const assert=require('node:assert/strict');
    if(scenario==='mixed-gtt'){
     state.done={'Matematik|0':'2026-12-10T00:00:00Z','Fen Bilimleri|0':'2026-12-10T00:00:00Z'};
     globalGTTScreen();
-    if(typeof gttSetAllV644==='function'&&typeof gttSetTopicV644==='function'){gttSetAllV644(false);gttSetTopicV644('Matematik',0,true);gttSetTopicV644('Fen Bilimleri',0,true);}
+    if(typeof gttSetAllV644==='function'&&typeof gttSetTopicV644==='function'){gttSetAllV644(false);gttSetTopicV644('Matematik|0',true);gttSetTopicV644('Fen Bilimleri|0',true);}
     else {window.__teacherGTTSelection={'Matematik|0':true,'Fen Bilimleri|0':true};}
     startGlobalGTTSelected();
    }
