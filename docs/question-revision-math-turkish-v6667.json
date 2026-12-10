@@ -16,8 +16,10 @@
       ],
       "explain": "Cetvel uzunluğu, gönye dik açıyı belirler.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-1-01",
@@ -34,8 +36,10 @@
       ],
       "explain": "A ve B her üç geometrik nesne üzerinde bulunur.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-2-01",
@@ -52,8 +56,10 @@
       ],
       "explain": "Geniş açı 90° ile 180° arasındadır; doğru ölçek 140° verir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-3-01",
@@ -70,8 +76,10 @@
       ],
       "explain": "Ters açı 65°, komşu açı 115°; toplam 180°.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-4-01",
@@ -88,8 +96,10 @@
       ],
       "explain": "Çokgen kapalı, doğru parçalarından oluşan bir şekildir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-MAT-5-01",
@@ -106,8 +116,10 @@
       ],
       "explain": "180 − 40 = 140; 140 ÷ 2 = 70.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-6-01",
@@ -124,8 +136,10 @@
       ],
       "explain": "Üç kenarın da uzunluğu 5 cm'dir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-7-01",
@@ -142,8 +156,10 @@
       ],
       "explain": "Yüz binler 0, yüzler 2; yer değiştirince 4 273 005 olur.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-8-01",
@@ -160,8 +176,10 @@
       ],
       "explain": "130 kişi için 4 otobüs 128 kişilik olduğundan 5 gerekir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-9-01",
@@ -178,8 +196,10 @@
       ],
       "explain": "Kenarların toplamı 14 olmalı; 7 ve 7 eşit olduğundan koşulu sağlamaz.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-10-01",
@@ -196,8 +216,10 @@
       ],
       "explain": "48 − 6 = 42.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-11-01",
@@ -214,8 +236,10 @@
       ],
       "explain": "Çevreler 20 ve 22 cm'dir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-12-01",
@@ -232,8 +256,10 @@
       ],
       "explain": "Çevre 40 m; iki sıra için (40 − 3) × 2 = 74.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "zor",
+      "difficultyBasis": "Birden fazla kısıtı, kanıtı veya işlem adımını birlikte değerlendirme"
     },
     {
       "id": "QA-V6667-MAT-13-01",
@@ -250,8 +276,10 @@
       ],
       "explain": "1/4 = %25; 100 − 40 − 25 = 35.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "zor",
+      "difficultyBasis": "Birden fazla kısıtı, kanıtı veya işlem adımını birlikte değerlendirme"
     },
     {
       "id": "QA-V6667-MAT-14-01",
@@ -268,8 +296,10 @@
       ],
       "explain": "Paydalar 24 yapılır: 18/24, 15/24, 16/24.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "zor",
+      "difficultyBasis": "Birden fazla kısıtı, kanıtı veya işlem adımını birlikte değerlendirme"
     },
     {
       "id": "QA-V6667-MAT-15-01",
@@ -286,8 +316,10 @@
       ],
       "explain": "Futbol ve basketbol toplamı 8 + 4 = 12.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-MAT-16-01",
@@ -304,8 +336,10 @@
       ],
       "explain": "Farklı gruplardan tarafsız örneklem yanlılığı azaltır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-17-01",
@@ -322,8 +356,10 @@
       ],
       "explain": "Ortak çarpan 8 dışarı alınabilir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-18-01",
@@ -340,8 +376,10 @@
       ],
       "explain": "Önce parantez 6; bölme ve çarpma soldan sağa: 24 ÷ 6 × 3 = 12.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-19-01",
@@ -358,8 +396,10 @@
       ],
       "explain": "Her adımda 3 artar; 4 + 7 × 3 = 25.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-20-01",
@@ -376,8 +416,10 @@
       ],
       "explain": "Ters işlem: 30 ÷ 3 − 4 = 6.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-MAT-21-01",
@@ -394,8 +436,10 @@
       ],
       "explain": "Torbada yeşil top bulunmaz.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-MAT-22-01",
@@ -412,8 +456,10 @@
       ],
       "explain": "A'da 2/4, B'de 3/12; A'da daha fazla.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "zor",
+      "difficultyBasis": "Birden fazla kısıtı, kanıtı veya işlem adımını birlikte değerlendirme"
     },
     {
       "id": "QA-V6667-TR-0-01",
@@ -430,8 +476,10 @@
       ],
       "explain": "Eş görevli sözcükler virgülle ayrılır, bildirme cümlesi noktayla biter.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-1-01",
@@ -448,8 +496,10 @@
       ],
       "explain": "Kişi ve coğrafi özel adları büyük harfle başlar.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-2-01",
@@ -466,8 +516,10 @@
       ],
       "explain": "Küçük birikimlerin zamanla büyümesi ilk atasözünün mesajıdır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-3-01",
@@ -484,8 +536,10 @@
       ],
       "explain": "Ağır ağır tekrar, tertemiz pekiştirmedir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-4-01",
@@ -502,8 +556,10 @@
       ],
       "explain": "İzledi ve çizdi eylem bildirir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-TR-5-01",
@@ -520,8 +576,10 @@
       ],
       "explain": "Bağlamda mecaz anlamda büyük üzüntü bildirilir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-TR-6-01",
@@ -538,8 +596,10 @@
       ],
       "explain": "İlk bölüm gerekçeyi, ikinci bölüm gerçekleşme koşulunu bildirir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-7-01",
@@ -556,8 +616,10 @@
       ],
       "explain": "Paragraf paylaşımın okuma alışkanlığına katkısını vurgular.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-8-01",
@@ -574,8 +636,10 @@
       ],
       "explain": "Efe çarşamba; Ada önce olduğundan pazartesi, Can salı.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-9-01",
@@ -592,8 +656,10 @@
       ],
       "explain": "Zaman içinde gerçekleşen olaylar aktarılır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-TR-10-01",
@@ -610,8 +676,10 @@
       ],
       "explain": "Küçük çocuğu, yeni kitabı niteler.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-11-01",
@@ -628,8 +696,10 @@
       ],
       "explain": "Bağlaç olan de ve ki ayrı yazılır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-12-01",
@@ -646,8 +716,10 @@
       ],
       "explain": "Aktarılan soru öncesinde iki nokta, soru sonunda soru işareti kullanılır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-13-01",
@@ -664,8 +736,10 @@
       ],
       "explain": "Reklam iddiası kanıt ve kaynak açısından değerlendirilir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-14-01",
@@ -682,8 +756,10 @@
       ],
       "explain": "Ortak kurallar ve sıra, adil katılımı destekler.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-15-01",
@@ -700,8 +776,10 @@
       ],
       "explain": "Tarihsel bilgi kaynak karşılaştırmasıyla doğrulanır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-16-01",
@@ -718,8 +796,10 @@
       ],
       "explain": "İnsanlar farklı duyguları birlikte yaşayabilir ve saygılı davranabilir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-17-01",
@@ -736,8 +816,10 @@
       ],
       "explain": "Anlatım yoluyla kültürel hafıza aktarılır.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "kolay",
+      "difficultyBasis": "Temel bilgiyi tanıma veya tek adımlı işlem"
     },
     {
       "id": "QA-V6667-TR-18-01",
@@ -754,8 +836,10 @@
       ],
       "explain": "Karşılıklı ihtiyaçların dinlenmesi ortak çözümü sağlar.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     },
     {
       "id": "QA-V6667-TR-19-01",
@@ -772,8 +856,10 @@
       ],
       "explain": "Sağlıklı yaşam birden fazla alışkanlığın birlikte değerlendirilmesini gerektirir.",
       "origin": "qa-original-draft",
-      "difficultyStatus": "provisional-content-review",
-      "sourcePageVerified": false
+      "difficultyStatus": "content-reviewed-provisional",
+      "sourcePageVerified": false,
+      "difficulty": "orta",
+      "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme"
     }
   ]
 }
