@@ -200,6 +200,35 @@ const assert=require('node:assert/strict');
    await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
    result.afterReload=await p.evaluate(({id,keys})=>{const saved=window.__DURU_PERF_V6657__.data().filter(x=>x.id===id);return {records:saved.length,complete:!!saved[0]?.completedAt,net:saved[0]?.net,points:state.points,passed:keys.every(k=>!!state.generalPassed[k])};},{id:result.result.id,keys:result.keys});
   }
+  if(scenario==='gds-finish'&&result.result?.id){
+   result.analysis=await p.evaluate(({id})=>{
+    const perf=window.__DURU_PERF_V6657__,original=perf.data().find(x=>x.id===id);
+    if(!original)throw Error('missing persisted GDS record');
+    const old=JSON.parse(JSON.stringify(original)),past=new Date();past.setDate(past.getDate()-2);
+    old.id='qa-past-gds';old.finalizedAt=past.toISOString();old.completedAt=past.toISOString();
+    state.performanceV6657[old.id]=old;persist();
+    const visible=e=>!!e&&!e.closest('[hidden]')&&getComputedStyle(e).display!=='none';
+    const metric=name=>[...document.querySelectorAll('.pf-metric')].find(e=>e.querySelector('small')?.textContent===name)?.querySelector('strong')?.textContent||'';
+    const testIds=()=>[...document.querySelectorAll('button[data-id]')].filter(visible).map(e=>e.dataset.id);
+    window.openPerformanceV6657('30');
+    const tabs=[...document.querySelectorAll('.analysis-menu-v6663 [role=tab]')].map(e=>e.textContent);
+    const allCount=metric('Soru / doğru / yanlış');
+    window.perfFilterV6657('course','Matematik');
+    const filteredCount=metric('Soru / doğru / yanlış'),expected=2*original.questions.filter(q=>q.c==='Matematik').length;
+    window.perfFilterV6657('course','');
+    window.analysisTabV6663('progress');
+    const progress=visible(document.querySelector('#analysis-progress-v6663'));
+    window.analysisTabV6663('tests');
+    const allIds=testIds();document.querySelector('button[data-id="'+id+'"]')?.click();
+    const detailCount=document.querySelectorAll('.pf-panel details').length;
+    window.backFromPerformanceDetailV6665();const returned=testIds().includes(id);
+    window.openPerformanceV6657('today',true);
+    const dailyCount=metric('Soru / doğru / yanlış'),dailyIds=testIds(),dailyHeading=document.querySelector('.pf-panel h1')?.textContent;
+    const dailyBack=!!document.querySelector('#daily-perf-back-v6665');
+    document.querySelector('#daily-perf-back-v6665')?.click();
+    return {tabs,allCount,filteredCount,expected,progress,allIds,detailCount,returned,dailyCount,dailyIds,dailyHeading,dailyBack,homeAfter:!!document.querySelector('.teacher-gtt-card')};
+   },{id:result.result.id});
+  }
   delete result.options;delete result.ids;followup.push(result);
   }catch(e){followup.push({scenario,error:String(e)});}finally{await ctx.close();}
  }
@@ -231,6 +260,8 @@ const assert=require('node:assert/strict');
  assert.ok(wg.scoped&&wg.first.saved&&wg.second.saved&&wg.first.storedWrongOnly&&wg.second.storedWrongOnly&&wg.first.storedKind==='repeat'&&wg.second.storedKind==='repeat'&&wg.firstStreak.every(x=>x===1)&&wg.resolved&&wg.otherCount===5,'wrong GTT mastery/analytics classification');
  assert.ok(gds.netCases&&gds.result.pointsDelta===gds.result.expectedPoints&&wg.first.pointsDelta===wg.first.expectedPoints&&wg.second.pointsDelta===wg.second.expectedPoints,'net score or reward point mismatch');
  assert.ok(gds.afterReload?.records===1&&gds.afterReload.complete&&gds.afterReload.net===gds.result.net&&gds.afterReload.points===gds.pointsAfter&&gds.afterReload.passed,'GDS persistence or duplicate reward after reload');
+ const panel=gds.analysis;
+ assert.ok(panel?.tabs.length===6&&panel.progress&&panel.allCount==='20 / 18 / 2'&&panel.filteredCount.split(' / ')[0]===String(panel.expected)&&panel.allIds.includes(gds.result.id)&&panel.allIds.includes('qa-past-gds')&&panel.detailCount===10&&panel.returned&&panel.dailyCount==='10 / 9 / 1'&&panel.dailyIds.includes(gds.result.id)&&!panel.dailyIds.includes('qa-past-gds')&&panel.dailyHeading.includes('Günlük Performans')&&panel.dailyBack&&panel.homeAfter,'analysis panel filters or navigation');
  assert.ok(dg.pool===5&&dg.sourceExact&&dg.today&&dg.scoped&&dg.noYesterday,'daily GTT date and course scope');
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
  const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
