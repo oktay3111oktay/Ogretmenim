@@ -42,7 +42,7 @@
     const store=ensureState(false),attemptKey=c+'|'+t+'|'+kind,attempt=int(store.attempts[attemptKey]);
     const offset=(attempt*20+(kind==='extra'?10:0))%bank(c,t).length;
     store.attempts[attemptKey]=attempt+1;store.updatedAt=new Date().toISOString();persist();
-    startSession(Array.from({length:10},(_,index)=>build(c,t,offset+index)),kind,[key(c,t)]);
+    const initial=Array.from({length:10},(_,index)=>build(c,t,offset+index)),ped=window.__DURU_PEDAGOGY_V6668__; startSession(ped?ped.select(c,t,kind,initial,bank(c,t)):initial,kind,[key(c,t)]);
   };
 
   const priorHint=window.helpfulHint;
