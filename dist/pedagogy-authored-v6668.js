@@ -1792,21 +1792,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "c": "Matematik",
     "topicId": "MAT.5.3.3",
     "topicTitle": "Açıları ölçme",
-    "prompt": "Bir açıölçerde aynı kolun hizasında 40° ve 140° yazmaktadır. Açının başlangıç kolu sağdaki 0° çizgisindedir ve açı geniştir. Ölçüsü kaçtır?",
-    "answer": "140°",
+    "prompt": "Açıölçerde başlangıç kolu sağdaki 0° çizgisindedir. Diğer kol soldaki 40° ve sağdaki 140° ölçek çizgisine denk gelir. Öğrenci açının 40° olduğunu söylüyor. Hangi açıklama doğru?",
+    "answer": "140°; başlangıç kolunun 0° olduğu ölçek izlenir.",
     "options": [
-      "40°",
-      "90°",
-      "140°",
-      "180°"
+      "40°; her zaman küçük sayı okunur.",
+      "90°; iki ölçünün ortalaması alınır.",
+      "140°; başlangıç kolunun 0° olduğu ölçek izlenir.",
+      "180°; iki ölçek değeri toplanır."
     ],
-    "explain": "Geniş açı 90° ile 180° arasındadır; doğru ölçek 140° verir.",
+    "explain": "Sağdaki 0° ile başlayan ölçek 140° gösterir; karşı ölçeğin 40° değeri yanlış başlangıçtan okunmuştur.",
     "origin": "pedagogy-authored",
     "difficultyStatus": "author-reviewed-provisional",
     "sourcePageVerified": false,
     "difficulty": "orta",
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-3-01",
@@ -2149,7 +2150,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "c": "Matematik",
     "topicId": "MAT.5.2.3",
     "topicTitle": "Sayı ve şekil örüntüleri",
-    "prompt": "Bir örüntünün ilk üç adımında 4, 7, 10 çubuk var. Sekizinci adım için kaç çubuk gerekir?",
+    "prompt": "Bir örüntünün ilk üç adımında 4, 7 ve 10 çubuk vardır. Her yeni adımda aynı sayıda çubuk eklenmektedir. Sekizinci adım için kaç çubuk gerekir?",
     "answer": "25",
     "options": [
       "24",
@@ -2157,13 +2158,14 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "22",
       "25"
     ],
-    "explain": "Her adımda 3 artar; 4 + 7 × 3 = 25.",
+    "explain": "Artış 3'tür; ilk adımdan sekizinciye 7 artış vardır. 4 + 7 × 3 = 25.",
     "origin": "pedagogy-authored",
     "difficultyStatus": "author-reviewed-provisional",
     "sourcePageVerified": false,
     "difficulty": "orta",
     "difficultyBasis": "Bilgiyi bağlama uygulama veya iki bilgiyi ilişkilendirme",
-    "_qaGeneratedV6667": true
+    "_qaGeneratedV6667": true,
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-20-01",
@@ -6146,7 +6148,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-MAT-5-Q3",
     "c": "Matematik",
     "t": 5,
-    "prompt": "Bir ikizkenar üçgenin eşit açıları arasındaki tepe açısı 100°'dir. Tepe açısı 20° azaltılıp eşitlik korunursa yeni eşit açılardan biri kaç derece olur?",
+    "prompt": "İkizkenar üçgende eşit uzunluktaki iki kenarın birleştiği tepe açısı 100°'dir. Bu açı 20° azaltılarak yeni bir ikizkenar üçgen çiziliyor. Yeni taban açılarından biri kaç derecedir?",
     "answer": "50°",
     "options": [
       "60°",
@@ -6154,7 +6156,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "50°",
       "40°"
     ],
-    "explain": "Yeni tepe 80°, kalan 100° iki eşit açıya bölünür.",
+    "explain": "Yeni tepe açısı 80° olur. İki eşit taban açısının toplamı 180−80=100° olduğundan her biri 50°'dir.",
     "hint": "Verilenleri ve isteneni ayrı ayrı belirle; işlemleri kontrol et.",
     "difficulty": "zor",
     "skillType": "multi-step-problem",
@@ -6162,7 +6164,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı"
+    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-6-Q2",
@@ -6542,7 +6545,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-MAT-14-Q3",
     "c": "Matematik",
     "t": 14,
-    "prompt": "A parkurunun 7/10'u, B'nin %68'i, C'nin 0,72'si tamamlandı. Parkurlar eşit uzunlukta. Kalan kısmı en az olan ve ortada olan hangileridir?",
+    "prompt": "Eşit uzunluktaki A, B ve C parkurlarının sırasıyla 7/10'u, %68'i ve 0,72'si tamamlanmıştır. Kalan mesafeleri küçükten büyüğe sıraladığında ilk iki parkur hangileridir?",
     "answer": "C, A",
     "options": [
       "C, B",
@@ -6550,7 +6553,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "A, C",
       "B, A"
     ],
-    "explain": "Tamamlananlar %70, %68, %72; kalanlar %30, %32, %28.",
+    "explain": "Kalan oranlar A %30, B %32 ve C %28'dir. Küçükten büyüğe C, A, B sıralanır.",
     "hint": "Verilenleri ve isteneni ayrı ayrı belirle; işlemleri kontrol et.",
     "difficulty": "zor",
     "skillType": "multi-step-problem",
@@ -6558,7 +6561,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı"
+    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-15-Q2",
@@ -6762,7 +6766,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-MAT-19-Q3",
     "c": "Matematik",
     "t": 19,
-    "prompt": "Bir çubuk örüntüsünde 1. şekil 5, 2. şekil 9, 3. şekil 13 çubukla yapılıyor. 41 çubukla yapılan şekilden bir sonraki şekil kaç çubuk ister?",
+    "prompt": "Bir çubuk örüntüsünde 1. şekil 5, 2. şekil 9, 3. şekil 13 çubukla yapılıyor. Her adımda artış sabittir. 41 çubukla yapılan şekilden bir sonraki şekil kaç çubuk ister?",
     "answer": "45",
     "options": [
       "45",
@@ -6770,7 +6774,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "49",
       "37"
     ],
-    "explain": "Artış 4; 41+4=45.",
+    "explain": "Her adımda 4 çubuk eklenir; 41+4=45.",
     "hint": "Verilenleri ve isteneni ayrı ayrı belirle; işlemleri kontrol et.",
     "difficulty": "orta",
     "skillType": "multi-step-problem",
@@ -6778,7 +6782,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı"
+    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-20-Q2",
@@ -6828,15 +6833,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-MAT-21-Q2",
     "c": "Matematik",
     "t": 21,
-    "prompt": "Bir kutuda 3 yeşil ve 3 sarı top var. İki sarı top daha ekleniyor. Yeşil çekme olasılığı hangi değişimi geçirir?",
-    "answer": "Eşit olasıdan az olasıya",
+    "prompt": "Eş büyüklükte 3 yeşil ve 3 sarı top olan kutuya 2 sarı top daha ekleniyor. Rastgele bir top çekildiğinde yeşil gelme olasılığı nasıl değişir?",
+    "answer": "Yarımdan küçük bir değere iner.",
     "options": [
-      "Eşit olasıdan kesin olaya",
-      "Az olasıdan çok olasıya",
-      "İmkânsızdan eşit olasıya",
-      "Eşit olasıdan az olasıya"
+      "Yarımdan kesin olaya dönüşür.",
+      "Yarımdan büyük bir değere çıkar.",
+      "Sıfırdan yarıma çıkar.",
+      "Yarımdan küçük bir değere iner."
     ],
-    "explain": "Başta 3/6, sonra 3/8: yarımdan küçük.",
+    "explain": "Başlangıçta yeşil toplar bütün topların yarısıdır. Sonra 8 topun yalnız 3'ü yeşildir; yeşil gelme olasılığı azalır.",
     "hint": "Verilenleri ve isteneni ayrı ayrı belirle; işlemleri kontrol et.",
     "difficulty": "orta",
     "skillType": "multi-step-problem",
@@ -6844,7 +6849,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı"
+    "difficultyBasis": "İlişkileri birlikte kullanma veya iki ve daha fazla işlem adımı",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6668-MAT-21-Q3",
@@ -12214,15 +12220,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6669-MAT-0-kolay-1",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir doğru parçasının uzunluğu hangi araçla ölçülür?",
-    "answer": "Cetvel",
+    "prompt": "Cetvelin 2 cm çizgisine A, 9 cm çizgisine B noktası yerleştirilmiştir. AB uzunluğu kaç cm'dir?",
+    "answer": "7 cm",
     "options": [
-      "Cetvel",
-      "Pergel",
-      "Gönye",
-      "Açıölçer"
+      "7 cm",
+      "9 cm",
+      "11 cm",
+      "2 cm"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Uzunluk iki cetvel okumasının farkıdır: 9−2=7 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12230,21 +12236,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-kolay-2",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çember çizmek için hangi araç uygundur?",
+    "prompt": "Bir çember çizilecek ve yarıçapı çizim boyunca değişmeyecek. Hangi araç bu işi doğrudan yapar?",
     "answer": "Pergel",
     "options": [
       "Cetvel",
-      "Silgi",
+      "Açıölçer",
       "Gönye",
       "Pergel"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Pergelin sabit açıklığı, merkezden eşit uzaklıktaki noktaları çizmeyi sağlar.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12252,21 +12259,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-kolay-3",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir açının ölçüsü hangi araçla belirlenir?",
+    "prompt": "Bir çizimde 70° olduğu düşünülen açının gerçek ölçüsü kontrol edilecek. Hangi araç kullanılmalıdır?",
     "answer": "Açıölçer",
     "options": [
-      "Makas",
+      "Pergel",
       "Cetvel",
       "Açıölçer",
-      "Pergel"
+      "Gönye"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Açıölçer açının derece cinsinden ölçüsünü belirler; cetvel uzunluk ölçer.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12274,21 +12282,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-kolay-4",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Dik açı çizmeye yarayan araç hangisidir?",
+    "prompt": "Bir doğruya 90° açı yapan ikinci doğru çizilirken hangi araç dikliği doğrudan kontrol eder?",
     "answer": "Gönye",
     "options": [
-      "Makas",
-      "Gönye",
       "Pergel",
-      "Silgi"
+      "Gönye",
+      "Cetvel",
+      "Uzunluk ölçeği"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Gönyenin dik köşesi 90° olduğundan dikliği kontrol etmek için uygundur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12296,21 +12305,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-kolay-5",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Çember çizilirken yarıçapı sabit tutan araç hangisidir?",
-    "answer": "Pergel",
+    "prompt": "Pergelin iğnesi O noktasındayken kalem ucu O'dan 3 cm uzaklıktadır. Çizim boyunca açıklık sabit tutulursa oluşan çemberin yarıçapı nedir?",
+    "answer": "3 cm",
     "options": [
-      "Pergel",
-      "Makas",
-      "Gönye",
-      "Kalemtraş"
+      "3 cm",
+      "6 cm",
+      "1,5 cm",
+      "9 cm"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Pergel açıklığı merkezden çember üzerindeki noktaya uzaklık, yani yarıçaptır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12318,7 +12328,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-kolay-6",
@@ -12332,7 +12343,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Çember",
       "Doğru parçası"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Bir doğru parçasının iki ucu belirli ve uzunluğu sonludur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12340,7 +12351,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-1-kolay-7",
@@ -12354,7 +12366,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Işın",
       "Doğru parçası"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Işın bir başlangıç noktasından tek yönde sınırsız uzanır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12362,7 +12374,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-1-kolay-8",
@@ -12376,7 +12389,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Işın",
       "Çember"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Doğru iki yönde sınırsız uzanır; belirli uç noktası yoktur.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12384,7 +12397,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-1-kolay-9",
@@ -12398,7 +12412,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Dışarıdaki noktaya",
       "Herhangi bir ışına"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Çember merkezden eşit uzaklıkta olan noktaların oluşturduğu geometrik şekildir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12406,7 +12420,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-1-kolay-10",
@@ -12420,7 +12435,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Uzunlukları sonludur",
       "Kesişmezler"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Aynı düzlemdeki farklı paralel doğrular kesişmez.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12428,7 +12443,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-16-kolay-11",
@@ -12442,7 +12458,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Örneklem",
       "Çevre"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Örneklem, araştırmada hedef gruptan seçilen katılımcılardır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12450,21 +12466,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-16-kolay-12",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Sıklık tablosundaki kategori sayısı neyi gösterir?",
-    "answer": "O kategoriye ait gözlem sayısını",
+    "prompt": "Bir sıklık tablosunda yüzme kategorisinin karşısında 7 yazıyor. Bu sayı neyi gösterir?",
+    "answer": "Yüzmeyi seçen 7 gözlemi",
     "options": [
-      "Eksenin adını",
-      "O kategoriye ait gözlem sayısını",
-      "Grafiğin rengini",
-      "Kağıdın boyutunu"
+      "Anketteki bütün kategori sayısını",
+      "Yüzmeyi seçen 7 gözlemi",
+      "Anketteki toplam soru sayısını",
+      "Yüzme kategorisinin sıra numarasını"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Bir kategorinin sıklığı, o kategoriye ait gözlem sayısıdır. Kategori sayısı ile sıklık farklı kavramlardır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12472,21 +12489,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-16-kolay-13",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Sütun grafiğinde eşit aralıkların eşit sayıları göstermesi hangi özelliktir?",
-    "answer": "Ölçek tutarlılığı",
+    "prompt": "Bir sütun grafiğinin sayı ekseninde eşit aralıklara 0, 2, 4, 6 yazılmıştır. Bir sonraki eşit aralığa hangi sayı gelmelidir?",
+    "answer": "8",
     "options": [
-      "Ölçek tutarlılığı",
-      "Renk seçimi",
-      "Başlık uzunluğu",
-      "Yazı tipi"
+      "8",
+      "7",
+      "10",
+      "12"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Her eşit aralık 2 birimdir; 6+2=8.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12494,21 +12512,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-16-kolay-14",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir sınıfın kitap tercihlerini öğrenmek için en uygun doğrudan kaynak nedir?",
-    "answer": "Sınıftaki öğrenciler",
+    "prompt": "5/A sınıfının kitap tercihleri araştırılıyor. Hangi katılımcı grubu doğrudan bu sınıfı temsil eden veri sağlar?",
+    "answer": "5/A sınıfının öğrencileri",
     "options": [
-      "Başka bir okul",
-      "Bir reklam",
-      "Bir tahmin",
-      "Sınıftaki öğrenciler"
+      "Yalnız 5/B sınıfı",
+      "Okulun öğretmenleri",
+      "Kütüphane ziyaretçileri",
+      "5/A sınıfının öğrencileri"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Araştırmanın hedef grubu 5/A öğrencileridir; doğrudan bu gruptan bilgi alınmalıdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12516,21 +12535,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-16-kolay-15",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Anketin hangi grubu temsil ettiğini değerlendirmek için ne bilinmelidir?",
-    "answer": "Katılımcıların nasıl seçildiği",
+    "prompt": "Bir okul anketinde sonuçların tüm öğrencileri temsil edip etmediği sorgulanıyor. İlk olarak hangi bilgi incelenmelidir?",
+    "answer": "Katılımcıların hangi gruplardan ve nasıl seçildiği",
     "options": [
-      "Başlığın boyutu",
-      "Grafiğin yazı tipi",
-      "Katılımcıların nasıl seçildiği",
-      "Kağıdın rengi"
+      "Anket başlığının uzunluğu",
+      "Grafiğin rengi",
+      "Katılımcıların hangi gruplardan ve nasıl seçildiği",
+      "Anket kâğıdının ölçüsü"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Katılımcı seçimi örneklemin hedef grubu temsil etmesini doğrudan etkiler.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12538,7 +12558,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-21-kolay-16",
@@ -12552,7 +12573,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "İmkânsız",
       "Az olası"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Tüm toplar mavi olduğundan çekilen topun mavi olması kesindir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12560,7 +12581,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-21-kolay-17",
@@ -12574,7 +12596,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Çok olası",
       "Eşit olası"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Standart altı yüzlü zarın üzerinde 1–6 vardır; 8 gelmesi imkânsızdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12582,7 +12604,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-21-kolay-18",
@@ -12596,7 +12619,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Eşit olası",
       "Az olası"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Eş büyüklükte 10 topun yalnız biri kırmızıdır; kırmızı çekmek az olasıdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12604,7 +12627,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-21-kolay-19",
@@ -12618,7 +12642,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Çok olası",
       "Kesin"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "10 topun 9'u kırmızıdır; kırmızı gelmesi çok olası fakat kesin değildir.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12626,7 +12650,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-21-kolay-20",
@@ -12640,7 +12665,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "Kırmızı kesin",
       "Mavi kesin"
     ],
-    "explain": "Temel tanım veya kavram uygulanır.",
+    "explain": "Her iki renkten eşit sayıda top bulunduğundan rastgele çekimde iki renk eşit olasıdır.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -12648,21 +12673,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "concept"
+    "generationFamily": "concept",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-21",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Çapı 8 cm olan çemberi çizmek için pergel açıklığı kaç cm olmalıdır?",
+    "prompt": "Pergel açıklığı 4 cm iken çizilen çemberin çapı ile açıklık 6 cm'ye çıkarıldığında çizilen çemberin çapı arasındaki fark nedir?",
     "answer": "4 cm",
     "options": [
       "4 cm",
-      "8 cm",
-      "6 cm",
+      "2 cm",
+      "10 cm",
       "12 cm"
     ],
-    "explain": "Çapın yarısı yarıçaptır.",
+    "explain": "Çaplar 8 ve 12 cm'dir; fark 12−8=4 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12670,21 +12696,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-22",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=4 cm, AC=AB ve BAC açısı 35° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 4 cm; A'da 35°; ikinci kolda 4 cm",
+    "prompt": "Bir üçgen çiziminde AB=4 cm, AC=AB ve ∠BAC=35° olmalıdır. AB çizilmiş ancak A'daki ışın yanlışlıkla 55° çizilmiştir. Hangi düzeltme AB'yi koruyarak üçgeni tamamlar?",
+    "answer": "A'daki açıyı 20° azaltıp AC'yi 4 cm çizmek",
     "options": [
-      "AB 4 cm; A'da 90°; ikinci kolda 4 cm",
-      "AB 5 cm; A'da 35°; ikinci kolda 4 cm",
-      "AB 4 cm; A'da 35°; ikinci kolda 5 cm",
-      "AB 4 cm; A'da 35°; ikinci kolda 4 cm"
+      "A'daki açıyı 20° artırıp AC'yi 4 cm çizmek",
+      "A'daki açıyı 20° azaltıp AC'yi 5 cm çizmek",
+      "A'daki açıyı 35° azaltıp AC'yi 4 cm çizmek",
+      "A'daki açıyı 20° azaltıp AC'yi 4 cm çizmek"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "55−20=35° olmalı ve AC, AB ile aynı uzunlukta yani 4 cm olmalıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12692,21 +12719,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-23",
     "c": "Matematik",
     "t": 0,
-    "prompt": "5 cm uzunlukta doğru parçası ve ucunda dik açı çizilecek. Hangi araçlar yeterlidir?",
-    "answer": "Cetvel ve gönye",
+    "prompt": "Öğrenci cetvelin 3 cm çizgisinden 8 cm çizgisine kadar AB parçasını çiziyor. Ardından A noktasında AB'ye dik bir ışın oluşturacak. Hangi değerlendirme doğrudur?",
+    "answer": "AB 5 cm'dir; diklik için gönye kullanılabilir.",
     "options": [
-      "Yalnız pergel",
-      "Silgi ve kalemtraş",
-      "Cetvel ve gönye",
-      "Pergel ve makas"
+      "AB 8 cm'dir; diklik için pergel gerekir.",
+      "AB 3 cm'dir; diklik için açıölçerin uzunluk ölçeği gerekir.",
+      "AB 5 cm'dir; diklik için gönye kullanılabilir.",
+      "AB 11 cm'dir; diklik için cetvel tek başına yeterlidir."
     ],
-    "explain": "Cetvel uzunluğu, gönye dikliği belirler.",
+    "explain": "8−3=5 cm; gönye 90° açı çizmek için kullanılabilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12714,21 +12742,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-24",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=5 cm, AC=AB ve BAC açısı 40° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 5 cm; A'da 40°; ikinci kolda 5 cm",
+    "prompt": "A merkezli 5 cm yarıçaplı bir çember çizilmiştir. B ve C çember üzerindedir. ∠BAC=40° olması için B sabitken C nasıl seçilir?",
+    "answer": "Açıölçerle A'da AB ile 40° yapan ışın çizip ışının çemberle kesiştiği noktayı C seçmek",
     "options": [
-      "AB 5 cm; A'da 40°; ikinci kolda 6 cm",
-      "AB 5 cm; A'da 40°; ikinci kolda 5 cm",
-      "AB 5 cm; A'da 90°; ikinci kolda 5 cm",
-      "AB 6 cm; A'da 40°; ikinci kolda 5 cm"
+      "A'dan B'ye çizilen ışından 40° uzaklıkta bir ışın çizip çember dışında bir nokta seçmek",
+      "Açıölçerle A'da AB ile 40° yapan ışın çizip ışının çemberle kesiştiği noktayı C seçmek",
+      "B noktasında AB ile 40° yapan ışın çizip herhangi bir C seçmek",
+      "Pergeli 6 cm açıp A merkezli yeni çemberde C seçmek"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "A'dan çıkan 40°'lik ışınla A merkezli 5 cm yarıçaplı çemberin kesişimi, hem AC=5 cm hem istenen açıyı sağlar.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12736,21 +12765,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-25",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Çapı 12 cm olan çemberi çizmek için pergel açıklığı kaç cm olmalıdır?",
-    "answer": "6 cm",
+    "prompt": "Çapı 12 cm olan çember ile yarıçapı 4 cm olan ikinci çember çizilecek. İki çizim için pergel açıklıkları arasındaki fark kaç cm'dir?",
+    "answer": "2 cm",
     "options": [
-      "6 cm",
-      "12 cm",
+      "2 cm",
+      "4 cm",
       "8 cm",
-      "18 cm"
+      "16 cm"
     ],
-    "explain": "Çapın yarısı yarıçaptır.",
+    "explain": "İlk çemberin yarıçapı 6 cm, ikincinin 4 cm'dir. Açıklık farkı 2 cm'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12758,21 +12788,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-26",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=6 cm, AC=AB ve BAC açısı 45° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 6 cm; A'da 45°; ikinci kolda 6 cm",
+    "prompt": "AB=6 cm ve ∠BAC=45° olacak bir çizimde ayrıca AC, AB'den 2 cm kısa olmalıdır. Öğrenci pergeli AB'ye göre 6 cm açmış. Hangi çizim planı bütün koşulları karşılar?",
+    "answer": "A'da 45° çizip pergel açıklığını 4 cm yapmak, C'yi bu ışında işaretlemek",
     "options": [
-      "AB 6 cm; A'da 90°; ikinci kolda 6 cm",
-      "AB 7 cm; A'da 45°; ikinci kolda 6 cm",
-      "AB 6 cm; A'da 45°; ikinci kolda 7 cm",
-      "AB 6 cm; A'da 45°; ikinci kolda 6 cm"
+      "A'da 45° çizip pergel açıklığını 2 cm yapmak",
+      "A'da 90° çizip pergel açıklığını 4 cm yapmak",
+      "A'da 45° çizip pergel açıklığını 8 cm yapmak",
+      "A'da 45° çizip pergel açıklığını 4 cm yapmak, C'yi bu ışında işaretlemek"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "AC=6−2=4 cm'dir. Açıölçerle 45° çizilir, pergel 4 cm açılarak C işaretlenir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12780,21 +12811,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-27",
     "c": "Matematik",
     "t": 0,
-    "prompt": "7 cm uzunlukta doğru parçası ve ucunda dik açı çizilecek. Hangi araçlar yeterlidir?",
-    "answer": "Cetvel ve gönye",
+    "prompt": "Cetvel ve gönye kullanarak 7 cm uzunluğunda AB parçası çiziliyor. Öğrenci AB'nin orta noktasında dik bir ışın oluşturacak. Cetvel 0'dan başlatıldıysa hangi işlem doğrudur?",
+    "answer": "3,5 cm çizgisinde gönye ile 90° çizmek",
     "options": [
-      "Yalnız pergel",
-      "Silgi ve kalemtraş",
-      "Cetvel ve gönye",
-      "Pergel ve makas"
+      "7 cm çizgisinde gönye kullanmak",
+      "2 cm çizgisinde dik ışın çizmek",
+      "3,5 cm çizgisinde gönye ile 90° çizmek",
+      "3,5 cm çizgisinde AB'ye paralel ışın çizmek"
     ],
-    "explain": "Cetvel uzunluğu, gönye dikliği belirler.",
+    "explain": "Orta nokta 7÷2=3,5 cm uzaklıktadır; gönye dik ışını belirler.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12802,21 +12834,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-28",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=7 cm, AC=AB ve BAC açısı 50° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 7 cm; A'da 50°; ikinci kolda 7 cm",
+    "prompt": "AB=7 cm çiziliyor. A'da AB ile 50° yapan ışın, B'de BA ile 60° yapan ışın çiziliyor; bu ışınlar AB'nin aynı tarafında C'de kesişiyor. C açısının ölçüsü ve onu doğrudan ölçebilecek araç hangisidir?",
+    "answer": "70°; açıölçer",
     "options": [
-      "AB 7 cm; A'da 50°; ikinci kolda 8 cm",
-      "AB 7 cm; A'da 50°; ikinci kolda 7 cm",
-      "AB 7 cm; A'da 90°; ikinci kolda 7 cm",
-      "AB 8 cm; A'da 50°; ikinci kolda 7 cm"
+      "120°; cetvel",
+      "70°; açıölçer",
+      "70°; pergel",
+      "110°; gönye"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "Üçgenin iç açıları toplamı 180°'dir. C=180−50−60=70°. Açıölçerle kontrol edilebilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12824,21 +12857,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-29",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Çapı 16 cm olan çemberi çizmek için pergel açıklığı kaç cm olmalıdır?",
-    "answer": "8 cm",
+    "prompt": "Bir öğrenci 16 cm çaplı çember çizerken pergel açıklığını yanlışlıkla 10 cm yapmış. Oluşan çemberin çapı hedeflenenden kaç cm fazladır?",
+    "answer": "4 cm",
     "options": [
-      "8 cm",
-      "16 cm",
-      "10 cm",
-      "24 cm"
+      "4 cm",
+      "2 cm",
+      "6 cm",
+      "10 cm"
     ],
-    "explain": "Çapın yarısı yarıçaptır.",
+    "explain": "10 cm açıklık 20 cm çap verir; fark 20−16=4 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12846,21 +12880,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-30",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=8 cm, AC=AB ve BAC açısı 55° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 8 cm; A'da 55°; ikinci kolda 8 cm",
+    "prompt": "Bir doğru parçası 8 cm uzunluğunda AB'dir. P noktası AB'nin üzerinde ve AP=PB olacak. P merkezli, A ve B'den geçen çember çizilecek. Hangi araç ve açıklıkla çizim tamamlanır?",
+    "answer": "Cetvelle P'yi A'dan 4 cm uzakta belirleyip pergeli 4 cm açmak",
     "options": [
-      "AB 8 cm; A'da 90°; ikinci kolda 8 cm",
-      "AB 9 cm; A'da 55°; ikinci kolda 8 cm",
-      "AB 8 cm; A'da 55°; ikinci kolda 9 cm",
-      "AB 8 cm; A'da 55°; ikinci kolda 8 cm"
+      "Cetvelle P'yi 2 cm'de belirleyip pergeli 6 cm açmak",
+      "Cetvelle P'yi 4 cm'de belirleyip pergeli 8 cm açmak",
+      "P'yi B'de belirleyip pergeli 4 cm açmak",
+      "Cetvelle P'yi A'dan 4 cm uzakta belirleyip pergeli 4 cm açmak"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "Orta nokta her iki uca 4 cm uzaktır. P merkezli 4 cm yarıçaplı çember A ve B'den geçer.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12868,21 +12903,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-31",
     "c": "Matematik",
     "t": 0,
-    "prompt": "9 cm uzunlukta doğru parçası ve ucunda dik açı çizilecek. Hangi araçlar yeterlidir?",
-    "answer": "Cetvel ve gönye",
+    "prompt": "9 cm'lik AB parçasının A ucunda 90°'lik bir ışın çizilmiş. Bu ışının AB ile yaptığı açı 25° daraltılacak. Hangi araçla hangi ölçü oluşturulmalıdır?",
+    "answer": "Açıölçerle 65°",
     "options": [
-      "Yalnız pergel",
-      "Silgi ve kalemtraş",
-      "Cetvel ve gönye",
-      "Pergel ve makas"
+      "Pergelle 115°",
+      "Cetvelle 25°",
+      "Açıölçerle 65°",
+      "Gönyeyle 90°"
     ],
-    "explain": "Cetvel uzunluğu, gönye dikliği belirler.",
+    "explain": "90−25=65°; açıölçer yeni açıyı ölçüp çizmek için kullanılır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12890,21 +12926,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-32",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=9 cm, AC=AB ve BAC açısı 60° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 9 cm; A'da 60°; ikinci kolda 9 cm",
+    "prompt": "AB=9 cm doğru parçası çizilmiş. A ve B merkezli, yarıçapları 9 cm olan iki çemberin bir kesişim noktası C seçiliyor. Bu çizimde oluşan üçgen için hangi ifade doğrudur?",
+    "answer": "AB=AC=BC=9 cm, dolayısıyla üçgen eşkenardır.",
     "options": [
-      "AB 9 cm; A'da 60°; ikinci kolda 10 cm",
-      "AB 9 cm; A'da 60°; ikinci kolda 9 cm",
-      "AB 9 cm; A'da 90°; ikinci kolda 9 cm",
-      "AB 10 cm; A'da 60°; ikinci kolda 9 cm"
+      "AC=BC=4,5 cm ve üçgen ikizkenardır.",
+      "AB=AC=BC=9 cm, dolayısıyla üçgen eşkenardır.",
+      "AB=9 cm, AC=18 cm, BC=9 cm'dir.",
+      "Yalnız AB ve AC eşit olabilir; BC'nin uzunluğu bilinmez."
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "C her iki çemberin üzerinde olduğundan AC ve BC, ilgili yarıçaplara eşittir. Üç kenar da 9 cm'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12912,21 +12949,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-33",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Çapı 20 cm olan çemberi çizmek için pergel açıklığı kaç cm olmalıdır?",
-    "answer": "10 cm",
+    "prompt": "Öğrenci iki eş merkezli çember çiziyor. Büyük çemberin çapı 20 cm, küçük çemberin yarıçapı 6 cm. Büyük çemberin pergel açıklığı küçükten kaç cm fazladır?",
+    "answer": "4 cm",
     "options": [
+      "4 cm",
       "10 cm",
-      "20 cm",
-      "12 cm",
-      "30 cm"
+      "14 cm",
+      "8 cm"
     ],
-    "explain": "Çapın yarısı yarıçaptır.",
+    "explain": "Büyük yarıçap 20÷2=10 cm, fark 10−6=4 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12934,21 +12972,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-34",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=10 cm, AC=AB ve BAC açısı 65° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 10 cm; A'da 65°; ikinci kolda 10 cm",
+    "prompt": "Bir çizimde AB=10 cm, AC=7 cm ve ∠BAC=65° isteniyor. A merkezli 7 cm yarıçaplı çember yanlışlıkla B merkezli çizilmiş. Hangi düzeltme verilen üç koşulu sağlar?",
+    "answer": "A merkezli 7 cm yarıçaplı çember çizip A'da AB ile 65° yapan ışının kesişimini C seçmek",
     "options": [
-      "AB 10 cm; A'da 90°; ikinci kolda 10 cm",
-      "AB 11 cm; A'da 65°; ikinci kolda 10 cm",
-      "AB 10 cm; A'da 65°; ikinci kolda 11 cm",
-      "AB 10 cm; A'da 65°; ikinci kolda 10 cm"
+      "B merkezli çemberi koruyup A'da 65° çizmek",
+      "A merkezli 10 cm yarıçaplı çember çizip A'da 65° oluşturmak",
+      "A merkezli 7 cm yarıçaplı çember çizip B'de 65° oluşturmak",
+      "A merkezli 7 cm yarıçaplı çember çizip A'da AB ile 65° yapan ışının kesişimini C seçmek"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "AC=7 cm olması için çember A merkezli olmalı. BAC açısı A'da ölçülür.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -12956,21 +12995,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-orta-35",
     "c": "Matematik",
     "t": 0,
-    "prompt": "11 cm uzunlukta doğru parçası ve ucunda dik açı çizilecek. Hangi araçlar yeterlidir?",
-    "answer": "Cetvel ve gönye",
+    "prompt": "Bir öğrenci AB=11 cm çizmek isterken cetveli A noktasında 1 cm, B noktasında 11 cm olarak okuyor. Daha sonra B'de dik bir ışın çiziyor. Hangi düzeltme gerekir?",
+    "answer": "B'yi 12 cm çizgisine alıp yeni B noktasında gönyeyle dik ışın çizmek.",
     "options": [
-      "Yalnız pergel",
-      "Silgi ve kalemtraş",
-      "Cetvel ve gönye",
-      "Pergel ve makas"
+      "AB zaten 11 cm'dir; hiçbir düzeltme gerekmez.",
+      "B'yi 10 cm çizgisine almak; dik ışını korumak.",
+      "B'yi 12 cm çizgisine alıp yeni B noktasında gönyeyle dik ışın çizmek.",
+      "A'yı 2 cm çizgisine alıp dik ışını değiştirmemek."
     ],
-    "explain": "Cetvel uzunluğu, gönye dikliği belirler.",
+    "explain": "Başlangıç 1 cm olduğundan 11 cm uzunluk için son okuma 12 cm olmalıdır; dik ışın yeni uçtan çizilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -12978,21 +13018,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-0-zor-36",
     "c": "Matematik",
     "t": 0,
-    "prompt": "Bir çizimde AB=11 cm, AC=AB ve BAC açısı 70° olacak. Hangi plan tüm koşulları sağlar?",
-    "answer": "AB 11 cm; A'da 70°; ikinci kolda 11 cm",
+    "prompt": "AB=11 cm çizilmiştir. A'dan AB ile 70° yapan ışın çiziliyor. C bu ışın üzerinde ve AB'nin yarısı kadar A'ya uzak olacak; D aynı ışın üzerinde A'dan 9 cm uzakta olacak. C ile D arasındaki uzunluk nedir ve C'yi hangi araçla işaretleyebiliriz?",
+    "answer": "3,5 cm; 5,5 cm açık pergel",
     "options": [
-      "AB 11 cm; A'da 70°; ikinci kolda 12 cm",
-      "AB 11 cm; A'da 70°; ikinci kolda 11 cm",
-      "AB 11 cm; A'da 90°; ikinci kolda 11 cm",
-      "AB 12 cm; A'da 70°; ikinci kolda 11 cm"
+      "5,5 cm; gönye",
+      "3,5 cm; 5,5 cm açık pergel",
+      "14,5 cm; açıölçer",
+      "2 cm; 7 cm açık pergel"
     ],
-    "explain": "İki kenar eşit, açı belirtilen ölçüde olmalıdır.",
+    "explain": "AC=11÷2=5,5 cm. Aynı ışında AD=9 cm olduğundan CD=9−5,5=3,5 cm. Pergel 5,5 cm açıklıkla C'yi belirler.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13000,21 +13041,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-37",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=4 cm ve AC=12 cm. BC kaç cm?",
-    "answer": "8",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AC=12 cm, AB=4 cm. B'den C yönüne 3 cm ilerleyip D işaretleniyor. DC kaç cm'dir?",
+    "answer": "5 cm",
     "options": [
-      "8",
-      "12",
-      "4",
-      "16"
+      "5 cm",
+      "8 cm",
+      "9 cm",
+      "15 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "BC=12−4=8 cm; DC=8−3=5 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13022,21 +13064,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-38",
     "c": "Matematik",
     "t": 1,
-    "prompt": "Merkezi O ve yarıçapı 8 cm olan çemberde OP=8, OR=4, OS=10 cm. P, R, S konumları sırasıyla nedir?",
-    "answer": "Üzerinde – içinde – dışında",
+    "prompt": "O merkezli 8 cm yarıçaplı çemberde OP=8, OR=4, OS=10 cm'dir. R, O'dan dışarı doğru 4 cm; S, O'ya doğru 3 cm hareket ediyor. Son konumları sırasıyla P, R, S için nedir?",
+    "answer": "Üzerinde – üzerinde – içinde",
     "options": [
       "İçinde – üzerinde – dışında",
-      "Dışında – içinde – üzerinde",
-      "Üzerinde – dışında – içinde",
-      "Üzerinde – içinde – dışında"
+      "Üzerinde – içinde – dışında",
+      "Dışında – üzerinde – içinde",
+      "Üzerinde – üzerinde – içinde"
     ],
-    "explain": "Üç uzaklığı yarıçapla ayrı ayrı karşılaştır.",
+    "explain": "P=8, R=4+4=8, S=10−3=7 cm. İlk ikisi çember üzerinde, S içindedir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13044,21 +13087,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-39",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=5 cm ve AC=14 cm. BC kaç cm?",
-    "answer": "9",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AC=14 cm, AB=5 cm. AB ile BC arasındaki uzunluk farkı kaç cm'dir?",
+    "answer": "4 cm",
     "options": [
-      "5",
-      "18",
-      "9",
-      "14"
+      "5 cm",
+      "9 cm",
+      "4 cm",
+      "14 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "BC=14−5=9 cm; BC−AB=9−5=4 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13066,21 +13110,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-40",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C doğrusal, AB=5 cm, BC=9 cm. A'dan C'ye ve C'den A'ya yönelen iki ışının ortak kısmı nedir?",
-    "answer": "AC doğru parçası, 14 cm",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=5 cm ve BC=9 cm. B başlangıçlı C yönündeki ışın ile C başlangıçlı A yönündeki ışının ortak kısmı hangisidir?",
+    "answer": "BC doğru parçası, 9 cm",
     "options": [
       "Sonsuz doğru",
+      "BC doğru parçası, 9 cm",
       "AC doğru parçası, 14 cm",
-      "AB doğru parçası, 5 cm",
-      "BC doğru parçası, 9 cm"
+      "AB doğru parçası, 5 cm"
     ],
-    "explain": "Karşılıklı ışınların ortak kısmı başlangıç noktaları arasında kalır.",
+    "explain": "İlk ışın B'den C yönüne, ikincisi C'den B yönüne uzanır. Ortak bölüm B ile C arasında kalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13088,21 +13133,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-41",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=6 cm ve AC=16 cm. BC kaç cm?",
-    "answer": "10",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AC=16 cm. B, A'dan 6 cm uzakta; D, A'dan C yönünde 12 cm uzaktadır. D noktası BC parçası üzerinde midir ve BD kaç cm'dir?",
+    "answer": "Evet, 6 cm",
     "options": [
-      "10",
-      "16",
-      "6",
-      "20"
+      "Evet, 6 cm",
+      "Evet, 10 cm",
+      "Hayır, 4 cm",
+      "Hayır, 12 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "B'nin konumu 6, D'nin 12, C'nin 16 cm'dir; D aradadır ve BD=12−6=6 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13110,21 +13156,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-42",
     "c": "Matematik",
     "t": 1,
-    "prompt": "Merkezi O ve yarıçapı 10 cm olan çemberde OP=10, OR=6, OS=12 cm. P, R, S konumları sırasıyla nedir?",
-    "answer": "Üzerinde – içinde – dışında",
+    "prompt": "O merkezli 10 cm yarıçaplı çemberde P ve S aynı ışın üzerinde, OP=10 ve OS=12 cm'dir. R başka bir ışın üzerinde OR=6 cm'dir. P ile S'nin uzaklığı ve R'nin konumu nedir?",
+    "answer": "2 cm; içinde",
     "options": [
-      "İçinde – üzerinde – dışında",
-      "Dışında – içinde – üzerinde",
-      "Üzerinde – dışında – içinde",
-      "Üzerinde – içinde – dışında"
+      "22 cm; dışında",
+      "2 cm; üzerinde",
+      "4 cm; dışında",
+      "2 cm; içinde"
     ],
-    "explain": "Üç uzaklığı yarıçapla ayrı ayrı karşılaştır.",
+    "explain": "P ve S aynı ışında olduğundan PS=12−10=2 cm; OR=6<10 olduğundan R iç bölgededir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13132,21 +13179,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-43",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=7 cm ve AC=18 cm. BC kaç cm?",
-    "answer": "11",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AC=18 cm, AB=7 cm. B noktası C yönüne 2 cm taşınarak B' oluşturuluyor. B'C kaç cm'dir?",
+    "answer": "9 cm",
     "options": [
-      "7",
-      "22",
-      "11",
-      "18"
+      "11 cm",
+      "13 cm",
+      "9 cm",
+      "7 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "Yeni AB'=7+2=9 cm. B'C=18−9=9 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13154,21 +13202,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-44",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C doğrusal, AB=7 cm, BC=11 cm. A'dan C'ye ve C'den A'ya yönelen iki ışının ortak kısmı nedir?",
-    "answer": "AC doğru parçası, 18 cm",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AB=7, BC=11 cm. A başlangıçlı C yönündeki ışın ile B başlangıçlı A yönündeki ışının ortak bölümü ve uzunluğu nedir?",
+    "answer": "AB doğru parçası, 7 cm",
     "options": [
-      "Sonsuz doğru",
       "AC doğru parçası, 18 cm",
       "AB doğru parçası, 7 cm",
-      "BC doğru parçası, 11 cm"
+      "BC doğru parçası, 11 cm",
+      "Sonsuz doğru"
     ],
-    "explain": "Karşılıklı ışınların ortak kısmı başlangıç noktaları arasında kalır.",
+    "explain": "Işınlar A ile B arasında birbirine karşılıklı uzanır; ortak bölüm AB'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13176,21 +13225,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-45",
     "c": "Matematik",
     "t": 1,
-    "prompt": "A–B–C aynı doğru üzerinde, AB=8 cm ve AC=20 cm. BC kaç cm?",
-    "answer": "12",
+    "prompt": "A, B, C aynı doğru üzerinde bu sıradadır. AC=20 cm, AB=8 cm. M, BC'nin orta noktasıdır. AM kaç cm'dir?",
+    "answer": "14 cm",
     "options": [
-      "12",
-      "20",
-      "8",
-      "24"
+      "14 cm",
+      "6 cm",
+      "12 cm",
+      "18 cm"
     ],
-    "explain": "AC=AB+BC.",
+    "explain": "BC=20−8=12 cm; BM=6 cm. AM=8+6=14 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -13198,21 +13248,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-zor-46",
     "c": "Matematik",
     "t": 1,
-    "prompt": "Merkezi O ve yarıçapı 12 cm olan çemberde OP=12, OR=8, OS=14 cm. P, R, S konumları sırasıyla nedir?",
-    "answer": "Üzerinde – içinde – dışında",
+    "prompt": "O merkezli 12 cm yarıçaplı çemberin üzerindeki P ve Q noktaları, O'dan çıkan zıt yönlü aynı doğru üzerindedir. Ayrıca OR=8 cm'dir. PQ uzunluğu ve R'nin konumu nedir?",
+    "answer": "24 cm; içinde",
     "options": [
-      "İçinde – üzerinde – dışında",
-      "Dışında – içinde – üzerinde",
-      "Üzerinde – dışında – içinde",
-      "Üzerinde – içinde – dışında"
+      "12 cm; içinde",
+      "24 cm; üzerinde",
+      "16 cm; dışında",
+      "24 cm; içinde"
     ],
-    "explain": "Üç uzaklığı yarıçapla ayrı ayrı karşılaştır.",
+    "explain": "P ve Q çapın uçlarıdır; PQ=24 cm. R'nin merkeze uzaklığı 12 cm'den küçük olduğundan iç bölgededir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -13220,7 +13271,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematical and distractor review"
   },
   {
     "id": "PED-V6669-MAT-1-orta-47",
