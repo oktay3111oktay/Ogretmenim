@@ -185,7 +185,7 @@
     topic = Number(picked[0]?.t || 0);
     const keys = [...new Set(picked.map(question => `${question.c}|${Number(question.t)}`))];
     const sourceCourses = [...new Set(picked.map(question => question.c))];
-    startSession(picked, sourceCourses.length > 1 ? 'general' : 'repeat', keys);
+    window.__DURU_QA_WRONG_REPLAY__=true;try{startSession(picked, sourceCourses.length > 1 ? 'general' : 'repeat', keys);}finally{window.__DURU_QA_WRONG_REPLAY__=false;}
     if (!session) return false;
     session.kind = 'repeat';
     session._wrongOnlyV651 = true;
