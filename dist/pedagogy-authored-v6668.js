@@ -16046,7 +16046,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "7206",
       "2706"
     ],
-    "explain": "Basamak değerleri toplanır.",
+    "explain": "7×1000+2×100+6=7206.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16054,21 +16054,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-168",
     "c": "Matematik",
     "t": 7,
-    "prompt": "47206 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "7000",
+    "prompt": "47 206 sayısında 7'nin basamak değeri ile 2'nin basamak değeri arasındaki fark kaçtır?",
+    "answer": "6 800",
     "options": [
-      "40000",
-      "7000",
-      "7",
-      "200"
+      "7 200",
+      "6 800",
+      "700",
+      "4 800"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "7 binler basamağında 7000, 2 yüzler basamağında 200 değerindedir. Fark 6800'dür.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16076,21 +16077,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-169",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 347247. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "349217",
+    "prompt": "347 247 sayısının binler ve onlar basamaklarındaki rakamlar yer değiştiriliyor. Yeni sayı ile eski sayı arasındaki fark kaçtır?",
+    "answer": "2 970",
     "options": [
-      "349217",
-      "349277",
-      "347417",
-      "349247"
+      "2 970",
+      "3 030",
+      "29 700",
+      "3 000"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "Yeni sayı 344 277 olur. 347247−344277=2970.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16098,7 +16100,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-kolay-170",
@@ -16112,7 +16115,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "8360",
       "8306"
     ],
-    "explain": "Basamak değerleri toplanır.",
+    "explain": "8×1000+3×100+6=8306.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16120,21 +16123,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-171",
     "c": "Matematik",
     "t": 7,
-    "prompt": "48306 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "8000",
+    "prompt": "48 306 sayısında 8 rakamı on binler basamağına, 4 rakamı binler basamağına yerleştiriliyor; diğer rakamlar değişmiyor. Yeni sayı kaçtır?",
+    "answer": "84 306",
     "options": [
-      "300",
-      "40000",
-      "8000",
-      "8"
+      "48 603",
+      "80 346",
+      "84 306",
+      "83 406"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "On binler ve binler rakamları yer değiştirince 84 306 elde edilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16142,21 +16146,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-172",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 348347. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "350317",
+    "prompt": "348 347 sayısına 2 000 eklenip 30 çıkarıldığında binler bölüğü kaç olur?",
+    "answer": "350",
     "options": [
-      "350347",
-      "350317",
-      "350377",
-      "348517"
+      "348",
+      "350",
+      "317",
+      "347"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "348347+2000−30=350317. Binler bölüğü 350, birler bölüğü 317'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16164,21 +16169,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-173",
     "c": "Matematik",
     "t": 7,
-    "prompt": "49406 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "9000",
+    "prompt": "49 406 sayısının binler basamağındaki rakamın basamak değeri, yüzler basamağındaki rakamın basamak değerinin kaç fazlasıdır?",
+    "answer": "8 600",
     "options": [
-      "9000",
-      "9",
-      "400",
-      "40000"
+      "8 600",
+      "9 400",
+      "5 000",
+      "9 000"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "9000−400=8600.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16186,21 +16192,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-174",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 349447. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "351417",
+    "prompt": "349 447 sayısına en az kaç eklenirse 350 000 olur? Bu işlemde değişen en yüksek basamak hangisidir?",
+    "answer": "553; on binler",
     "options": [
-      "351477",
-      "349617",
-      "351447",
-      "351417"
+      "553; yüz binler",
+      "453; binler",
+      "1 553; on binler",
+      "553; on binler"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "350000−349447=553. On binler basamağı 4'ten 5'e değişir; yüz binler değişmez.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16208,21 +16215,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-175",
     "c": "Matematik",
     "t": 7,
-    "prompt": "50206 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "0",
+    "prompt": "50 206 sayısındaki sıfırlardan binler basamağında olanı 4 ile değiştiriliyor. Sayı kaç artar?",
+    "answer": "4 000",
     "options": [
-      "40000",
-      "1",
-      "0",
-      "200"
+      "4",
+      "40",
+      "4 000",
+      "400"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "Binler basamağında 0 yerine 4 yazılması sayıyı 4000 artırır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16230,21 +16238,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-176",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 350247. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "352217",
+    "prompt": "350 247 sayısının birler bölüğünü 047 yapmak ve binler bölüğünü değiştirmemek için hangi işlem yapılır?",
+    "answer": "200 çıkarmak",
     "options": [
-      "352247",
-      "352217",
-      "352277",
-      "350417"
+      "200 eklemek",
+      "200 çıkarmak",
+      "2 000 çıkarmak",
+      "20 çıkarmak"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "350247−200=350047; binler bölüğü 350 kalır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16252,21 +16261,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-orta-177",
     "c": "Matematik",
     "t": 7,
-    "prompt": "51306 sayısının binler basamağındaki rakamın basamak değeri kaçtır?",
-    "answer": "1000",
+    "prompt": "51 306 sayısında binler rakamı 1, yüzler rakamı 3'tür. Bu iki rakamın yerleri değiştiğinde sayı kaç artar?",
+    "answer": "1 800",
     "options": [
-      "1000",
-      "1",
-      "300",
-      "40000"
+      "1 800",
+      "2 000",
+      "2 200",
+      "200"
     ],
-    "explain": "Binler basamağındaki rakam 1000 ile çarpılır.",
+    "explain": "Yeni sayı 53 106; 53106−51306=1800.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16274,21 +16284,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-7-zor-178",
     "c": "Matematik",
     "t": 7,
-    "prompt": "Bir depo numarası 351347. Sayının binler değerini 2000 artırıp onlar değerini 30 azaltırsak yeni sayı kaç olur?",
-    "answer": "353317",
+    "prompt": "351 347 sayısına 2 000 ekleniyor ve 30 çıkarılıyor. Yeni sayı ile 353 500 arasındaki fark nedir?",
+    "answer": "183",
     "options": [
-      "353377",
-      "351517",
-      "353347",
-      "353317"
+      "153",
+      "317",
+      "187",
+      "183"
     ],
-    "explain": "2000 ekle, 30 çıkar.",
+    "explain": "Yeni sayı 353317; 353500−353317=183.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16296,13 +16307,14 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-kolay-179",
     "c": "Matematik",
     "t": 8,
-    "prompt": "4 kutuda 8 kalem var; her kutudaki kalem sayısı 8. Toplam kaç kalem vardır?",
+    "prompt": "Dört eş kutunun her birinde 8 kalem bulunuyor. Toplam kalem sayısı kaçtır?",
     "answer": "32",
     "options": [
       "28",
@@ -16310,7 +16322,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "32",
       "12"
     ],
-    "explain": "Kutu sayısı bir kutudaki sayıyla çarpılır.",
+    "explain": "4×8=32 kalem.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16318,21 +16330,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-180",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 4 kutunun her birinde 8 ürün var. 2 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "30",
+    "prompt": "Dört kutunun her birinde 8 ürün vardır. İki ürün satıldıktan sonra kalanlar 5 rafa eşit dağıtılıyor. Her rafta kaç ürün olur?",
+    "answer": "6",
     "options": [
-      "10",
-      "30",
-      "34",
-      "24"
+      "5",
+      "6",
+      "8",
+      "10"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "4×8−2=30; 30÷5=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16340,21 +16353,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-181",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 4 paket kalem alıyor; her pakette 3 kalem var. Her kalem 12 TL, toplam indirim 4 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "860",
+    "prompt": "Dört paketin her birinde üç kalem var. Kalemin tanesi 12 TL, toplam indirim 4 TL. 200 TL ödeyen öğrenci para üstüyle tanesi 15 TL olan defterlerden en çok kaç tane alabilir?",
+    "answer": "4",
     "options": [
-      "860",
-      "856",
-      "852",
-      "956"
+      "4",
+      "3",
+      "5",
+      "6"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "Kalemlerin bedeli 4×3×12−4=140 TL; 60 TL kalır, 60÷15=4 defter.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16362,7 +16376,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-kolay-182",
@@ -16376,7 +16391,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "46",
       "45"
     ],
-    "explain": "Kutu sayısı bir kutudaki sayıyla çarpılır.",
+    "explain": "5×9=45 kalem.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16384,21 +16399,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-183",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 5 kutunun her birinde 9 ürün var. 3 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "42",
+    "prompt": "Beş kutunun her birinde 9 ürün vardır. Üç ürün satıldıktan sonra kalan ürünler altışarlı paketleniyor. Kaç tam paket oluşur?",
+    "answer": "7",
     "options": [
-      "30",
-      "11",
-      "42",
-      "48"
+      "6",
+      "8",
+      "7",
+      "9"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "5×9−3=42; 42÷6=7.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16406,21 +16422,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-184",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 5 paket kalem alıyor; her pakette 3 kalem var. Her kalem 13 TL, toplam indirim 6 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "811",
+    "prompt": "Bir okul 5 paket kalem alıyor; her pakette 3 kalem var. Tanesi 13 TL olan kalemlere toplam 6 TL indirim uygulanıyor. Okulun 250 TL bütçesi varsa kalan parayla tanesi 20 TL olan kaç defter alabilir?",
+    "answer": "3",
     "options": [
-      "941",
-      "811",
-      "805",
-      "799"
+      "2",
+      "3",
+      "4",
+      "5"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "Kalem bedeli 5×3×13−6=189 TL; 61 TL kalır, 3 defter alınabilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16428,7 +16445,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-kolay-185",
@@ -16442,7 +16460,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "54",
       "61"
     ],
-    "explain": "Kutu sayısı bir kutudaki sayıyla çarpılır.",
+    "explain": "6×10=60 kalem.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16450,21 +16468,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-186",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 6 kutunun her birinde 10 ürün var. 4 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "56",
+    "prompt": "Altı kutuda eşit sayıda, her kutuda 10 ürün bulunuyor. Dört ürün satılıp ardından 14 ürün daha geliyor. Son durumda kaç ürün vardır?",
+    "answer": "70",
     "options": [
+      "56",
       "64",
-      "36",
-      "12",
-      "56"
+      "74",
+      "70"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "6×10−4+14=70.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16472,21 +16491,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-187",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 6 paket kalem alıyor; her pakette 3 kalem var. Her kalem 14 TL, toplam indirim 8 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "756",
+    "prompt": "Bir sınıf için altı paket, her pakette üç adet, tanesi 14 TL olan kalem alınıyor. Toplam 8 TL indirim var. Kırtasiye 250 TL verildiğinde para üstünün yarısıyla bir dosya alınmasını öneriyor. Dosyanın bedeli kaç TL'dir?",
+    "answer": "3",
     "options": [
-      "740",
-      "924",
-      "756",
-      "748"
+      "6",
+      "8",
+      "3",
+      "12"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "18×14−8=244 TL; 250−244=6 TL, yarısı 3 TL.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16494,7 +16514,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-kolay-188",
@@ -16508,7 +16529,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "18",
       "70"
     ],
-    "explain": "Kutu sayısı bir kutudaki sayıyla çarpılır.",
+    "explain": "7×11=77 kalem.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16516,21 +16537,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-189",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 7 kutunun her birinde 11 ürün var. 2 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "75",
+    "prompt": "Yedi kutunun her birinde 11 ürün var. İki ürün satılıyor. Kalanlar 12 ürünlük kutulara konursa kaç tam kutu ve kaç artan ürün olur?",
+    "answer": "6 kutu, 3 ürün",
     "options": [
-      "75",
-      "79",
-      "63",
-      "16"
+      "6 kutu, 3 ürün",
+      "7 kutu, 3 ürün",
+      "6 kutu, 5 ürün",
+      "5 kutu, 15 ürün"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "7×11−2=75; 75=6×12+3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16538,21 +16560,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-190",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 7 paket kalem alıyor; her pakette 3 kalem var. Her kalem 15 TL, toplam indirim 4 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "689",
+    "prompt": "Bir sınıf yedi paket kalem alıyor; pakette üç kalem var. Tanesi 15 TL, toplam indirim 4 TL. Aynı kalemler başka mağazada tanesi 14 TL ve indirimsizdir. İkinci mağaza kaç TL daha ucuzdur?",
+    "answer": "17",
     "options": [
-      "685",
-      "681",
-      "899",
-      "689"
+      "21",
+      "25",
+      "4",
+      "17"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "İlk mağaza 21×15−4=311 TL; ikinci 21×14=294 TL. Fark 17 TL.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16560,7 +16583,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-kolay-191",
@@ -16574,7 +16598,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "96",
       "20"
     ],
-    "explain": "Kutu sayısı bir kutudaki sayıyla çarpılır.",
+    "explain": "8×12=96 kalem.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16582,21 +16606,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-192",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 8 kutunun her birinde 12 ürün var. 3 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "93",
+    "prompt": "Sekiz kutunun her birinde 12 ürün var. Üç ürün satıldı. Kalan ürünlerden 9 tanesi vitrine ayrılıp geri kalanı 7 rafa eşit dağıtılırsa her rafta kaç ürün olur?",
+    "answer": "12",
     "options": [
-      "17",
-      "93",
-      "99",
-      "72"
+      "13",
+      "12",
+      "14",
+      "11"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "8×12−3−9=84; 84÷7=12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16604,21 +16629,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-193",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 8 paket kalem alıyor; her pakette 3 kalem var. Her kalem 16 TL, toplam indirim 6 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "622",
+    "prompt": "Sekiz paket kalem, her pakette üç kalem, tanesi 16 TL'dir. Toplam 6 TL indirim uygulanıyor. 400 TL bütçeden kalan para ile tanesi 7 TL olan silgiler alınırsa kaç TL artar?",
+    "answer": "1",
     "options": [
-      "622",
-      "616",
-      "610",
-      "878"
+      "1",
+      "2",
+      "3",
+      "4"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "24×16−6=378 TL; kalan 22 TL ile 3 silgi alınır, 22−21=1 TL artar.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16626,21 +16652,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-194",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 9 kutunun her birinde 13 ürün var. 4 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "113",
+    "prompt": "Dokuz kutunun her birinde 13 ürün var. Dört ürün satılıyor. Mağaza stokta 150 ürün bulundurmak istiyor. Kaç ürün daha sipariş etmelidir?",
+    "answer": "37",
     "options": [
-      "121",
-      "81",
-      "18",
-      "113"
+      "33",
+      "41",
+      "46",
+      "37"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "9×13−4=113; 150−113=37.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16648,21 +16675,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-195",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 9 paket kalem alıyor; her pakette 3 kalem var. Her kalem 17 TL, toplam indirim 8 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "549",
+    "prompt": "Dokuz paket kalem, pakette üç kalem, tanesi 17 TL'dir. 8 TL indirim uygulanır. Öğretmen 500 TL bütçesinden kalan tutarla 6 TL'lik kalemtraş almak istiyor. En fazla kaç kalemtraş alabilir?",
+    "answer": "8",
     "options": [
-      "533",
-      "855",
-      "549",
-      "541"
+      "7",
+      "9",
+      "8",
+      "10"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "27×17−8=451 TL; kalan 49 TL ile en fazla 8 kalemtraş alınır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16670,21 +16698,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-196",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 10 kutunun her birinde 14 ürün var. 2 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "138",
+    "prompt": "On kutunun her birinde 14 ürün vardır. İki ürün satıldıktan sonra stokun yarısı depoya gönderiliyor. Mağazada kaç ürün kalır?",
+    "answer": "69",
     "options": [
-      "22",
-      "138",
-      "142",
-      "120"
+      "68",
+      "69",
+      "70",
+      "72"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "10×14−2=138; 138÷2=69.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16692,21 +16721,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-197",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 10 paket kalem alıyor; her pakette 3 kalem var. Her kalem 18 TL, toplam indirim 4 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "464",
+    "prompt": "On paket kalem, her pakette üç kalem, tanesi 18 TL'dir. Toplam 4 TL indirim yerine her pakete 1 TL indirim uygulansaydı ödeme kaç TL daha az olurdu?",
+    "answer": "6",
     "options": [
-      "464",
-      "460",
-      "456",
-      "824"
+      "6",
+      "4",
+      "10",
+      "14"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "İlk indirim 4 TL, ikinci indirim 10 TL'dir. Aynı ürünlerde fark 6 TL.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16714,21 +16744,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-orta-198",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir mağazada 11 kutunun her birinde 15 ürün var. 3 ürün satıldı. Kaç ürün kaldı?",
-    "answer": "162",
+    "prompt": "On bir kutunun her birinde 15 ürün var. Üç ürün satılıyor. Kalan ürünler 9 mağazaya eşit dağıtılırsa mağaza başına kaç ürün düşer?",
+    "answer": "18",
     "options": [
-      "168",
-      "132",
-      "23",
-      "162"
+      "16",
+      "17",
+      "19",
+      "18"
     ],
-    "explain": "Önce toplam, sonra satılanlar çıkarılır.",
+    "explain": "11×15−3=162; 162÷9=18.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16736,21 +16767,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-8-zor-199",
     "c": "Matematik",
     "t": 8,
-    "prompt": "Bir sınıf 11 paket kalem alıyor; her pakette 3 kalem var. Her kalem 19 TL, toplam indirim 6 TL. 1000 TL verilirse para üstü kaç TL?",
-    "answer": "379",
+    "prompt": "Bir okul 11 paket kalem alıyor; pakette 3 kalem var. Tanesi 19 TL olan kalemlerde toplam 6 TL indirim uygulanıyor. 650 TL bütçeyle aynı alışverişe tanesi 7 TL olan silgilerden en fazla kaç tane eklenebilir?",
+    "answer": "4",
     "options": [
-      "367",
-      "797",
-      "379",
-      "373"
+      "3",
+      "5",
+      "4",
+      "6"
     ],
-    "explain": "Kalem sayısı ve indirimli toplam bulunur, ödeme tutarından çıkarılır.",
+    "explain": "33×19−6=621 TL. Kalan 29 TL ile 4 silgi alınabilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16758,7 +16790,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-kolay-200",
@@ -16772,7 +16805,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "12",
       "32"
     ],
-    "explain": "Çevre 2(a+b).",
+    "explain": "2×(4+8)=24 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16780,21 +16813,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-201",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 24 cm olan dikdörtgenin kısa kenarı 4 cm. Uzun kenarı kaç cm?",
-    "answer": "8",
+    "prompt": "Çevresi 24 cm olan bir dikdörtgenin kısa kenarı 4 cm'dir. Uzun kenarı 2 cm azaltılıp kısa kenarı 2 cm artırılırsa yeni kenarlar hangileridir?",
+    "answer": "6 ve 6 cm",
     "options": [
-      "8",
-      "20",
-      "12",
-      "16"
+      "6 ve 6 cm",
+      "4 ve 6 cm",
+      "6 ve 10 cm",
+      "2 ve 10 cm"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Uzun kenar 24÷2−4=8 cm. Yeni kenarlar 6 ve 6 cm olur.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16802,21 +16836,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-202",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 24 cm olan A dikdörtgeninin kenarları 4 ve 8 cm. Aynı çevreli B'nin kısa kenarı 3 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "9 cm, 27 cm²",
+    "prompt": "A dikdörtgeninin kenarları 4 ve 8 cm'dir. Aynı çevreli B dikdörtgeninin kısa kenarı 3 cm'dir. İki dikdörtgenin alanları arasındaki fark kaç cm²'dir?",
+    "answer": "5",
     "options": [
-      "7 cm, 21 cm²",
-      "9 cm, 32 cm²",
-      "8 cm, 24 cm²",
-      "9 cm, 27 cm²"
+      "3",
+      "8",
+      "12",
+      "5"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "A'nın alanı 32. B'nin uzun kenarı 12−3=9, alanı 27. Fark 5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16824,7 +16859,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-kolay-203",
@@ -16838,7 +16874,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "28",
       "14"
     ],
-    "explain": "Çevre 2(a+b).",
+    "explain": "2×(5+9)=28 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16846,21 +16882,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-204",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 28 cm olan dikdörtgenin kısa kenarı 5 cm. Uzun kenarı kaç cm?",
-    "answer": "9",
+    "prompt": "Çevresi 28 cm olan dikdörtgenin uzun kenarı kısa kenarından 4 cm fazladır. Kısa kenar kaç cm'dir?",
+    "answer": "5",
     "options": [
-      "18",
-      "9",
-      "23",
-      "14"
+      "4",
+      "5",
+      "7",
+      "9"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Kenar toplamı 14'tür. 14−4=10, 10÷2=5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16868,21 +16905,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-205",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 28 cm olan A dikdörtgeninin kenarları 5 ve 9 cm. Aynı çevreli B'nin kısa kenarı 4 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "10 cm, 40 cm²",
+    "prompt": "Çevresi 28 cm olan A dikdörtgeninin kenarları 5 ve 9 cm'dir. Aynı çevreli B dikdörtgeninin kısa kenarı 4 cm. B'nin alanını A'nın alanına eşitlemek için B'ye kaç cm² alan eklenmelidir?",
+    "answer": "5",
     "options": [
-      "10 cm, 40 cm²",
-      "8 cm, 32 cm²",
-      "10 cm, 45 cm²",
-      "9 cm, 36 cm²"
+      "5",
+      "4",
+      "9",
+      "10"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "B'nin uzun kenarı 10, alanı 40. A'nın alanı 45; fark 5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16890,7 +16928,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-kolay-206",
@@ -16904,7 +16943,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "22",
       "32"
     ],
-    "explain": "Çevre 2(a+b).",
+    "explain": "2×(6+10)=32 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16912,21 +16951,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-207",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 32 cm olan dikdörtgenin kısa kenarı 6 cm. Uzun kenarı kaç cm?",
-    "answer": "10",
+    "prompt": "Çevresi 32 cm olan bir dikdörtgenin kısa kenarı 6 cm. Aynı çevreli bir karenin bir kenarı, dikdörtgenin kısa kenarından kaç cm uzundur?",
+    "answer": "2",
     "options": [
-      "16",
-      "20",
-      "10",
-      "26"
+      "4",
+      "6",
+      "2",
+      "8"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Karenin kenarı 32÷4=8 cm; fark 2 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -16934,21 +16974,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-208",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 32 cm olan A dikdörtgeninin kenarları 6 ve 10 cm. Aynı çevreli B'nin kısa kenarı 5 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "11 cm, 55 cm²",
+    "prompt": "A dikdörtgeni 6×10 cm'dir. Aynı çevreli B dikdörtgeninin kısa kenarı 5 cm'dir. Alanı daha büyük olan hangisidir ve fark nedir?",
+    "answer": "A; 5 cm²",
     "options": [
-      "10 cm, 50 cm²",
-      "11 cm, 55 cm²",
-      "9 cm, 45 cm²",
-      "11 cm, 60 cm²"
+      "B; 5 cm²",
+      "A; 5 cm²",
+      "A; 11 cm²",
+      "Alanlar eşit"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "A=60 cm²; B'nin kenarları 5 ve 11, alanı 55 cm². A 5 cm² daha büyük.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -16956,7 +16997,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-kolay-209",
@@ -16970,7 +17012,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "77",
       "25"
     ],
-    "explain": "Çevre 2(a+b).",
+    "explain": "2×(7+11)=36 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -16978,21 +17020,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-210",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 36 cm olan dikdörtgenin kısa kenarı 7 cm. Uzun kenarı kaç cm?",
-    "answer": "11",
+    "prompt": "Çevresi 36 cm olan bir dikdörtgenin uzun kenarı 11 cm'dir. Kısa kenarı iki katına çıkarılıp uzun kenarı korunursa yeni çevre kaç cm olur?",
+    "answer": "50",
     "options": [
-      "29",
-      "18",
-      "22",
-      "11"
+      "43",
+      "58",
+      "72",
+      "50"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Kısa kenar 18−11=7 cm, yeni kısa kenar 14 cm. Yeni çevre 2×(14+11)=50 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17000,21 +17043,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-211",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 36 cm olan A dikdörtgeninin kenarları 7 ve 11 cm. Aynı çevreli B'nin kısa kenarı 6 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "12 cm, 72 cm²",
+    "prompt": "A dikdörtgeni 7×11 cm'dir. B dikdörtgeninin çevresi A ile aynı, alanı 72 cm²'dir. B'nin kenarları hangi çifttir?",
+    "answer": "6 ve 12",
     "options": [
-      "12 cm, 77 cm²",
-      "11 cm, 66 cm²",
-      "12 cm, 72 cm²",
-      "10 cm, 60 cm²"
+      "8 ve 9",
+      "7 ve 11",
+      "6 ve 12",
+      "4 ve 18"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "Kenar toplamı 18, çarpım 72 olmalıdır; 6+12=18, 6×12=72.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17022,7 +17066,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-kolay-212",
@@ -17036,7 +17081,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "20",
       "96"
     ],
-    "explain": "Çevre 2(a+b).",
+    "explain": "2×(8+12)=40 cm.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17044,21 +17089,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-213",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 40 cm olan dikdörtgenin kısa kenarı 8 cm. Uzun kenarı kaç cm?",
-    "answer": "12",
+    "prompt": "Çevresi 40 cm olan dikdörtgenin kısa kenarı 8 cm. Uzun kenarı ile kısa kenarının farkı kaç cm'dir?",
+    "answer": "4",
     "options": [
-      "12",
-      "32",
-      "20",
-      "24"
+      "4",
+      "2",
+      "8",
+      "12"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Uzun kenar 20−8=12; fark 4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17066,21 +17112,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-214",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 40 cm olan A dikdörtgeninin kenarları 8 ve 12 cm. Aynı çevreli B'nin kısa kenarı 7 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "13 cm, 91 cm²",
+    "prompt": "Çevresi 40 cm olan A dikdörtgeni 8×12 cm'dir. Aynı çevreli B dikdörtgeni 7×13 cm'dir. Aynı çevreli bir kare de çiziliyor. Alanları küçükten büyüğe sıralayın.",
+    "answer": "B, A, kare",
     "options": [
-      "11 cm, 77 cm²",
-      "13 cm, 96 cm²",
-      "12 cm, 84 cm²",
-      "13 cm, 91 cm²"
+      "A, B, kare",
+      "kare, B, A",
+      "B, kare, A",
+      "B, A, kare"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "Alanlar B=91, A=96, kare=10×10=100 cm².",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17088,21 +17135,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-215",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 44 cm olan dikdörtgenin kısa kenarı 9 cm. Uzun kenarı kaç cm?",
-    "answer": "13",
+    "prompt": "Çevresi 44 cm olan bir dikdörtgenin kısa kenarı 9 cm'dir. Uzun kenar 3 cm kısaltılırsa ve diğer kenar korunursa yeni çevre kaç cm olur?",
+    "answer": "38",
     "options": [
-      "22",
-      "26",
-      "13",
-      "35"
+      "41",
+      "44",
+      "38",
+      "50"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Bir kenar uzunluğu 3 cm azalırsa karşı kenar da 3 cm azalır; çevre 44−6=38.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17110,21 +17158,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-216",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 44 cm olan A dikdörtgeninin kenarları 9 ve 13 cm. Aynı çevreli B'nin kısa kenarı 8 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "14 cm, 112 cm²",
+    "prompt": "Çevresi 44 cm olan A dikdörtgeni 9×13 cm'dir. Aynı çevreli B'nin kısa kenarı 8 cm. A ve B'nin toplam alanı kaç cm²'dir?",
+    "answer": "229",
     "options": [
-      "13 cm, 104 cm²",
-      "14 cm, 112 cm²",
-      "12 cm, 96 cm²",
-      "14 cm, 117 cm²"
+      "224",
+      "229",
+      "234",
+      "242"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "A=117, B=8×14=112 cm²; toplam 229.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17132,21 +17181,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-217",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 48 cm olan dikdörtgenin kısa kenarı 10 cm. Uzun kenarı kaç cm?",
-    "answer": "14",
+    "prompt": "Çevresi 48 cm olan bir dikdörtgenin kısa kenarı 10 cm'dir. Uzun kenar kısa kenardan kaç cm büyüktür?",
+    "answer": "4",
     "options": [
-      "14",
-      "38",
-      "24",
-      "28"
+      "4",
+      "2",
+      "10",
+      "14"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Uzun kenar 24−10=14 cm; fark 4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17154,21 +17204,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-218",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 48 cm olan A dikdörtgeninin kenarları 10 ve 14 cm. Aynı çevreli B'nin kısa kenarı 9 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "15 cm, 135 cm²",
+    "prompt": "A dikdörtgeni 10×14 cm, B dikdörtgeni aynı çevreli ve kısa kenarı 9 cm'dir. İki şeklin her biri 5 cm² alan kaybederse alan farkı nasıl olur?",
+    "answer": "A 5 cm² büyük kalır.",
     "options": [
-      "13 cm, 117 cm²",
-      "15 cm, 140 cm²",
-      "14 cm, 126 cm²",
-      "15 cm, 135 cm²"
+      "B 5 cm² büyük olur.",
+      "Alanlar eşit olur.",
+      "Fark 10 cm² olur.",
+      "A 5 cm² büyük kalır."
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "A=140, B=135 cm². İkisinden aynı alan çıkarılınca fark değişmez.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17176,21 +17227,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-orta-219",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 52 cm olan dikdörtgenin kısa kenarı 11 cm. Uzun kenarı kaç cm?",
-    "answer": "15",
+    "prompt": "Çevresi 52 cm olan bir dikdörtgenin kısa kenarı 11 cm'dir. Uzun kenarı ile kısa kenarının toplamı, bir uzun kenardan kaç cm fazladır?",
+    "answer": "11",
     "options": [
-      "26",
-      "30",
       "15",
-      "41"
+      "26",
+      "11",
+      "37"
     ],
-    "explain": "Çevrenin yarısından kısa kenarı çıkar.",
+    "explain": "Kenar toplamı 26 cm, uzun kenar 15 cm; fark 11 cm.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17198,21 +17250,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-9-zor-220",
     "c": "Matematik",
     "t": 9,
-    "prompt": "Çevresi 52 cm olan A dikdörtgeninin kenarları 11 ve 15 cm. Aynı çevreli B'nin kısa kenarı 10 cm. B'nin uzun kenarı ve alanı nedir?",
-    "answer": "16 cm, 160 cm²",
+    "prompt": "Çevresi 52 cm olan A dikdörtgeni 11×15 cm, B dikdörtgeni 10×16 cm'dir. Her iki şeklin alanını birim karelerle kaplamak için A'da B'ye göre kaç ek birim kare gerekir?",
+    "answer": "5",
     "options": [
-      "15 cm, 150 cm²",
-      "16 cm, 160 cm²",
-      "14 cm, 140 cm²",
-      "16 cm, 165 cm²"
+      "4",
+      "5",
+      "10",
+      "15"
     ],
-    "explain": "Kenar toplamı sabittir; yeni uzun kenar ve alan hesaplanır.",
+    "explain": "165−160=5 birim kare.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17220,7 +17273,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-kolay-221",
@@ -17234,7 +17288,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "24",
       "28"
     ],
-    "explain": "Alan sıra ve sütun sayısının çarpımıdır.",
+    "explain": "4×8=32 birim kare.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17242,21 +17296,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-222",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 4×8 birim kareden oluşuyor. Köşedeki 2×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "28",
+    "prompt": "4×8 birim karelik levhanın köşesinden 2×2'lik parça çıkarılıyor. Kalan alandan 4 kare daha çıkarılırsa başlangıç alanının kaçta kaçı kalır?",
+    "answer": "3/4",
     "options": [
-      "30",
-      "36",
-      "29",
-      "28"
+      "1/2",
+      "7/8",
+      "1/4",
+      "3/4"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "32−4−4=24 kare; 24/32=3/4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17264,21 +17319,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-223",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 8×11 birim kare. İki farklı köşeden 2×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "82",
+    "prompt": "8×11 birim karelik panonun farklı köşelerinden çakışmayan 2×2 ve 3×2 parçalar çıkarılıyor. Pano yeniden 88 birim kareye ulaşmak için kaç birim kareyle genişletilmelidir?",
+    "answer": "10",
     "options": [
-      "102",
-      "88",
-      "82",
-      "78"
+      "4",
+      "6",
+      "10",
+      "14"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "Çıkan alanlar 4 ve 6; toplam 10 birim kare eklenmelidir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17286,7 +17342,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-kolay-224",
@@ -17300,7 +17357,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "14",
       "28"
     ],
-    "explain": "Alan sıra ve sütun sayısının çarpımıdır.",
+    "explain": "5×9=45 birim kare.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17308,21 +17365,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-225",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 5×9 birim kareden oluşuyor. Köşedeki 3×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "39",
+    "prompt": "5×9 birim karelik levhadan 3×2 parça çıkarılıyor. Kalan alanı 3 eş parçaya bölmek mümkünse her parçanın alanı kaç birim karedir?",
+    "answer": "13",
     "options": [
-      "39",
-      "42",
-      "51",
-      "43"
+      "13",
+      "11",
+      "12",
+      "15"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "45−6=39; 39÷3=13.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17330,21 +17388,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-226",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 9×12 birim kare. İki farklı köşeden 3×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "100",
+    "prompt": "9×12 birim karelik panodan çakışmayan iki 3×2 parça çıkarılıyor. Ardından 4 kare ekleniyor. Son alanın 10 birim karelik kaç eş bölüme karşılık geldiğini bulun.",
+    "answer": "10",
     "options": [
-      "96",
-      "124",
-      "106",
-      "100"
+      "9",
+      "11",
+      "12",
+      "10"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "108−12+4=100; 100÷10=10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17352,7 +17411,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-kolay-227",
@@ -17366,7 +17426,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "60",
       "16"
     ],
-    "explain": "Alan sıra ve sütun sayısının çarpımıdır.",
+    "explain": "6×10=60 birim kare.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17374,21 +17434,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-228",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 6×10 birim kareden oluşuyor. Köşedeki 4×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "52",
+    "prompt": "6×10 birim karelik levhadan 4×2 parça çıkarılıyor. Kalan levha ile 7×7 birim karelik bir levha karşılaştırılıyor. Alan farkı nedir?",
+    "answer": "3",
     "options": [
-      "58",
-      "52",
-      "56",
-      "68"
+      "7",
+      "3",
+      "8",
+      "11"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "60−8=52, diğer alan 49; fark 3.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17396,21 +17457,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-229",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 10×13 birim kare. İki farklı köşeden 4×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "120",
+    "prompt": "10×13 birim karelik panodan çakışmayan 4×2 ve 3×2 parçalar çıkarılıyor. Daha sonra 4 kare ekleniyor. İlk alan ile son alanın farkı kaç birim karedir?",
+    "answer": "10",
     "options": [
-      "120",
-      "116",
-      "148",
-      "126"
+      "10",
+      "4",
+      "14",
+      "18"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "Çıkan 8+6=14, eklenen 4; net azalma 10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17418,7 +17480,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-kolay-230",
@@ -17432,7 +17495,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "70",
       "77"
     ],
-    "explain": "Alan sıra ve sütun sayısının çarpımıdır.",
+    "explain": "7×11=77 birim kare.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17440,21 +17503,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-231",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 7×11 birim kareden oluşuyor. Köşedeki 2×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "73",
+    "prompt": "7×11 birim karelik levhanın köşesinden 2×2 parça çıkarılıyor. Başka bir levha 8×9 birim karedir. Hangisi daha büyük ve fark nedir?",
+    "answer": "İlk levha; 1",
     "options": [
-      "81",
-      "74",
-      "73",
-      "75"
+      "İkinci levha; 1",
+      "İlk levha; 4",
+      "İlk levha; 1",
+      "Alanlar eşit"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "İlk alan 77−4=73; ikinci 72; fark 1.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17462,21 +17526,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-232",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir pano 11×14 birim kare. İki farklı köşeden 2×2 ve 3×2 kare çıkarıldı. Sonra 4 birim kare eklendi. Son alan kaç birim karedir?",
-    "answer": "148",
+    "prompt": "11×14 birim karelik panodan çakışmayan 2×2 ve 3×2 parçalar çıkarılıyor. Sonra 4 kare ekleniyor. 150 birim karelik hedefe ulaşmak için kaç kare daha eklenmelidir?",
+    "answer": "2",
     "options": [
-      "154",
-      "148",
-      "144",
-      "168"
+      "4",
+      "2",
+      "6",
+      "8"
     ],
-    "explain": "İki parçanın alanı çıkarılır, eklenen dört kare toplanır.",
+    "explain": "154−4−6+4=148; hedefe 2 kare eksik.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -17484,7 +17549,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-kolay-233",
@@ -17498,7 +17564,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "40",
       "88"
     ],
-    "explain": "Alan sıra ve sütun sayısının çarpımıdır.",
+    "explain": "8×12=96 birim kare.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -17506,21 +17572,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual explanation review"
   },
   {
     "id": "PED-V6669-MAT-10-orta-234",
     "c": "Matematik",
     "t": 10,
-    "prompt": "Bir levha 8×12 birim kareden oluşuyor. Köşedeki 3×2 kare çıkarılıyor. Kaç kare kalır?",
-    "answer": "90",
+    "prompt": "8×12 birim karelik levhanın köşesinden 3×2 parça çıkarılıyor. Kalan levhayı kaplamak için her biri 5 kare kaplayan kaç çıkartma gerekir?",
+    "answer": "18",
     "options": [
-      "93",
-      "102",
-      "94",
-      "90"
+      "16",
+      "17",
+      "19",
+      "18"
     ],
-    "explain": "Çıkarılan dikdörtgenin alanını başlangıç alanından çıkar.",
+    "explain": "96−6=90; 90÷5=18.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -17528,7 +17595,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-10-zor-235",
