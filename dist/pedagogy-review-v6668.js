@@ -1,7 +1,13 @@
 /* V6.66.8 — cognitive-demand review, QA branch only. */
 (function(root){
 'use strict';
-const authored=root.__DURU_PEDAGOGY_AUTHORED_V6668__||[];
+const authored=(root.__DURU_PEDAGOGY_AUTHORED_V6668__||[]).map(q=>{
+ if(Number.isInteger(q.t))return q;
+ let t=-1;
+ if(q.c==='Matematik'&&typeof MATH_MEB_OUTCOMES!=='undefined')t=MATH_MEB_OUTCOMES.findIndex(row=>row[0]===q.topicId);
+ if(q.c==='Türkçe')t=(root.__DURU_TURKISH_V6520_TEST__?.curriculum||[]).findIndex(row=>row.id===q.topicId);
+ return {...q,t};
+});
 const quality=root.__DURU_QUESTION_QUALITY_DRAFT__;
 const norm=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
 const key=q=>norm(q.prompt)+'|'+String(q.visualUrl||'');
