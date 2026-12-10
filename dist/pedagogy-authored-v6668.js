@@ -6055,7 +6055,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-MAT-4-Q2",
     "c": "Matematik",
     "t": 4,
-    "prompt": "Bir öğrenci kapalı bir altıgen çiziyor. Bir köşegenle şekli iki dörtgene ayırmak istiyor. Hangi köşeleri birleştirmesi gerekir?",
+    "prompt": "Bir öğrenci düzgün bir altıgen çiziyor. Bir köşegenle şekli iki dörtgene ayırmak istiyor. Hangi köşeleri birleştirmesi gerekir?",
     "answer": "Aralarında üç kenar bulunan iki köşeyi",
     "options": [
       "Aralarında üç kenar bulunan iki köşeyi",
@@ -6996,7 +6996,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6668-TR-7-H2",
     "c": "Türkçe",
     "t": 7,
-    "prompt": "'Dağın eteğinde küçük bir ev vardı. Haberi duyunca içime bir ateş düştü. Yarışta yeni bir rekor kırdı.' Altı çizili anlamları sırasıyla doğru değerlendiren açıklama hangisidir?",
+    "prompt": "'Dağın eteğinde küçük bir ev vardı. Haberi duyunca içime bir ateş düştü. Yarışta yeni bir rekor kırdı.' “Etek, ateş, kırmak” sözcüklerinin anlamlarını sırasıyla doğru değerlendiren açıklama hangisidir?",
     "answer": "Etek dağın alt bölümünü, ateş üzüntüyü, kırmak rekoru aşmayı anlatır.",
     "options": [
       "Etek dağın zirvesini, ateş ısınmayı, kırmak parçalamayı anlatır.",
