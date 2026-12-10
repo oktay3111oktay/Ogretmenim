@@ -428,3 +428,5 @@ const assert=require('node:assert/strict');
 // Recheck all 464 sessions with 1,032 curriculum practice items, including the expanded mathematics bank.
 
 // Check that generated core extra selections prefer a fresh, graded set without replacing explicit source tests.
+
+// Recheck all 464 sessions with 1,312 authored items after expansion of science and social studies.
