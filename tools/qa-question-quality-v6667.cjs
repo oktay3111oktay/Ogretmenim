@@ -59,7 +59,50 @@ const assert=require('node:assert/strict');
    },{c,t:row.t,kind});sessions.push(result);
   }
  }
- const report={audit,sessions,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
+ const followup=[];
+ const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance'];
+ const prototype=fs.readFileSync('tools/question-quality-draft-v6667.cjs','utf8');
+ for(const scenario of extraCases){
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  try{
+  await ctx.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;if(!localStorage.getItem('qa-seeded')){localStorage.setItem('qa-seeded','yes');localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,done:{},history:{},scores:{},mistakes:{},badges:[],collection:{},materials:{},unlockAllV651:true,migrations:{mathOfficialV67:true}}));}});
+  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(scenario+': '+e.message));p.on('dialog',d=>{dialogs.push(scenario+': '+d.message());d.dismiss().catch(()=>{});});
+  await p.goto('http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
+  await p.addScriptTag({content:prototype});
+  const result=await p.evaluate(({scenario})=>{
+   const sample=()=>Array.from({length:10},(_,i)=>({id:'qa-mixed-'+i,c:i%2?'Türkçe':'Matematik',t:0,prompt:'Deneme '+i,answer:'doğru',options:['doğru','yanlış bir','yanlış iki','yanlış üç'],origin:'qa-original-draft'}));
+   const info=()=>{let qs=session?.qs||[],counts=[0,0,0,0];for(let q of qs){let p=q.options.indexOf(q.answer);if(p>=0)counts[p]++;}return {n:qs.length,counts,kind:session?.kind||null,courseSet:[...new Set(qs.map(q=>q.c))],visible:!!document.querySelector('.answer'),options:qs.map(q=>q.options),ids:qs.map(q=>q.id),index:session?.idx,selected:typeof chosenAnswer==='undefined'?null:chosenAnswer};};
+   if(scenario==='protected-balance'){
+    const keyed={...sample()[0],id:'fixed',answer:'D',options:['A','B','C','D'],privateSource:{sourceId:'qa-fixed'}};
+    const rows=[...sample(),keyed],out=window.__DURU_QUESTION_QUALITY_DRAFT__.prepare(rows,{isGenerated:q=>q.origin==='qa-original-draft'});
+    return {scenario,generated:out.generated,protectedUnchanged:JSON.stringify(out.questions[10])===JSON.stringify(keyed)};
+   }
+   if(scenario==='mixed-gtt'){
+    state.done={'Matematik|0':'2026-12-10T00:00:00Z','Fen Bilimleri|0':'2026-12-10T00:00:00Z'};
+    globalGTTScreen();
+    if(typeof gttSetAllV644==='function'&&typeof gttSetTopicV644==='function'){gttSetAllV644(false);gttSetTopicV644('Matematik',0,true);gttSetTopicV644('Fen Bilimleri',0,true);}
+    else {window.__teacherGTTSelection={'Matematik|0':true,'Fen Bilimleri|0':true};}
+    startGlobalGTTSelected();
+   }
+   if(scenario==='wrong-gtt'){
+    state.wrongQuestionLogV651=sample().map(q=>({...q,eventId:q.id,chosen:'yanlış bir',kind:'normal',loggedAt:new Date().toISOString()}));
+    state.wrongLegacyMigratedV651=true;startWrongGttV651('');
+   }
+   if(scenario==='daily-wrong'){
+    const d=window.__DURU_DAILY_V6519_TEST__;d.ensureToday(true).active=true;for(const q of sample())d.recordAnswer(q,'yanlış bir','test');d.ensureToday(true).active=false;startDailyWrongGttV6666();
+   }
+   if(scenario==='resume'){
+    startQuiz('Sosyal Bilgiler',0,'normal');if(session?.qs?.length){choose(0);nextQuestion();choose(1);}
+   }
+   return {scenario,...info()};
+  },{scenario});
+  if(scenario==='resume'&&result.n){await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);const after=await p.evaluate(()=>({options:session?.qs?.map(q=>q.options),ids:session?.qs?.map(q=>q.id),index:session?.idx,selected:chosenAnswer}));result.resumeSame=JSON.stringify(result.options)===JSON.stringify(after.options)&&JSON.stringify(result.ids)===JSON.stringify(after.ids)&&result.index===after.index&&result.selected===after.selected;}
+  delete result.options;delete result.ids;followup.push(result);
+  }catch(e){followup.push({scenario,error:String(e)});}finally{await ctx.close();}
+ }
+ const summary=audit.bankRows.reduce((o,r)=>{const x=o[r.c]??={topics:0,normalQuestions:0,normalInvalid:0,normalDifficulty:{},extraCandidateQuestions:0,schoolQuestions:0,schoolParts:0,keyedSchoolQuestions:0,errors:0};x.topics++;if(r.error){x.errors++;return o;}x.normalQuestions+=r.normal.n;x.normalInvalid+=r.normal.invalid;for(const [k,v] of Object.entries(r.normal.difficulty))x.normalDifficulty[k]=(x.normalDifficulty[k]||0)+v;x.extraCandidateQuestions+=r.extraCandidate.n;for(const p of r.school){x.schoolQuestions+=p.n;x.schoolParts++;x.keyedSchoolQuestions+=p.keyed;}return o;},{});
+ console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
+ const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true);
