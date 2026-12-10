@@ -16,6 +16,10 @@ Commit bef4311f82c76c8522e642f643fed222ca405722: GDS ana sayfa girişi, karma de
 
 Korumalı kaynaklar ve diğer kaynak soruların köken denetimi; 27 normal/ekstra oturumun güvenli dengelenmesi; pedagojik zorluk incelemesi/özgün sorular; GTT/GDS tamamlanma ve kayıt; puan/başarı, devam, veli/analiz, ödül/rozet, bulut eşitleme, geri yüklenebilir yedek ve sentetik sıfırlama, mobil/performance ve son regresyon. Bütün koşullar doğrulanmadan üretime geçilmez ve canlı öğrenci verisi silinmez.
 
-## Sonraki test — çalışıyor
+## Puan ve kayıt kalıcılığı — doğrulandı
 
-Commit 2816b876000c0bcd994e6dc885939722c0356672, run 48508097311: GDS ve yanlış GTT gerçek puan farkları, 30 farklı sınav uzunluğu için tüm net hesapları, sayfa yenilemesinden sonra sonuç/puan/başarı kalıcılığı ve tek kayıt doğrulaması. Sonuç henüz doğrulanmadı.
+Commit 2816b876000c0bcd994e6dc885939722c0356672, run 48508097311: GDS ve yanlış GTT gerçek puan farkları, 30 farklı sınav uzunluğu için tüm net hesapları, sayfa yenilemesinden sonra sonuç/puan/başarı kalıcılığı ve tek kayıt doğrulaması. Run 48508097311 başarıyla tamamlandı: GDS +10 puan, iki yanlış GTT oturumu ayrı ayrı +5 puan, tüm net formülü senaryoları doğru, yenilemede tek sonuç kaydı, 331 puan ve başarı işareti korundu.
+
+## Analiz Merkezi — test çalışıyor
+
+Commit 38635df57eaf1b301586ad6b52dab2f9e33f667c, run 48508463701: altı sekme, ders filtresi, geçmiş ve bugünkü sınavların ayrımı, ders ilerleme görünümü, test detayı ve geri dönüş, günlük performans ekranının tarih filtresi ve ana sayfaya dönüş. Sonuç henüz doğrulanmadı. Gerçek öğrenci verisi kullanılmadı.
