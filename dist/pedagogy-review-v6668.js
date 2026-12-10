@@ -1,0 +1,72 @@
+/* V6.66.8 — cognitive-demand review, QA branch only. */
+(function(root){
+'use strict';
+const authored=root.__DURU_PEDAGOGY_AUTHORED_V6668__||[];
+const quality=root.__DURU_QUESTION_QUALITY_DRAFT__;
+const norm=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
+const key=q=>norm(q.prompt)+'|'+String(q.visualUrl||'');
+const locked=q=>!q||q.sourceId||q.din511Source||q.deepPageVerifiedV6653||q.sourceKind==='source-exact'||quality.protectedQuestion(q);
+function eligible(q){
+ if(locked(q))return false;
+ return q._qaGeneratedV6667===true||q.origin==='meb-source-adapted'||((q.origin==='source-adapted'||q.origin==='source-based-original')&&q.sourceType==='MEB'&&q.schoolSource===false)||/^T6520-[AC]-|^MEB-TR-|^TR-MEB-V6570-|^FEN-\d+-\d+-(?:normal|extra)$|^SOS-\d+-\d+-[EN]$|^v621-extra-|^MAT\.5\.\d+\.\d+\|\d+$/.test(String(q.id||''));
+}
+function classify(q){
+ if(!eligible(q))return q;
+ if(q.origin==='pedagogy-authored')return q;
+ if(q.difficultyStatus==='rule-reviewed-provisional'||q.difficultyStatus==='individual-review-required')return q;
+ const p=norm(q.prompt),s=q.skillType||q.skill||'';
+ let level=null,basis='';
+ const set=(l,b)=>{level=l;basis=b};
+ if(['Almanca','İngilizce'].includes(q.c)){
+  if(['vocabulary','listening'].includes(s))set('kolay','Tek sözcük veya ifade tanıma');
+  else if(['functional-language','sentence-building','reading','contextual-use','grammar-correction','listening-dialogue'].includes(s))set('orta','Dil bilgisini veya bağlamı uygulama; çok aşamalı analiz kanıtlanmadı');
+ }else if(['Din Kültürü','Peygamberimizin Hayatı'].includes(q.c)){
+  if(['knowledge','evidence-match'].includes(s))set('kolay','Tek bilgi veya bilgi-cevap eşleştirmesi');
+  else if(s==='misconception-correction'&&/doğru cevabı hangisidir/.test(p))set('kolay','Aynı bilginin tekrar sorulması');
+  else if(['daily-life-application','reasoning','misconception-correction','multi-statement','source-reading','outcome-inference'].includes(s))set('orta','Uygulama veya sınırlı çıkarım; üst düzey analiz ayrıca incelenmeli');
+ }else if(['Fen Bilimleri','Sosyal Bilgiler'].includes(q.c)){
+  if(/açıklaması hangi kavram veya örnekle eşleşir|hangi kavrama aittir|hangi kavramın tanımıdır|ne anlama gelir|tanımı hangisidir/.test(p)||s==='source-reading'&&!p.includes('\n'))set('kolay','Doğrudan tanım ve kavram eşleştirmesi');
+  else if(s==='multi-statement')set('orta','İki kısa bilgiyi ayrı ayrı denetleme');
+  else if(s==='knowledge'&&/nedir\?|hangisidir\?|ne denir\?|neye denir\?/.test(p))set('kolay','Doğrudan bilgi tanıma');
+ }else if(q.c==='Türkçe'&&s==='answer-question-match')set('orta','Cevap ile soru bağlamını eşleştirme');
+ const legacy=q.difficulty||null;
+ return {...q,legacyDifficulty:legacy,difficulty:level||'etiketsiz',difficultyStatus:level?'rule-reviewed-provisional':'individual-review-required',difficultyBasis:basis||'Kural temelli sınıflandırma yeterli değil; bireysel inceleme gerekli'};
+}
+function enrich(c,t,rows){
+ const list=(rows||[]).map(classify);
+ const seen=new Set(list.map(key));
+ for(const q of authored.filter(q=>q.c===c&&q.t===Number(t))){
+  if(!seen.has(key(q))){seen.add(key(q));list.push({...q,options:q.options.slice()})}
+ }
+ return list;
+}
+function select(c,t,kind,rows,pool,used=[]){
+ if(!['normal','extra'].includes(kind))return rows;
+ const result=rows.map(classify);
+ const preferred=kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
+ const count=()=>result.reduce((o,q)=>{if(q.difficulty in o)o[q.difficulty]++;return o;},{kolay:0,orta:0,zor:0});
+ const candidates=enrich(c,t,pool).filter(q=>eligible(q)&&quality.valid(q));
+ const usedSet=new Set(used);
+ const ranked=candidates.sort((a,b)=>Number(usedSet.has(a.id))-Number(usedSet.has(b.id))||Number(b.origin==='pedagogy-authored')-Number(a.origin==='pedagogy-authored'));
+ // Preserve every locked row in its existing slot, and never reuse a prompt in one session.
+ const seen=new Set(result.map(key));
+ for(const level of ['zor','orta','kolay']){
+  for(const q of ranked){
+   const counts=count();if(counts[level]>=preferred[level])break;
+   if(q.difficulty!==level||seen.has(key(q))||usedSet.has(q.id))continue;
+   const i=result.findIndex(x=>eligible(x)&&x.difficulty!==level&&(counts[x.difficulty]??0)> (preferred[x.difficulty]??-1));
+   if(i<0)break;
+   seen.delete(key(result[i]));result[i]={...q,options:q.options.slice()};seen.add(key(q));
+  }
+ }
+ return result;
+}
+const core=root.__DURU_CORE_V6570__;
+if(core){const original=core.normalBank;core.normalBank=(c,t)=>enrich(c,t,original(c,t));}
+for(const api of [root.__DURU_LANGUAGE_V6550_TEST__,root.__DURU_RELIGION_V6560__]){
+ for(const ts of Object.values(api?.content||{}))for(const topic of ts)topic.questions=topic.questions.map(classify);
+}
+const tr=root.__DURU_TURKISH_V6520_TEST__;
+for(const [t,topic] of (tr?.curriculum||[]).entries())topic.topicQuestions=enrich('Türkçe',t,topic.topicQuestions);
+root.__DURU_PEDAGOGY_V6668__={classify,enrich,select,eligible,authored,version:'V6.66.8'};
+})(window);
