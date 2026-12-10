@@ -129,7 +129,7 @@
     document.getElementById('daily-wrongs-modal-v6520')?.remove();
     course=scope||'GTT Genel';topic=picked[0].t;
     const keys=[...new Set(picked.map(q=>q.c+'|'+q.t))],previous=session;
-    startSession(picked,new Set(picked.map(q=>q.c)).size>1?'general':'repeat',keys);
+    window.__DURU_QA_WRONG_REPLAY__=true;try{startSession(picked,new Set(picked.map(q=>q.c)).size>1?'general':'repeat',keys);}finally{window.__DURU_QA_WRONG_REPLAY__=false;}
     if(!session||session===previous||!session.qs?.length)return false;
     session.kind='repeat';session._wrongOnlyV651=true;session._wrongScopeV651=scope;session._dailyWrongDayV6666=today;session._dailyWrongCourseV6666=scope;session._wrongGttRunIdV6519=makeId();
     persist();if(typeof recordTestV617==='function')recordTestV617('question');question();return true;
