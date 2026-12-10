@@ -19603,15 +19603,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6669-MAT-14-orta-322",
     "c": "Matematik",
     "t": 14,
-    "prompt": "8/16 ve 10/16 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "8/16 < 10/16",
+    "prompt": "8/16 ve 10/16 kesirlerinin arasındaki farkı en sade biçimde yazınız.",
+    "answer": "1/8",
     "options": [
-      "8/16 > 10/16",
-      "8/16 = 10/16",
-      "Karşılaştırılamaz",
-      "8/16 < 10/16"
+      "1/4",
+      "2/8",
+      "1/16",
+      "1/8"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "2/16=1/8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19619,21 +19619,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-323",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %52, 56/100 ve 0,54. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "Her biri 50 L olan A, B, C kapları sırasıyla %52, %56 ve %54 doludur. Üçünde toplam kaç litre boş yer vardır?",
+    "answer": "69",
     "options": [
-      "C – A – B",
-      "A – B – C",
-      "A – C – B",
-      "B – C – A"
+      "81",
+      "72",
+      "69",
+      "65"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "Boş hacimler 24,22,23 L; toplam 69.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19641,21 +19642,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-orta-324",
     "c": "Matematik",
     "t": 14,
-    "prompt": "9/17 ve 11/17 kesirleri karşılaştırılıyor. Hangi ifade doğrudur?",
-    "answer": "9/17 < 11/17",
+    "prompt": "9/17 ile 11/17 arasında paydası 17 olan hangi kesir vardır?",
+    "answer": "10/17",
     "options": [
-      "Karşılaştırılamaz",
-      "9/17 < 11/17",
-      "9/17 > 11/17",
-      "9/17 = 11/17"
+      "8/17",
+      "10/17",
+      "12/17",
+      "11/17"
     ],
-    "explain": "Paydalar eşit, payları karşılaştır.",
+    "explain": "9<10<11.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19663,21 +19665,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-14-zor-325",
     "c": "Matematik",
     "t": 14,
-    "prompt": "Eşit hacimli A, B, C kaplarının dolulukları %54, 58/100 ve 0,56. Boş hacmi büyükten küçüğe sıralama nedir?",
-    "answer": "A – C – B",
+    "prompt": "Eşit hacimli A, B, C kapları %54, %58 ve %56 doludur. A'ya kapasitesinin %4'ü kadar su eklenirse en dolu kaplar hangileridir?",
+    "answer": "A ve B",
     "options": [
-      "A – C – B",
-      "B – C – A",
-      "C – A – B",
-      "A – B – C"
+      "A ve B",
+      "B ve C",
+      "A ve C",
+      "Yalnız B"
     ],
-    "explain": "Dolulukları aynı gösterime çevir; boşluk sırası doluluğun tersidir.",
+    "explain": "Yeni oranlar %58,%58,%56.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19685,7 +19688,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-kolay-326",
@@ -19699,7 +19703,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "10",
       "14"
     ],
-    "explain": "Kategori sıklıkları toplanır.",
+    "explain": "Kategori sıklıkları toplanır. Sonuç: 14.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19707,21 +19711,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-15-orta-327",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 4, şiir 8, bilim 2 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "10",
+    "prompt": "Öykü 4, şiir 8, bilim 2 oy almıştır. Şiir ve bilim oylarının toplamı öykü oylarından kaç fazladır?",
+    "answer": "6",
     "options": [
+      "4",
+      "8",
       "6",
-      "14",
-      "10",
-      "12"
+      "10"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "8+2−4=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19729,21 +19734,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-328",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 12, basketbol 14, futbol 6 oy aldı. 2 yeni futbol oyu eklendi, 2 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "26",
+    "prompt": "Yüzme 12, basketbol 14, futbol 6 oy almıştır. Futbola 2 yeni oy gelir, yüzmeden basketbola 2 oy geçer. En çok ve en az oy alan kategoriler arasındaki fark nedir?",
+    "answer": "8",
     "options": [
-      "24",
-      "26",
-      "34",
-      "28"
+      "6",
+      "8",
+      "10",
+      "16"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "Yeni oylar 10,16,8; fark 8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19751,7 +19757,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-kolay-329",
@@ -19765,7 +19772,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "8",
       "12"
     ],
-    "explain": "Kategori sıklıkları toplanır.",
+    "explain": "Kategori sıklıkları toplanır. Sonuç: 17.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19773,21 +19780,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-15-orta-330",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 5, şiir 9, bilim 3 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "12",
+    "prompt": "Öykü 5, şiir 9, bilim 3 oy almıştır. Bilim kategorisine kaç oy daha gelirse şiirle eşit olur?",
+    "answer": "6",
     "options": [
-      "14",
-      "8",
-      "17",
-      "12"
+      "4",
+      "5",
+      "12",
+      "6"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "9−3=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19795,21 +19803,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-331",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 13, basketbol 15, futbol 7 oy aldı. 3 yeni futbol oyu eklendi, 3 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "28",
+    "prompt": "Yüzme 13, basketbol 15, futbol 7 oy alır. Futbola 3 yeni oy gelir ve yüzmeden basketbola 3 oy geçer. Hangi iki kategori eşitlenir?",
+    "answer": "Yüzme ve futbol",
     "options": [
-      "31",
-      "25",
-      "28",
-      "38"
+      "Yüzme ve basketbol",
+      "Basketbol ve futbol",
+      "Yüzme ve futbol",
+      "Hiçbiri"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "Yeni değerler 10,18,10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19817,7 +19826,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-kolay-332",
@@ -19831,7 +19841,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "16",
       "10"
     ],
-    "explain": "Kategori sıklıkları toplanır.",
+    "explain": "Kategori sıklıkları toplanır. Sonuç: 20.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19839,21 +19849,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-15-orta-333",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 6, şiir 10, bilim 4 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "14",
+    "prompt": "Öykü 6, şiir 10, bilim 4 oy alır. Her oy grafikte 2 birim yüksekliğe karşılık gelirse bilim sütununun yüksekliği kaç birimdir?",
+    "answer": "8",
     "options": [
-      "14",
-      "16",
+      "8",
+      "4",
       "10",
       "20"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "4×2=8.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19861,21 +19872,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-334",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 14, basketbol 16, futbol 8 oy aldı. 4 yeni futbol oyu eklendi, 4 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "30",
+    "prompt": "Yüzme 14, basketbol 16, futbol 8 oy alır. Futbola 4 yeni oy gelir, yüzmeden basketbola 4 oy geçer. Toplam oy sayısı ve en çok oy alan kategori nedir?",
+    "answer": "42; basketbol",
     "options": [
-      "42",
-      "34",
-      "26",
-      "30"
+      "38; basketbol",
+      "42; futbol",
+      "46; yüzme",
+      "42; basketbol"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "Yeni değerler 10,20,12; toplam 42.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19883,7 +19895,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-kolay-335",
@@ -19897,7 +19910,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "20",
       "18"
     ],
-    "explain": "Kategori sıklıkları toplanır.",
+    "explain": "Kategori sıklıkları toplanır. Sonuç: 20.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19905,21 +19918,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-15-orta-336",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 7, şiir 11, bilim 2 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "13",
+    "prompt": "Öykü 7, şiir 11, bilim 2 oy alır. Her öğrenci bir oy verdiyse bilim seçenler sınıfın yüzde kaçıdır?",
+    "answer": "%10",
     "options": [
-      "20",
-      "13",
-      "18",
-      "9"
+      "%2",
+      "%10",
+      "%20",
+      "%11"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "Toplam 20; 2/20=%10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19927,21 +19941,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-337",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 15, basketbol 17, futbol 6 oy aldı. 2 yeni futbol oyu eklendi, 2 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "32",
+    "prompt": "Yüzme 15, basketbol 17, futbol 6 oy alır. Futbola 2 yeni oy gelir, yüzmeden basketbola 2 oy geçer. Basketbolun oy sayısı yüzmenin kaç fazlasıdır?",
+    "answer": "6",
     "options": [
-      "32",
-      "40",
-      "34",
-      "30"
+      "6",
+      "2",
+      "4",
+      "8"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "19−13=6.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -19949,7 +19964,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-kolay-338",
@@ -19963,7 +19979,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "15",
       "23"
     ],
-    "explain": "Kategori sıklıkları toplanır.",
+    "explain": "Kategori sıklıkları toplanır. Sonuç: 23.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -19971,21 +19987,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-15-orta-339",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 8, şiir 12, bilim 3 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "15",
+    "prompt": "Öykü 8, şiir 12, bilim 3 oy alır. Bilim oylarının sayısı iki katına çıkarsa yeni toplam kaç olur?",
+    "answer": "26",
     "options": [
-      "11",
       "23",
-      "15",
+      "29",
+      "26",
       "20"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "8+12+6=26.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -19993,21 +20010,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-340",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 16, basketbol 18, futbol 7 oy aldı. 3 yeni futbol oyu eklendi, 3 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "34",
+    "prompt": "Yüzme 16, basketbol 18, futbol 7 oy alır. Futbola 3 yeni oy gelir, yüzmeden basketbola 3 oy geçer. Yüzme ile futbol toplamı basketboldan kaç fazladır?",
+    "answer": "2",
     "options": [
-      "31",
-      "34",
-      "44",
-      "37"
+      "3",
+      "2",
+      "4",
+      "5"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "13+10−21=2.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20015,21 +20033,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-orta-341",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 9, şiir 13, bilim 4 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "17",
+    "prompt": "Öykü 9, şiir 13, bilim 4 oy alır. Şiir oyları tüm oyların kaçta kaçıdır?",
+    "answer": "1/2",
     "options": [
-      "17",
-      "22",
-      "13",
-      "26"
+      "1/2",
+      "1/3",
+      "1/4",
+      "2/3"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "Toplam 26; 13/26=1/2.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20037,21 +20056,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-342",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 17, basketbol 19, futbol 8 oy aldı. 4 yeni futbol oyu eklendi, 4 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "36",
+    "prompt": "Yüzme 17, basketbol 19, futbol 8 oy alır. Futbola 4 yeni oy gelir, yüzmeden basketbola 4 oy geçer. En az oy alan kategori hangisidir?",
+    "answer": "Futbol",
     "options": [
-      "48",
-      "40",
-      "32",
-      "36"
+      "Yüzme",
+      "Basketbol",
+      "Yüzme ve futbol eşit",
+      "Futbol"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "Yeni değerler 13,23,12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20059,21 +20079,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-orta-343",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 10, şiir 14, bilim 2 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "16",
+    "prompt": "Öykü 10, şiir 14, bilim 2 oy alır. Şiirden 2 oy bilime aktarılırsa bilim kategorisinin yeni oy sayısı kaçtır?",
+    "answer": "4",
     "options": [
-      "12",
-      "26",
-      "16",
-      "24"
+      "2",
+      "6",
+      "4",
+      "12"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "2+2=4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20081,21 +20102,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-344",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 18, basketbol 20, futbol 6 oy aldı. 2 yeni futbol oyu eklendi, 2 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "38",
+    "prompt": "Yüzme 18, basketbol 20, futbol 6 oy alır. Futbola 2 yeni oy gelir, yüzmeden basketbola 2 oy geçer. Yeni toplamın eski toplamdan farkı kaçtır?",
+    "answer": "2",
     "options": [
-      "36",
-      "38",
-      "46",
-      "40"
+      "0",
+      "2",
+      "4",
+      "6"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "Kategori değişimi toplamı etkilemez; yalnız 2 yeni oy eklenir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20103,21 +20125,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-orta-345",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Sınıfta öykü 11, şiir 15, bilim 3 oy aldı. Öykü dışındakiler kaç kişidir?",
-    "answer": "18",
+    "prompt": "Öykü 11, şiir 15, bilim 3 oy alır. Toplam 30 oy olması için bir yeni oy gerekir. Bu oy bilime verilirse bilim kaç oy alır?",
+    "answer": "4",
     "options": [
-      "18",
-      "26",
-      "14",
-      "29"
+      "4",
+      "3",
+      "5",
+      "6"
     ],
-    "explain": "İki kategori toplanır.",
+    "explain": "3+1=4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20125,21 +20148,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-15-zor-346",
     "c": "Matematik",
     "t": 15,
-    "prompt": "Ankette yüzme 19, basketbol 21, futbol 7 oy aldı. 3 yeni futbol oyu eklendi, 3 yüzme oyu basketbola geçti. Yüzme ve basketbolun yeni toplamı kaçtır?",
-    "answer": "40",
+    "prompt": "Yüzme 19, basketbol 21, futbol 7 oy alır. Futbola 3 yeni oy gelir, yüzmeden basketbola 3 oy geçer. Basketbol oyları yeni toplamın yüzde kaçıdır?",
+    "answer": "%48",
     "options": [
-      "50",
-      "43",
-      "37",
-      "40"
+      "%42",
+      "%50",
+      "%24",
+      "%48"
     ],
-    "explain": "İki kategori arasındaki aktarım toplamı değiştirmez; futbol oyları bu toplamın dışındadır.",
+    "explain": "24/50=%48.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20147,21 +20171,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-347",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 4 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Okulun spor tercihleri araştırılıyor. Yalnız basketbol kulübünden dört öğrenci seçmek hangi soruna yol açabilir?",
+    "answer": "Örneklem yanlılığı",
     "options": [
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez.",
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder."
+      "Çift sayım zorunluluğu",
+      "Toplamın sıfır olması",
+      "Örneklem yanlılığı",
+      "Her kategorinin eşit çıkması"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Kulüp üyeleri okulun bütün tercihlerini temsil etmeyebilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20169,21 +20194,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-348",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 8 kişiden 4'si, B'de 12 kişiden 4'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 8 öğrenciden 4'ü, B'de 12 öğrenciden 4'ü yüzmeyi seçer. İki sınıf birleştirilirse yüzmeyi seçenlerin oranı nedir?",
+    "answer": "2/5",
     "options": [
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek.",
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit."
+      "1/2",
+      "2/5",
+      "1/3",
+      "4/5"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "8/20=2/5.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20191,21 +20217,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-349",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 5 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Okulun kitap tercihleri araştırılıyor. Hangi katılımcı seçimi daha temsil edicidir?",
+    "answer": "Farklı sınıflardan rastgele öğrenciler",
     "options": [
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder.",
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez."
+      "Farklı sınıflardan rastgele öğrenciler",
+      "Yalnız kütüphane kulübü",
+      "Yalnız en çok kitap okuyanlar",
+      "Yalnız bir öğretmen"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Farklı sınıfları kapsamak seçim yanlılığını azaltır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20213,21 +20240,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-350",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 12 kişiden 6'si, B'de 18 kişiden 6'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 12 öğrenciden 6'sı, B'de 18 öğrenciden 6'sı yüzmeyi seçer. B'de kaç öğrenci daha yüzmeyi seçerse tercih oranı A ile eşit olur?",
+    "answer": "3",
     "options": [
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit.",
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek."
+      "6",
+      "9",
+      "12",
+      "3"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "A oranı 1/2; B'de 9 seçim gerekir, 3 eksik.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20235,21 +20263,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-351",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 6 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Bir okulda 200 öğrenci vardır. Anket sadece bir sınıfta yapılmış ve 20 yanıt alınmıştır. Sonuç hakkında hangi ifade doğrudur?",
+    "answer": "Tüm okul için kesin sonuç çıkarılamaz.",
     "options": [
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez.",
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder."
+      "200 öğrencinin görüşü kesin bilinir.",
+      "20 yanıt bütün görüşleri kapsar.",
+      "Tüm okul için kesin sonuç çıkarılamaz.",
+      "Anket hiçbir bilgi vermez."
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Örneklem yalnız bir sınıftan olduğu için genelleme sınırlıdır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20257,21 +20286,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-352",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 16 kişiden 8'si, B'de 24 kişiden 8'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 16 öğrenciden 8'i, B'de 24 öğrenciden 8'i yüzmeyi seçer. Yüzme seçmeyenlerin sayısı hangi sınıfta kaç fazladır?",
+    "answer": "B; 8",
     "options": [
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek.",
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit."
+      "A; 8",
+      "B; 8",
+      "B; 16",
+      "Eşit"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "A'da 8, B'de 16 kişi seçmemiştir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20279,21 +20309,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-353",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 7 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Bir anket grafiğinde iki sütun arasındaki yükseklik farkı büyük görünürken sayılar birbirine yakındır. Önce ne incelenmelidir?",
+    "answer": "Dikey eksenin başlangıcı ve ölçeği",
     "options": [
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder.",
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez."
+      "Dikey eksenin başlangıcı ve ölçeği",
+      "Grafiğin rengi",
+      "Başlık yazı tipi",
+      "Kağıdın büyüklüğü"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Kesilmiş eksen veya tutarsız ölçek farkı olduğundan büyük gösterebilir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20301,21 +20332,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-354",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 20 kişiden 10'si, B'de 30 kişiden 10'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 20 öğrenciden 10'u, B'de 30 öğrenciden 12'si yüzmeyi seçer. Hangi yorum doğrudur?",
+    "answer": "B'nin sayısı, A'nın oranı daha büyük.",
     "options": [
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit.",
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek."
+      "A'nın sayısı ve oranı büyük.",
+      "B'nin sayısı ve oranı büyük.",
+      "Oranlar eşit.",
+      "B'nin sayısı, A'nın oranı daha büyük."
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "A %50, B %40; 12>10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20323,21 +20355,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-355",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 8 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Bir okulun 5. sınıflarında 100, 6. sınıflarında 50 öğrenci var. Her gruptan aynı oranda örneklem alınacaksa 5. sınıftan 20 kişi seçildiğinde 6. sınıftan kaç kişi seçilir?",
+    "answer": "10",
     "options": [
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez.",
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder."
+      "5",
+      "15",
+      "10",
+      "20"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "20/100=%20; 50'nin %20'si 10.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20345,21 +20378,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-356",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 24 kişiden 12'si, B'de 36 kişiden 12'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 24 öğrenciden 12'si, B'de 36 öğrenciden 12'si yüzmeyi seçer. İki sınıfta toplam kaç öğrenci yüzmeyi seçmemiştir?",
+    "answer": "36",
     "options": [
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek.",
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit."
+      "24",
+      "36",
+      "48",
+      "60"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "Toplam 60; seçen 24; kalan 36.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20367,21 +20401,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-357",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 9 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Bir araştırmada 30 öğrenciye yalnızca evet/hayır sorusu yöneltilmiştir. 18 evet yanıtı alınmıştır. Bu veriyi göstermek için en uygun yöntem hangisidir?",
+    "answer": "İki kategorili sıklık tablosu",
     "options": [
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder.",
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez."
+      "İki kategorili sıklık tablosu",
+      "Yaş ortalaması",
+      "Uzunluk cetveli",
+      "Zaman çizelgesi"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Evet/hayır kategorik veridir; sıklıklar 18 ve 12'dir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20389,21 +20424,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-358",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 28 kişiden 14'si, B'de 42 kişiden 14'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 28 kişiden 14'ü, B'de 42 kişiden 14'ü yüzmeyi seçer. Birleşik gruptaki tercih yüzdesi nedir?",
+    "answer": "%40",
     "options": [
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit.",
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek."
+      "%50",
+      "%33",
+      "%28",
+      "%40"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "28/70=%40.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20411,21 +20447,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-359",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 10 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Aynı okulda iki anket yapılmıştır. İlkinde 20 rastgele öğrenci, ikincisinde yalnız 20 futbolcu seçilmiştir. Genel spor tercihi için hangisi daha uygundur?",
+    "answer": "İlk anket",
     "options": [
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez.",
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder."
+      "İkinci anket",
+      "İkisi kesinlikle aynı",
+      "İlk anket",
+      "İkisi de kesin sonuç verir"
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Rastgele seçim tek spor grubuna bağımlılığı azaltır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20433,21 +20470,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-360",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 32 kişiden 16'si, B'de 48 kişiden 16'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 32 kişiden 16'sı, B'de 48 kişiden 24'ü yüzmeyi seçer. Sayı ve oran ilişkisi nedir?",
+    "answer": "B'nin sayısı büyük, oranlar eşit.",
     "options": [
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek.",
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit."
+      "A'nın sayısı büyük, oranlar eşit.",
+      "B'nin sayısı büyük, oranlar eşit.",
+      "B'nin sayısı ve oranı büyük.",
+      "Sayılar eşit."
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "16/32=24/48=1/2.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20455,21 +20493,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-orta-361",
     "c": "Matematik",
     "t": 16,
-    "prompt": "Bir okulun tüm öğrencilerinin spor tercihi araştırılıyor. Yalnız 11 basketbol kulübü üyesine sormak neden yeterli değildir?",
-    "answer": "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
+    "prompt": "Bir sınıfta 25 öğrencinin 20'si ankete yanıt vermiştir. Yanıtlamayan beş öğrencinin tercihleri hakkında ne söylenebilir?",
+    "answer": "Verilerden kesin olarak bilinemez.",
     "options": [
-      "Katılımcılar farklı öğrenci tercihlerini temsil etmeyebilir.",
-      "Kulüp üyelerinin yanıtları her zaman bütün okulu temsil eder.",
-      "Tercihler bir anketle araştırılamaz.",
-      "Sıklık tablosu tercihleri gösteremez."
+      "Verilerden kesin olarak bilinemez.",
+      "Hepsi çoğunluğu seçmiştir.",
+      "Hepsi azınlığı seçmiştir.",
+      "Hiçbir tercihleri yoktur."
     ],
-    "explain": "Örneklem yanlılığı değerlendirilir.",
+    "explain": "Yanıt vermeyenlerin görüşü ölçülmemiştir.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20477,21 +20516,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-16-zor-362",
     "c": "Matematik",
     "t": 16,
-    "prompt": "A sınıfında 36 kişiden 18'si, B'de 54 kişiden 18'ü yüzmeyi seçiyor. Sayı ve oran bakımından doğru yorum nedir?",
-    "answer": "Sayılar eşit, A'nın oranı daha yüksek.",
+    "prompt": "A'da 36 kişiden 18'i, B'de 54 kişiden 18'i yüzmeyi seçer. B grubunda kaç kişi daha yüzmeyi seçerse A ile aynı orana ulaşır?",
+    "answer": "9",
     "options": [
-      "B'nin sayısı ve oranı daha yüksek.",
-      "A'nın sayısı daha yüksek, oranlar eşit.",
-      "Sayılar ve oranlar eşit.",
-      "Sayılar eşit, A'nın oranı daha yüksek."
+      "18",
+      "27",
+      "6",
+      "9"
     ],
-    "explain": "Sayılar aynı; oranlar 1/2 ve 1/3.",
+    "explain": "B'nin yarısı 27; 27−18=9.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20499,7 +20539,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-kolay-363",
@@ -20513,7 +20554,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "8",
       "4"
     ],
-    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur.",
+    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur. Sonuç: 8.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20521,21 +20562,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-17-orta-364",
     "c": "Matematik",
     "t": 17,
-    "prompt": "4 × (8+2) işleminin sonucu kaçtır?",
-    "answer": "40",
+    "prompt": "4×(8+2) işlemini dağılma özelliğiyle doğru gösteren ifade hangisidir?",
+    "answer": "4×8+4×2",
     "options": [
-      "24",
-      "40",
-      "34",
-      "20"
+      "4×8+2",
+      "4×8+4×2",
+      "4+8×2",
+      "(4+8)×2"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "4 her iki terimle çarpılır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20543,21 +20585,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-365",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 2 taş, sağında 23 taş var. İki kefeden 2 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "7",
+    "prompt": "Dengede 3 eş kutu ve 2 taş, 23 taşla dengelenir. Her kutuya bir taş eklenirse üç kutunun yeni toplam ağırlığı kaç taş olur?",
+    "answer": "24",
     "options": [
-      "7",
+      "24",
       "21",
-      "9",
-      "23"
+      "23",
+      "26"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Kutuların toplamı 21; üç yeni taşla 24.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20565,7 +20608,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-kolay-366",
@@ -20579,7 +20623,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "10",
       "9"
     ],
-    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur.",
+    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur. Sonuç: 9.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20587,21 +20631,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-17-orta-367",
     "c": "Matematik",
     "t": 17,
-    "prompt": "5 × (9+3) işleminin sonucu kaçtır?",
-    "answer": "60",
+    "prompt": "5×(9+3) ile 5×9 işlemlerinin farkı kaçtır?",
+    "answer": "15",
     "options": [
-      "32",
-      "30",
-      "60",
-      "48"
+      "3",
+      "45",
+      "15",
+      "60"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "Dağılma özelliğiyle fark 5×3=15.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20609,21 +20654,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-368",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 3 taş, sağında 27 taş var. İki kefeden 3 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "8",
+    "prompt": "Dengede 3 eş kutu ve 3 taş, 27 taşla dengelenir. Aynı kutulardan ikisi kaç taş ağırlığındadır?",
+    "answer": "16",
     "options": [
-      "27",
       "8",
-      "24",
-      "11"
+      "16",
+      "18",
+      "24"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu (27−3)÷3=8; iki kutu 16.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20631,7 +20677,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-kolay-369",
@@ -20645,7 +20692,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "16",
       "11"
     ],
-    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur.",
+    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur. Sonuç: 10.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20653,21 +20700,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-17-orta-370",
     "c": "Matematik",
     "t": 17,
-    "prompt": "6 × (10+4) işleminin sonucu kaçtır?",
-    "answer": "84",
+    "prompt": "6×(10+4) işleminde 6×10=60 hesaplanmıştır. Sonucu tamamlamak için kaç eklenmelidir?",
+    "answer": "24",
     "options": [
-      "64",
-      "46",
-      "36",
-      "84"
+      "4",
+      "10",
+      "84",
+      "24"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "6×4=24.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20675,21 +20723,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-371",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 4 taş, sağında 31 taş var. İki kefeden 4 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
+    "prompt": "Dengede 3 eş kutu ve 4 taş, 31 taşla dengelenir. Sol kefeden bir kutu çıkarılırsa dengeyi korumak için sağdan kaç taş çıkarılmalıdır?",
     "answer": "9",
     "options": [
+      "4",
       "13",
-      "31",
       "9",
       "27"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu (31−4)÷3=9 taş.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20697,7 +20746,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-kolay-372",
@@ -20711,7 +20761,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "7",
       "18"
     ],
-    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur.",
+    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur. Sonuç: 11.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20719,21 +20769,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-17-orta-373",
     "c": "Matematik",
     "t": 17,
-    "prompt": "7 × (11+2) işleminin sonucu kaçtır?",
-    "answer": "91",
+    "prompt": "7×(11+2)=7×11+□ eşitliğinde kutu kaçtır?",
+    "answer": "14",
     "options": [
-      "91",
-      "79",
-      "29",
-      "63"
+      "14",
+      "2",
+      "7",
+      "91"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "7×2=14.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20741,21 +20792,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-374",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 2 taş, sağında 32 taş var. İki kefeden 2 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "10",
+    "prompt": "Dengede 3 eş kutu ve 2 taş, 32 taşla dengelenir. İki kutu ve 5 taşın toplam ağırlığı kaç taştır?",
+    "answer": "25",
     "options": [
+      "20",
       "30",
-      "12",
       "32",
-      "10"
+      "25"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu 10 taş; 2×10+5=25.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20763,7 +20815,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-kolay-375",
@@ -20777,7 +20830,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "12",
       "8"
     ],
-    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur.",
+    "explain": "Bilinmeyen toplanan toplamdan diğer toplanan çıkarılarak bulunur. Sonuç: 12.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20785,21 +20838,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-17-orta-376",
     "c": "Matematik",
     "t": 17,
-    "prompt": "8 × (12+3) işleminin sonucu kaçtır?",
-    "answer": "120",
+    "prompt": "8×(12+3) yerine yanlışlıkla 8×12+3 hesaplanıyor. Hatalı sonuç doğru sonuçtan kaç eksiktir?",
+    "answer": "21",
     "options": [
-      "72",
-      "120",
-      "99",
-      "44"
+      "3",
+      "21",
+      "24",
+      "99"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "Doğru 120, yanlış 99; fark 21.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20807,21 +20861,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-377",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 3 taş, sağında 36 taş var. İki kefeden 3 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "11",
+    "prompt": "Dengede 3 eş kutu ve 3 taş, 36 taşla dengelenir. Sağ kefeye 11 taş eklenirse sol kefeye aynı kutulardan kaç tane eklenmelidir?",
+    "answer": "1",
     "options": [
-      "11",
-      "33",
-      "14",
-      "36"
+      "1",
+      "2",
+      "3",
+      "11"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu 11 taş ağırlığındadır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20829,21 +20884,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-orta-378",
     "c": "Matematik",
     "t": 17,
-    "prompt": "9 × (13+4) işleminin sonucu kaçtır?",
-    "answer": "153",
+    "prompt": "9×(13+4) işlemini 9×17 olarak yazmak hangi işlem özelliğiyle uyumludur?",
+    "answer": "Parantez içindeki toplamı önce hesaplama",
     "options": [
-      "121",
-      "61",
-      "81",
-      "153"
+      "Çarpanı yalnız ilk terime uygulama",
+      "Toplamı çıkarma olarak yazma",
+      "9'u iki kez toplama",
+      "Parantez içindeki toplamı önce hesaplama"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "13+4=17; işlem önceliğinde parantez önce hesaplanır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20851,21 +20907,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-379",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 4 taş, sağında 40 taş var. İki kefeden 4 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "12",
+    "prompt": "Dengede 3 eş kutu ve 4 taş, 40 taşla dengelenir. Bir kutu ile 4 taş birlikte kaç taş ağırlığındadır?",
+    "answer": "16",
     "options": [
-      "16",
-      "40",
       "12",
-      "36"
+      "36",
+      "16",
+      "40"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu 12; 12+4=16.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20873,21 +20930,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-orta-380",
     "c": "Matematik",
     "t": 17,
-    "prompt": "10 × (14+2) işleminin sonucu kaçtır?",
-    "answer": "160",
+    "prompt": "10×(14+2)=10×14+□ eşitliğinde kutu kaçtır?",
+    "answer": "20",
     "options": [
-      "120",
-      "160",
-      "142",
-      "38"
+      "2",
+      "20",
+      "10",
+      "160"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "10×2=20.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20895,21 +20953,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-381",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 2 taş, sağında 41 taş var. İki kefeden 2 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "13",
+    "prompt": "Dengede 3 eş kutu ve 2 taş, 41 taşla dengelenir. Dört aynı kutunun toplam ağırlığı kaç taştır?",
+    "answer": "52",
     "options": [
-      "13",
+      "52",
       "39",
-      "15",
-      "41"
+      "41",
+      "54"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu (41−2)÷3=13; dört kutu 52.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20917,21 +20976,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-orta-382",
     "c": "Matematik",
     "t": 17,
-    "prompt": "11 × (15+3) işleminin sonucu kaçtır?",
-    "answer": "198",
+    "prompt": "11×(15+3) işleminin sonucu ile 11×15 arasındaki fark kaçtır?",
+    "answer": "33",
     "options": [
-      "168",
-      "56",
-      "132",
-      "198"
+      "3",
+      "18",
+      "198",
+      "33"
     ],
-    "explain": "Dağılma özelliği veya parantez içi uygulanır.",
+    "explain": "11×3=33.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -20939,21 +20999,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-17-zor-383",
     "c": "Matematik",
     "t": 17,
-    "prompt": "Terazinin solunda 3 eş kutu ve 3 taş, sağında 45 taş var. İki kefeden 3 taş çıkarılırsa her kutu kaç taş ağırlığındadır?",
-    "answer": "14",
+    "prompt": "Dengede 3 eş kutu ve 3 taş, 45 taşla dengelenir. İki kutu çıkarılıp yerine 7 taş eklenirse sol kefenin ağırlığı kaç taş olur?",
+    "answer": "24",
     "options": [
-      "17",
-      "45",
-      "14",
-      "42"
+      "21",
+      "28",
+      "24",
+      "31"
     ],
-    "explain": "Eşitlik korunarak taşlar çıkarılır ve kalan 3'e bölünür.",
+    "explain": "Bir kutu 14; kalan 14+3+7=24.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -20961,7 +21022,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-kolay-384",
@@ -20975,7 +21037,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "24",
       "14"
     ],
-    "explain": "Önce çarpma, sonra toplama.",
+    "explain": "Önce çarpma, sonra toplama. Sonuç: 20.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -20983,21 +21045,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-18-orta-385",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(4+2) × 8 − 2 işlemi kaçtır?",
-    "answer": "46",
+    "prompt": "(4+2)×8−2 işlemini 4+2×8−2 olarak yazan öğrenci doğru sonuçtan kaç eksik bulur?",
+    "answer": "28",
     "options": [
-      "46",
+      "28",
       "18",
-      "36",
-      "34"
+      "30",
+      "46"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "Doğru 46, yanlış 18; fark 28.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21005,21 +21068,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-386",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(6+8)×3 ile 6+8×3 işlemlerinin sonuçları arasındaki fark kaçtır?",
-    "answer": "12",
+    "prompt": "(6+8)×3 ifadesinin değeri ile 6+8×3 ifadesinin değeri arasındaki farkı hangi işlem doğrudan verir?",
+    "answer": "6×(3−1)",
     "options": [
-      "16",
-      "17",
-      "18",
-      "12"
+      "8×(3−1)",
+      "6×3",
+      "8×3",
+      "6×(3−1)"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "İlk 6 terimi üç kez, ikinci ifadede bir kez alınır; fark 12.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21027,7 +21091,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-kolay-387",
@@ -21041,7 +21106,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "23",
       "28"
     ],
-    "explain": "Önce çarpma, sonra toplama.",
+    "explain": "Önce çarpma, sonra toplama. Sonuç: 23.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -21049,21 +21114,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-18-orta-388",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(5+3) × 9 − 3 işlemi kaçtır?",
-    "answer": "69",
+    "prompt": "(5+3)×9−3 işleminde parantez içi hesaplandıktan sonraki ilk işlem hangisidir?",
+    "answer": "8×9",
     "options": [
-      "70",
-      "69",
-      "29",
-      "48"
+      "9−3",
+      "8×9",
+      "8−3",
+      "5×9"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "Parantez 8; sonra çarpma yapılır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21071,21 +21137,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-389",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(7+9)×4 ile 7+9×4 işlemlerinin sonuçları arasındaki fark kaçtır?",
+    "prompt": "7+9×4 işleminin sonucunu (7+9)×4 sonucuna eşitlemek için kaç eklenmelidir?",
     "answer": "21",
     "options": [
       "21",
-      "27",
-      "20",
-      "28"
+      "7",
+      "28",
+      "36"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "43+21=64.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21093,7 +21160,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-kolay-390",
@@ -21107,7 +21175,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "16",
       "26"
     ],
-    "explain": "Önce çarpma, sonra toplama.",
+    "explain": "Önce çarpma, sonra toplama. Sonuç: 26.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -21115,21 +21183,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-18-orta-391",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(6+4) × 10 − 4 işlemi kaçtır?",
-    "answer": "96",
+    "prompt": "(6+4)×10−4 işleminin sonucu 100'den kaç küçüktür?",
+    "answer": "4",
     "options": [
-      "60",
-      "64",
-      "96",
-      "42"
+      "6",
+      "10",
+      "4",
+      "40"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "10×10−4=96; fark 4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21137,21 +21206,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-392",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(8+10)×5 ile 8+10×5 işlemlerinin sonuçları arasındaki fark kaçtır?",
+    "prompt": "(8+10)×5 ile 8+10×5 işlemleri arasındaki farkı sıfırlamak için ikinci sonuca kaç eklenmelidir?",
     "answer": "32",
     "options": [
-      "33",
+      "8",
       "32",
       "40",
-      "23"
+      "50"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "90−58=32.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21159,7 +21229,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-kolay-393",
@@ -21173,7 +21244,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "20",
       "18"
     ],
-    "explain": "Önce çarpma, sonra toplama.",
+    "explain": "Önce çarpma, sonra toplama. Sonuç: 29.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -21181,21 +21252,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-18-orta-394",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(7+2) × 11 − 2 işlemi kaçtır?",
-    "answer": "97",
+    "prompt": "(7+2)×11−2 işleminin son adımından önce ulaşılan sayı kaçtır?",
+    "answer": "99",
     "options": [
-      "27",
-      "81",
-      "79",
-      "97"
+      "97",
+      "77",
+      "121",
+      "99"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "9×11=99; sonra 2 çıkarılır.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21203,21 +21275,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-395",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(9+11)×3 ile 9+11×3 işlemlerinin sonuçları arasındaki fark kaçtır?",
-    "answer": "18",
+    "prompt": "(9+11)×3 işlemini dağılma özelliğiyle yazıp 9+11×3 ifadesiyle karşılaştırınca farkı hangi terim açıklar?",
+    "answer": "9×3−9",
     "options": [
-      "23",
-      "27",
-      "18",
-      "22"
+      "11×3−11",
+      "9×3",
+      "9×3−9",
+      "11×3"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "Ortak 11×3 terimi çıkar; kalan 27−9=18.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21225,7 +21298,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-kolay-396",
@@ -21239,7 +21313,7 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
       "40",
       "22"
     ],
-    "explain": "Önce çarpma, sonra toplama.",
+    "explain": "Önce çarpma, sonra toplama. Sonuç: 32.",
     "hint": "Temel kavramı veya işlemi belirle.",
     "difficulty": "kolay",
     "skill": "recall",
@@ -21247,21 +21321,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Tek temel kavram veya işlem",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individually reviewed; foundational question retained"
   },
   {
     "id": "PED-V6669-MAT-18-orta-397",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(8+3) × 12 − 3 işlemi kaçtır?",
-    "answer": "129",
+    "prompt": "(8+3)×12−3 ifadesinin değerini bulup 130 ile karşılaştırınız.",
+    "answer": "1 eksik",
     "options": [
-      "129",
-      "41",
-      "99",
-      "130"
+      "1 eksik",
+      "1 fazla",
+      "3 eksik",
+      "Eşit"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "11×12−3=129.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21269,21 +21344,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-398",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(10+12)×4 ile 10+12×4 işlemlerinin sonuçları arasındaki fark kaçtır?",
+    "prompt": "(10+12)×4 yerine 10+12×4 yazılırsa sonuç kaç azalır?",
     "answer": "30",
     "options": [
-      "36",
-      "26",
+      "10",
       "40",
+      "48",
       "30"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "88−58=30.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21291,21 +21367,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-orta-399",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(9+4) × 13 − 4 işlemi kaçtır?",
-    "answer": "165",
+    "prompt": "(9+4)×13−4 işlemi yerine 9+4×13−4 yazılırsa sonuç kaç olur?",
+    "answer": "57",
     "options": [
-      "117",
-      "121",
       "165",
-      "57"
+      "61",
+      "57",
+      "117"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "9+52−4=57.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21313,21 +21390,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-400",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(11+13)×5 ile 11+13×5 işlemlerinin sonuçları arasındaki fark kaçtır?",
-    "answer": "44",
+    "prompt": "(11+13)×5 ile 11+13×5 arasındaki farkın yarısı kaçtır?",
+    "answer": "22",
     "options": [
-      "55",
+      "11",
+      "22",
       "44",
-      "52",
-      "29"
+      "55"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "120−76=44; yarısı 22.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21335,21 +21413,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-orta-401",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(10+2) × 14 − 2 işlemi kaçtır?",
-    "answer": "166",
+    "prompt": "(10+2)×14−2 ifadesinde son çıkarma yerine toplama yapılırsa sonuç kaç artar?",
+    "answer": "4",
     "options": [
-      "166",
-      "36",
-      "144",
-      "142"
+      "4",
+      "2",
+      "14",
+      "28"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "168−2 yerine 168+2; fark 4.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21357,21 +21436,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-402",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(12+14)×3 ile 12+14×3 işlemlerinin sonuçları arasındaki fark kaçtır?",
-    "answer": "24",
+    "prompt": "(12+14)×3 ile 12+14×3 ifadelerinin toplamı kaçtır?",
+    "answer": "132",
     "options": [
-      "28",
-      "29",
-      "36",
-      "24"
+      "78",
+      "54",
+      "24",
+      "132"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "78+54=132.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21379,21 +21459,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-orta-403",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(11+3) × 15 − 3 işlemi kaçtır?",
-    "answer": "207",
+    "prompt": "(11+3)×15−3 işleminde parantezin değeri yanlışlıkla 13 bulunursa sonuç doğru değerden kaç eksik olur?",
+    "answer": "15",
     "options": [
-      "168",
-      "208",
-      "207",
-      "53"
+      "3",
+      "14",
+      "15",
+      "45"
     ],
-    "explain": "Parantez, çarpma, çıkarma.",
+    "explain": "Parantez 14 yerine 13; çarpan 15 olduğundan fark 15.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "orta",
     "skill": "application",
@@ -21401,21 +21482,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Kazanımı verilen bağlamda uygulama",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-18-zor-404",
     "c": "Matematik",
     "t": 18,
-    "prompt": "(13+15)×4 ile 13+15×4 işlemlerinin sonuçları arasındaki fark kaçtır?",
-    "answer": "39",
+    "prompt": "(13+15)×4 ile 13+15×4 ifadeleri arasındaki farkın üçte biri kaçtır?",
+    "answer": "13",
     "options": [
-      "52",
       "39",
-      "45",
-      "32"
+      "13",
+      "4",
+      "15"
     ],
-    "explain": "Birinci işlemde iki terim çarpılır; ikinci işlemde yalnız ikinci terim çarpılır.",
+    "explain": "112−73=39; 39÷3=13.",
     "hint": "Koşulları ayrı ayrı belirle ve işlemlerini kontrol et.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
@@ -21423,7 +21505,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "_qaGeneratedV6667": true,
     "difficultyStatus": "rule-reviewed-provisional",
     "difficultyBasis": "Birden fazla matematiksel ilişki veya işlem adımı",
-    "generationFamily": "curriculum-practice"
+    "generationFamily": "curriculum-practice",
+    "qualitativeReview": "2026-12-10: individual mathematics review"
   },
   {
     "id": "PED-V6669-MAT-19-kolay-405",
