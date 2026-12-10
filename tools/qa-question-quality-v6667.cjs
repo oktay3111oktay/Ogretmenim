@@ -89,7 +89,7 @@ const assert=require('node:assert/strict');
      p.completed=Object.fromEntries(tr.curriculum.map(x=>[x.id,'2026-12-10T00:00:00Z']));
     }
     delete state.pendingSession;state.optionalRetrySessionsV6516={};localStorage.removeItem('duru_teacher_active_test_v617');
-    session=null;chosenAnswer=null;window.__DURU_QA_LAST_BALANCE__=null;
+    session=null;chosenAnswer=null;window.__DURU_QA_LAST_BALANCE__=null;window.__DURU_PEDAGOGY_LAST_SELECTION__=null;
    };
    const snapshot=q=>JSON.stringify([q.prompt,q.answer,q.options,q.visualUrl||'',q.privateSource?.sourceId||'']);
    const cases=[{kind:'normal',part:null},{kind:'extra',part:null},...Array.from({length:schoolCount},(_,part)=>({kind:'school',part}))];
@@ -118,7 +118,8 @@ const assert=require('node:assert/strict');
      const eligibleCount=window.__DURU_QA_LAST_BALANCE__?.eligibleCount??0;
      const visible=!!document.querySelector('.answer');
      const difficulty=qs.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}), authoredCount=qs.filter(q=>q.origin==='pedagogy-authored').length,reviewRequired=qs.filter(q=>q.difficultyStatus==='individual-review-required').length;
-     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,difficulty,authoredCount,reviewRequired,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
+     const selection=window.__DURU_PEDAGOGY_LAST_SELECTION__||null;
+     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,difficulty,authoredCount,reviewRequired,selection,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
      if(qs.length&&visible){const q=qs[0],pos=q.options.indexOf(q.answer);document.querySelectorAll('.answer')[pos]?.click();result.clickAccepted=chosenAnswer===q.answer&&!document.getElementById('next')?.disabled;}
      // Complete every real session through its visible answer, review, and submit controls.
      // Keep the original question payload unchanged and verify score and archived result.
@@ -329,7 +330,23 @@ const assert=require('node:assert/strict');
  }
  const summary=audit.bankRows.reduce((o,r)=>{const x=o[r.c]??={topics:0,normalQuestions:0,normalInvalid:0,normalDifficulty:{},extraCandidateQuestions:0,schoolQuestions:0,schoolParts:0,keyedSchoolQuestions:0,errors:0};x.topics++;if(r.error){x.errors++;return o;}x.normalQuestions+=r.normal.n;x.normalInvalid+=r.normal.invalid;for(const [k,v] of Object.entries(r.normal.difficulty))x.normalDifficulty[k]=(x.normalDifficulty[k]||0)+v;x.extraCandidateQuestions+=r.extraCandidate.n;for(const p of r.school){x.schoolQuestions+=p.n;x.schoolParts++;x.keyedSchoolQuestions+=p.keyed;}return o;},{});
  console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
- const report={audit,pedagogy,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and every correct answer submitted through review and completion controls. Incorrect-answer repair and alternate selection paths require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
+ const pedagogyGate=sessions.map(x=>{
+ const protectedSchool=x.kind==='school',target=x.kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
+ const d=x.difficulty||{},deficit=Object.fromEntries(Object.entries(target).map(([k,n])=>[k,Math.max(0,n-(d[k]||0))]));
+ const reasons=protectedSchool?(x.sourceMatch===true?[]:['source-content-changed']):[
+  ...(!x.selection?['selection-not-exercised']:[]),
+  ...(x.selection?.protectedUnchanged===false?['protected-slot-changed']:[]),
+  ...(Object.values(deficit).some(Boolean)?['difficulty-quota-not-met']:[]),
+  ...(x.reviewRequired?['individual-review-required']:[]),
+  ...((d.etiketsiz||0)>0?['difficulty-unclassified']:[]),
+  ...(!x.balanced?['answer-position-imbalance']:[]),
+  ...(x.duplicates?['duplicate-question']:[])
+ ];
+ return {c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,status:protectedSchool?(reasons.length?'fail':'protected'):(reasons.length?'fail':'pass-provisional'),reasons,deficit:protectedSchool?null:deficit,difficulty:d,selection:x.selection,authored:x.authoredCount||0};
+ });
+ const gateSummary=pedagogyGate.reduce((o,x)=>{const c=o[x.c]??={total:0,protected:0,passed:0,failed:0,deficits:{kolay:0,orta:0,zor:0},reasons:{}};c.total++;if(x.status==='protected')c.protected++;else if(x.status==='pass-provisional')c.passed++;else c.failed++;for(const [k,n] of Object.entries(x.deficit||{}))c.deficits[k]+=n;for(const why of x.reasons)c.reasons[why]=(c.reasons[why]||0)+1;return o;},{});
+ console.log('QA_PEDAGOGY_RELEASE_GATE '+JSON.stringify({total:pedagogyGate.length,protected:pedagogyGate.filter(x=>x.status==='protected').length,passed:pedagogyGate.filter(x=>x.status==='pass-provisional').length,failed:pedagogyGate.filter(x=>x.status==='fail').length,byCourse:gateSummary}));
+ const report={audit,pedagogy,sessions,followup,summary,pedagogyGate,gateSummary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and every correct answer submitted through review and completion controls. Incorrect-answer repair and alternate selection paths require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>{if(!a||!a.optimalTarget)return false;return a.total.invalid===0&&a.total.counts.reduce((n,x)=>n+x*x,0)===a.optimalTarget.reduce((n,x)=>n+x*x,0);};assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'nonoptimal full session distribution');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
@@ -389,5 +406,7 @@ const assert=require('node:assert/strict');
    assert.ok(entry.balanced,'full generated session imbalance: '+entry.c+'/'+entry.kind);
  }
  assert.deepEqual(errors,[]);
+ assert.equal(sessions.length,464,'464-session baseline changed: verify inventory before release');
+ assert.equal(pedagogyGate.filter(x=>x.status==='fail').length,0,'Pedagogical release blocked: see individual session reasons in report; provisional labels still require content review');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
