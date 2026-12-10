@@ -49,7 +49,7 @@ function enrich(c,t,rows){
 }
 function select(c,t,kind,rows,pool,used=[]){
  if(!['normal','extra'].includes(kind))return rows;
- const result=rows.map(classify);
+ let result=rows.map(classify);
  const preferred=kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
  const count=()=>result.reduce((o,q)=>{if(q.difficulty in o)o[q.difficulty]++;return o;},{kolay:0,orta:0,zor:0});
  // Extra practice may draw unseen generated questions from the same topic's normal bank.
@@ -67,6 +67,21 @@ function select(c,t,kind,rows,pool,used=[]){
  const usedSet=new Set(used);
  const wasUsed=q=>usedSet.has(q.id)||usedSet.has(q._v651id)||usedSet.has(root.__DURU_V651_TEST__?.questionId?.(q));
  const ranked=candidates.sort((a,b)=>Number(wasUsed(a))-Number(wasUsed(b))||Number(b.origin==='pedagogy-authored')-Number(a.origin==='pedagogy-authored'));
+ // At creation of a new generated core extra test, prefer a complete fresh
+ // graded set over unclassified legacy candidates. Never rebuild a source-key
+ // test or an active/saved session (which does not call this selector).
+ const explicitOriginal=q=>sourceLocked(q)||q?.sourceLabel||q?.optionOrderLocked||
+  (Array.isArray(q?.options)&&q.options.every(o=>/^[A-D][.)]?$/i.test(String(o).trim())));
+ let rebuiltGeneratedExtra=false,skippedLegacy=0;
+ if(kind==='extra'&&['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c)&&rows.length===10&&!rows.some(explicitOriginal)){
+  const fresh=ranked.filter(q=>!wasUsed(q));
+  const chosen=Object.entries(preferred).flatMap(([d,n])=>fresh.filter(q=>q.difficulty===d).slice(0,n));
+  if(chosen.length===10&&new Set(chosen.map(key)).size===10){
+   skippedLegacy=rows.filter(q=>!eligible(q)||!['kolay','orta','zor'].includes(q.difficulty)).length;
+   result=chosen.map(q=>({...q,options:q.options.slice()}));
+   rows=result.slice();rebuiltGeneratedExtra=true;
+  }
+ }
  // Preserve every locked row in its existing slot, and never reuse a prompt in one session.
  const seen=new Set(result.map(key));
  for(const level of ['zor','orta','kolay']){
@@ -95,7 +110,7 @@ function select(c,t,kind,rows,pool,used=[]){
  const final=result.map(q=>eligible(q)?ordered[idx++]:q);
  const counts=final.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{});
  const protectedSlots=rows.flatMap((q,i)=>eligible(q)?[]:[i]);
- root.__DURU_PEDAGOGY_LAST_SELECTION__={c,t,kind,counts,preferred,eligible:final.filter(eligible).length,authored:final.filter(q=>q.origin==='pedagogy-authored').length,protectedSlots:protectedSlots.length,sourceLockedSlots:protectedSlots.filter(i=>sourceLocked(rows[i])).length,candidateSupply:candidates.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}),protectedUnchanged:protectedSlots.every(i=>JSON.stringify(rows[i])===JSON.stringify(final[i])),deficit:Object.fromEntries(Object.entries(preferred).map(([d,n])=>[d,Math.max(0,n-(counts[d]||0))]))};
+ root.__DURU_PEDAGOGY_LAST_SELECTION__={c,t,kind,counts,preferred,eligible:final.filter(eligible).length,authored:final.filter(q=>q.origin==='pedagogy-authored').length,rebuiltGeneratedExtra,skippedLegacy,protectedSlots:protectedSlots.length,sourceLockedSlots:protectedSlots.filter(i=>sourceLocked(rows[i])).length,candidateSupply:candidates.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}),protectedUnchanged:protectedSlots.every(i=>JSON.stringify(rows[i])===JSON.stringify(final[i])),deficit:Object.fromEntries(Object.entries(preferred).map(([d,n])=>[d,Math.max(0,n-(counts[d]||0))]))};
  return final;
 }
 const core=root.__DURU_CORE_V6570__;
