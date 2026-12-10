@@ -110,7 +110,7 @@ const assert=require('node:assert/strict');
   console.log('QA_TOPIC '+JSON.stringify({course:row.c,topic:row.t,title:row.title,results:results.map(({balanceAudit,...x})=>x)}));
  }
  const followup=[];
- const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit'];
+ const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity'];
  const prototype=fs.readFileSync('tools/question-quality-draft-v6667.cjs','utf8');
  for(const scenario of extraCases){
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -119,7 +119,7 @@ const assert=require('node:assert/strict');
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(scenario+': '+e.message));p.on('dialog',d=>{dialogs.push(scenario+': '+d.message());if(d.type()==='confirm'&&(/Cevaplarını kesinleştirip/.test(d.message())||(scenario==='reward-bag'&&/satın alınsın mı|kullanıldı olarak/.test(d.message()))))d.accept().catch(()=>{});else d.dismiss().catch(()=>{});});
   await p.goto('http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
   await p.addScriptTag({content:prototype});
-  const result=await p.evaluate(({scenario})=>{
+  const result=await p.evaluate(async ({scenario})=>{
    const sample=()=>Array.from({length:10},(_,i)=>({id:'qa-mixed-'+i,c:i%2?'Türkçe':'Matematik',t:0,prompt:'Deneme '+i,answer:'doğru',options:['doğru','yanlış bir','yanlış iki','yanlış üç'],origin:'qa-original-draft',_qaGeneratedV6667:true}));
    const info=()=>{let qs=session?.qs||[],counts=[0,0,0,0];for(let q of qs){let p=q.options.indexOf(q.answer);if(p>=0)counts[p]++;}return {n:qs.length,counts,kind:session?.kind||null,courseSet:[...new Set(qs.map(q=>q.c))],visible:!!document.querySelector('.answer'),options:qs.map(q=>q.options),ids:qs.map(q=>q.id),index:session?.idx,selected:typeof chosenAnswer==='undefined'?null:chosenAnswer};};
    if(scenario==='gds-finish'||scenario==='wrong-gtt-finish'||scenario==='daily-scoped'){
@@ -193,6 +193,21 @@ const assert=require('node:assert/strict');
     const bagCorrect=document.querySelector('.reward-bag-item-v6600.waiting')?.textContent.includes('Sırası bekliyor')===true&&!document.querySelector('.reward-bag-item-v6600 button[onclick^="useReward"]');
     const txn=s2.transactions.map(x=>({type:x.type,rewardId:x.rewardId,amount:x.amount}));
     return {scenario,purchase,purchased,childReady,childCannotUse,parentCanUse,used,sushi1,sushi2,queueCorrect,firstUsed,waiting,bagCorrect,balance:s2.balance,inventory:s2.inventory,queue:s2.sushiQueue.map(x=>x.status),txn,pointsPreserved:state.points===initial,badgesPreserved:JSON.stringify(state.badges)===baseBadges};
+   }
+   if(scenario==='backup-integrity'){
+    const api=window.__DURU_SYNC_V646_TEST__,id='qa-source-byte-test',bytes=[0,1,2,127,128,255],stamp='2026-12-10T08:00:00Z';
+    state.points=321;state.done['Matematik|0']=stamp;state.badges=['first'];state.collection={qa:1};persist();
+    await v622PutFile(id,new File([new Uint8Array(bytes)],'qa-source.bin',{type:'application/octet-stream'}));
+    const backup=await api.buildFullBackup('qa'),item=backup.files.find(x=>x.id===id);
+    const copy=JSON.parse(JSON.stringify(backup)),valid=await api.validateBackupPayload(copy);
+    const exact=!!item&&item.size===bytes.length&&Array.from(atob(item.data),x=>x.charCodeAt(0)).join(',')===bytes.join(',')&&item.sha256.length===64;
+    const rejects=async change=>{const b=JSON.parse(JSON.stringify(copy));change(b);try{await api.validateBackupPayload(b);return false}catch(_){return true}};
+    const badHash=await rejects(b=>b.files.find(x=>x.id===id).data=btoa(String.fromCharCode(9,1,2,127,128,255)));
+    const badSize=await rejects(b=>b.files.find(x=>x.id===id).size++);
+    const badDuplicate=await rejects(b=>b.files.push(b.files[0]));
+    const badState=await rejects(b=>delete b.snapshot.appState.done);
+    const fresh=api.resetLearningSnapshot(copy.snapshot),sourceKept=copy.snapshot.appState.done['Matematik|0']===stamp&&fresh.appState.points===321&&fresh.appState.badges[0]==='first'&&Object.keys(fresh.appState.done).length===0;
+    return {scenario,valid,exact,badHash,badSize,badDuplicate,badState,sourceKept,files:backup.files.length,hash:item?.sha256};
    }
    if(scenario==='reset-audit'){
     const api=window.__DURU_SYNC_V646_TEST__,stamp='2026-12-10T08:00:00Z';
@@ -279,7 +294,7 @@ const assert=require('node:assert/strict');
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>{if(!a||!a.optimalTarget)return false;return a.total.invalid===0&&a.total.counts.reduce((n,x)=>n+x*x,0)===a.optimalTarget.reduce((n,x)=>n+x*x,0);};assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'nonoptimal full session distribution');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
- const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit'];
+ const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity'];
  for(const name of allFollowups){
   const entry=followup.find(x=>x.scenario===name);
   assert.ok(entry&&!entry.error,'missing or failed scenario: '+name);
@@ -310,6 +325,9 @@ const assert=require('node:assert/strict');
  assert.ok(reset.nonMutating&&reset.pointsPreserved&&reset.badgesPreserved&&reset.collectionPreserved&&reset.materialsPreserved&&reset.basicReset,'basic reset snapshot regression');
  assert.equal(reset.oldProgress.length,0,'reset leaves newer learning/reward fields behind');
  assert.ok(reset.allCleared&&reset.staleBlocked,'reset scope or stale cross-device replay regression');
+ const backup=followup.find(x=>x.scenario==='backup-integrity');
+ console.log('QA_BACKUP_INTEGRITY '+JSON.stringify(backup));
+ assert.ok(backup.valid&&backup.exact&&backup.badHash&&backup.badSize&&backup.badDuplicate&&backup.badState&&backup.sourceKept,'backup byte integrity and validation');
  assert.ok(dg.pool===5&&dg.sourceExact&&dg.today&&dg.scoped&&dg.noYesterday,'daily GTT date and course scope');
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
  const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
