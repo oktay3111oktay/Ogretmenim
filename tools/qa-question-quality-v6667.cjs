@@ -110,13 +110,13 @@ const assert=require('node:assert/strict');
   console.log('QA_TOPIC '+JSON.stringify({course:row.c,topic:row.t,title:row.title,results:results.map(({balanceAudit,...x})=>x)}));
  }
  const followup=[];
- const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped'];
+ const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit'];
  const prototype=fs.readFileSync('tools/question-quality-draft-v6667.cjs','utf8');
  for(const scenario of extraCases){
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try{
   await ctx.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;if(!localStorage.getItem('qa-seeded')){localStorage.setItem('qa-seeded','yes');localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,done:{},history:{},scores:{},mistakes:{},badges:[],collection:{},materials:{},unlockAllV651:true,migrations:{mathOfficialV67:true}}));}});
-  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(scenario+': '+e.message));p.on('dialog',d=>{dialogs.push(scenario+': '+d.message());if(d.type()==='confirm'&&/Cevaplarını kesinleştirip/.test(d.message()))d.accept().catch(()=>{});else d.dismiss().catch(()=>{});});
+  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(scenario+': '+e.message));p.on('dialog',d=>{dialogs.push(scenario+': '+d.message());if(d.type()==='confirm'&&(/Cevaplarını kesinleştirip/.test(d.message())||(scenario==='reward-bag'&&/satın alınsın mı|kullanıldı olarak/.test(d.message()))))d.accept().catch(()=>{});else d.dismiss().catch(()=>{});});
   await p.goto('http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
   await p.addScriptTag({content:prototype});
   const result=await p.evaluate(({scenario})=>{
@@ -170,6 +170,37 @@ const assert=require('node:assert/strict');
     const pool=daily.dailyWrongPool('Matematik');startDailyWrongGttV6666('Matematik');
     const rows=session.qs,sourceExact=rows.length===5&&rows.every(q=>pool.some(x=>x.id===q.id&&x.answer===q.answer&&x.prompt===q.prompt));
     return {scenario,pool:pool.length,sourceExact,today:session._dailyWrongDayV6666===daily.dayKey(),scoped:rows.every(q=>q.c==='Matematik'),noYesterday:rows.every(q=>q.id!=='old-wrong')};
+   }
+   if(scenario==='reward-bag'){
+    const api=window.__DURU_REWARD_STORE_V6600_TEST__,{store}=api.ensureStore(true);
+    store.balance=1200;store.inventory={};store.sushiQueue=[];store.transactions=[];store.sushiAdventureV6649={saved:0,rate:0,claims:{},days:{},newTopics:{},firstUsed:{}};
+    persist();home();
+    const initial=state.points,baseBadges=JSON.stringify(state.badges),purchase=api.purchase('korebe');
+    const purchased=api.ensureStore().store.balance===1100&&api.bagCount(api.ensureStore().store)===1;
+    window.openRewardStoreV6600('bag');
+    const bag=document.querySelector('.reward-bag-item-v6600'),childReady=bag?.textContent.includes('Kullanıma hazır')&&!bag.querySelector('button[onclick^="useReward"]');
+    const childCannotUse=api.useReward('korebe')===false&&api.bagCount(api.ensureStore().store)===1;
+    parentView();const parentButton=document.querySelector('button[onclick="useRewardV6600(\'korebe\')"]');
+    const parentCanUse=!!parentButton;parentButton?.click();
+    const used=api.bagCount(api.ensureStore().store)===0&&api.ensureStore().store.balance===1100;
+    const sushi1=api.purchase('evde-sushi'),sushi2=api.purchase('restoranda-sushi');
+    const s1=api.ensureStore().store,first=s1.sushiQueue[0],second=s1.sushiQueue[1];
+    const queueCorrect=first?.status==='ready'&&second?.status==='queued'&&s1.balance===400;
+    parentView();const firstUsed=api.useReward('evde-sushi',first.id);
+    const s2=api.ensureStore().store,after=s2.sushiQueue[1];
+    const waiting=after.status==='waiting'&&Date.parse(after.availableAt)>Date.now()&&api.useReward('restoranda-sushi',after.id)===false;
+    window.openRewardStoreV6600('bag');
+    const bagCorrect=document.querySelector('.reward-bag-item-v6600.waiting')?.textContent.includes('Sırası bekliyor')===true&&!document.querySelector('.reward-bag-item-v6600 button[onclick^="useReward"]');
+    const txn=s2.transactions.map(x=>({type:x.type,rewardId:x.rewardId,amount:x.amount}));
+    return {scenario,purchase,purchased,childReady,childCannotUse,parentCanUse,used,sushi1,sushi2,queueCorrect,firstUsed,waiting,bagCorrect,balance:s2.balance,inventory:s2.inventory,queue:s2.sushiQueue.map(x=>x.status),txn,pointsPreserved:state.points===initial,badgesPreserved:JSON.stringify(state.badges)===baseBadges};
+   }
+   if(scenario==='reset-audit'){
+    const api=window.__DURU_SYNC_V646_TEST__,stamp='2026-12-10T08:00:00Z';
+    const input={schemaVersion:1,appState:{points:321,badges:['first'],badgeDesigns:{first:{title:'QA'}},collection:{x:1},materials:{x:'source'},done:{'Matematik|0':stamp},scores:{'Matematik|0':90},wrongQuestionLogV651:[{id:'qa'}],performanceV6657:{qa:{finalizedAt:stamp}},learningArchiveV6663:{qa:{id:'qa'}},turkishV6520:{completed:{a:stamp},schoolDone:{a:{0:true}}},languageBankV6550:{attempts:{a:2},speaking:{a:stamp}},religionBankV6560:{attempts:{a:2}},coreBankAttemptsV6570:{a:2},dailyStudyV6519:{active:true,segments:{a:{total:10}}},blindMansBuffRewardsV6530:{rights:1,rewardStoreV6600:{balance:100,inventory:{korebe:1}}}},aux:{activeTest:{id:'qa'},testRecovery:[{id:'qa'}],gtt:{a:true}}};
+    const before=JSON.stringify(input),out=api.resetLearningSnapshot(input),a=out.appState;
+    const oldProgress=['performanceV6657','learningArchiveV6663','turkishV6520','languageBankV6550','religionBankV6560','coreBankAttemptsV6570','dailyStudyV6519','blindMansBuffRewardsV6530'].filter(k=>JSON.stringify(a[k])===JSON.stringify(input.appState[k]));
+    const pathCoverage=oldProgress.map(k=>({field:k,protectedFromStaleReplay:api.isLearningProgressPath(['appState',k])}));
+    return {scenario,nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
    }
    if(scenario==='protected-balance'){
     const keyed={...sample()[0],id:'fixed',answer:'D',options:['A','B','C','D'],privateSource:{sourceId:'qa-fixed'}};
@@ -229,6 +260,10 @@ const assert=require('node:assert/strict');
     return {tabs,allCount,filteredCount,expected,progress,allIds,detailCount,returned,dailyCount,dailyIds,dailyHeading,dailyBack,homeAfter:!!document.querySelector('.teacher-gtt-card')};
    },{id:result.result.id});
   }
+  if(scenario==='reward-bag'&&result.txn){
+   await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_REWARD_STORE_V6600_TEST__);
+   result.afterReload=await p.evaluate(()=>{const {store}=window.__DURU_REWARD_STORE_V6600_TEST__.ensureStore();return {balance:store.balance,inventory:store.inventory,queue:store.sushiQueue.map(x=>x.status),txn:store.transactions.map(x=>({type:x.type,rewardId:x.rewardId,amount:x.amount}))};});
+  }
   delete result.options;delete result.ids;followup.push(result);
   }catch(e){followup.push({scenario,error:String(e)});}finally{await ctx.close();}
  }
@@ -238,7 +273,7 @@ const assert=require('node:assert/strict');
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>{if(!a||!a.optimalTarget)return false;return a.total.invalid===0&&a.total.counts.reduce((n,x)=>n+x*x,0)===a.optimalTarget.reduce((n,x)=>n+x*x,0);};assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'nonoptimal full session distribution');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
- const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped'];
+ const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit'];
  for(const name of allFollowups){
   const entry=followup.find(x=>x.scenario===name);
   assert.ok(entry&&!entry.error,'missing or failed scenario: '+name);
@@ -262,6 +297,12 @@ const assert=require('node:assert/strict');
  assert.ok(gds.afterReload?.records===1&&gds.afterReload.complete&&gds.afterReload.net===gds.result.net&&gds.afterReload.points===gds.pointsAfter&&gds.afterReload.passed,'GDS persistence or duplicate reward after reload');
  const panel=gds.analysis;
  assert.ok(panel?.tabs.length===6&&panel.progress&&panel.allCount==='20 / 18 / 2'&&panel.filteredCount.split(' / ')[0]===String(panel.expected)&&panel.allIds.includes(gds.result.id)&&panel.allIds.includes('qa-past-gds')&&panel.detailCount===10&&panel.returned&&panel.dailyCount==='10 / 9 / 1'&&panel.dailyIds.includes(gds.result.id)&&!panel.dailyIds.includes('qa-past-gds')&&panel.dailyHeading.includes('Günlük Performans')&&panel.dailyBack&&panel.homeAfter,'analysis panel filters or navigation');
+ const reward=followup.find(x=>x.scenario==='reward-bag'),reset=followup.find(x=>x.scenario==='reset-audit');
+ console.log('QA_REWARD_RESET '+JSON.stringify({reward,reset}));
+ assert.ok(reward.purchase&&reward.purchased&&reward.childReady&&reward.childCannotUse&&reward.parentCanUse&&reward.used&&reward.sushi1&&reward.sushi2&&reward.queueCorrect&&reward.firstUsed&&reward.waiting&&reward.bagCorrect&&reward.pointsPreserved&&reward.badgesPreserved,'reward purchase/bag/parent use/queue regression');
+ assert.deepEqual(reward.afterReload,{balance:reward.balance,inventory:reward.inventory,queue:reward.queue,txn:reward.txn},'reward persistence');
+ assert.ok(reset.nonMutating&&reset.pointsPreserved&&reset.badgesPreserved&&reset.collectionPreserved&&reset.materialsPreserved&&reset.basicReset,'basic reset snapshot regression');
+ assert.equal(reset.oldProgress.length,0,'reset leaves newer learning/reward fields behind');
  assert.ok(dg.pool===5&&dg.sourceExact&&dg.today&&dg.scoped&&dg.noYesterday,'daily GTT date and course scope');
  assert.ok(audit.bankRows.every(r=>!r.error),'bank audit errors');
  const expectedCount=audit.bankRows.reduce((n,r)=>n+2+(r.school?.length||0),0);
