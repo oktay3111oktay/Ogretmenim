@@ -99,7 +99,7 @@ const assert=require('node:assert/strict');
      p.completed=Object.fromEntries(tr.curriculum.map(x=>[x.id,'2026-12-10T00:00:00Z']));
     }
     delete state.pendingSession;state.optionalRetrySessionsV6516={};localStorage.removeItem('duru_teacher_active_test_v617');
-    session=null;chosenAnswer=null;window.__DURU_QA_LAST_BALANCE__=null;window.__DURU_PEDAGOGY_LAST_SELECTION__=null;
+    session=null;chosenAnswer=null;window.__DURU_QA_LAST_BALANCE__=null;window.__DURU_PEDAGOGY_LAST_SELECTION__=null;window.__DURU_PEDAGOGY_MIXED_SELECTION__=null;
    };
    const snapshot=q=>JSON.stringify([q.prompt,q.answer,q.options,q.visualUrl||'',q.privateSource?.sourceId||'']);
    const cases=[{kind:'normal',part:null},{kind:'extra',part:null},...Array.from({length:schoolCount},(_,part)=>({kind:'school',part}))];
@@ -129,7 +129,16 @@ const assert=require('node:assert/strict');
      const visible=!!document.querySelector('.answer');
      const difficulty=qs.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}), authoredCount=qs.filter(q=>q.origin==='pedagogy-authored').length,reviewRequired=qs.filter(q=>q.difficultyStatus==='individual-review-required').length;
      const selection=window.__DURU_PEDAGOGY_LAST_SELECTION__||null;
-     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,difficulty,authoredCount,reviewRequired,selection,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
+     const mix=window.__DURU_PEDAGOGY_MIXED_SELECTION__;
+     let mixed=null;
+     if(mix&&mix.c===c&&mix.t===t&&mix.kind===kind){
+       const expectedSource=window.__DURU_V649_TEST__?.exact?.(c,t)?.slice(0,5)||[];
+       const source=qs.slice(5);
+       const practice=qs.slice(0,5);
+       const practiceDifficulty=practice.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{});
+       mixed={sourceCount:source.length,practiceCount:practice.length,sourceMatch:expectedSource.length===5&&JSON.stringify(source.map(snapshot))===JSON.stringify(expectedSource.map(snapshot)),practiceDifficulty,target:{kolay:2,orta:2,zor:1},allPracticeEligible:practice.every(q=>window.__DURU_PEDAGOGY_V6668__?.eligible(q)),reviewRequired:practice.filter(q=>q.difficultyStatus==='individual-review-required').length};
+     }
+     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,difficulty,authoredCount,reviewRequired,selection,mixed,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
      if(qs.length&&visible){const q=qs[0],pos=q.options.indexOf(q.answer);document.querySelectorAll('.answer')[pos]?.click();result.clickAccepted=chosenAnswer===q.answer&&!document.getElementById('next')?.disabled;}
      // Complete every real session through its visible answer, review, and submit controls.
      // Keep the original question payload unchanged and verify score and archived result.
@@ -342,8 +351,16 @@ const assert=require('node:assert/strict');
  console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
  const pedagogyGate=sessions.map(x=>{
  const protectedSchool=x.kind==='school',protectedSourceOnly=!protectedSchool&&x.n>0&&x.selection?.sourceLockedSlots===x.n&&x.selection?.protectedUnchanged===true,protectedTest=protectedSchool||protectedSourceOnly,target=x.kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
- const d=x.difficulty||{},deficit=Object.fromEntries(Object.entries(target).map(([k,n])=>[k,Math.max(0,n-(d[k]||0))]));
- const reasons=protectedSchool?(x.sourceMatch===true?[]:['source-content-changed']):protectedSourceOnly?[]:[
+ const d=x.mixed?x.mixed.practiceDifficulty:x.difficulty||{},actualTarget=x.mixed?x.mixed.target:target,deficit=Object.fromEntries(Object.entries(actualTarget).map(([k,n])=>[k,Math.max(0,n-(d[k]||0))]));
+ const reasons=protectedSchool?(x.sourceMatch===true?[]:['source-content-changed']):protectedSourceOnly?[]:x.mixed?[
+  ...(x.mixed.sourceMatch!==true?['mixed-source-content-changed']:[]),
+  ...(x.mixed.sourceCount!==5||x.mixed.practiceCount!==5||!x.mixed.allPracticeEligible?['mixed-inventory-invalid']:[]),
+  ...(Object.values(deficit).some(Boolean)?['mixed-practice-quota-not-met']:[]),
+  ...(x.mixed.reviewRequired?['individual-review-required']:[]),
+  ...(d.etiketsiz?['difficulty-unclassified']:[]),
+  ...(!x.balanced?['answer-position-imbalance']:[]),
+  ...(x.duplicates?['duplicate-question']:[])
+ ]:[
   ...(!x.selection?['selection-not-exercised']:[]),
   ...(x.selection?.protectedUnchanged===false?['protected-slot-changed']:[]),
   ...(Object.values(deficit).some(Boolean)?['difficulty-quota-not-met']:[]),
@@ -352,7 +369,7 @@ const assert=require('node:assert/strict');
   ...(!x.balanced?['answer-position-imbalance']:[]),
   ...(x.duplicates?['duplicate-question']:[])
  ];
- return {c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,status:protectedTest?(reasons.length?'fail':'protected'):(reasons.length?'fail':'pass-provisional'),protection:protectedSchool?'school-original':protectedSourceOnly?'source-only-normal-extra':null,reasons,deficit:protectedTest?null:deficit,difficulty:d,selection:x.selection,authored:x.authoredCount||0};
+ return {c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,status:protectedTest?(reasons.length?'fail':'protected'):(reasons.length?'fail':'pass-provisional'),protection:protectedSchool?'school-original':protectedSourceOnly?'source-only-normal-extra':x.mixed?'mixed-original-source-and-graded-practice':null,reasons,deficit:protectedTest?null:deficit,difficulty:d,selection:x.selection,mixed:x.mixed,authored:x.authoredCount||0};
  });
  const gateSummary=pedagogyGate.reduce((o,x)=>{const c=o[x.c]??={total:0,protected:0,passed:0,failed:0,deficits:{kolay:0,orta:0,zor:0},reasons:{}};c.total++;if(x.status==='protected')c.protected++;else if(x.status==='pass-provisional')c.passed++;else c.failed++;for(const [k,n] of Object.entries(x.deficit||{}))c.deficits[k]+=n;for(const why of x.reasons)c.reasons[why]=(c.reasons[why]||0)+1;return o;},{});
  console.log('QA_PEDAGOGY_RELEASE_GATE '+JSON.stringify({total:pedagogyGate.length,protected:pedagogyGate.filter(x=>x.status==='protected').length,passed:pedagogyGate.filter(x=>x.status==='pass-provisional').length,failed:pedagogyGate.filter(x=>x.status==='fail').length,byCourse:gateSummary}));
