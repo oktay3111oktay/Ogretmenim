@@ -424,3 +424,5 @@ const assert=require('node:assert/strict');
 // Revalidate 459-item authored bank after all German and English topic additions.
 
 // Revalidate all sessions with the expanded 549-item bank, including all 30 religion and biography topics.
+
+// Recheck all 464 sessions with 1,032 curriculum practice items, including the expanded mathematics bank.
