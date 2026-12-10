@@ -430,3 +430,5 @@ const assert=require('node:assert/strict');
 // Check that generated core extra selections prefer a fresh, graded set without replacing explicit source tests.
 
 // Recheck all 464 sessions with 1,312 authored items after expansion of science and social studies.
+
+// Verify all 464 sessions after adding the full 22-topic Turkish practice bank (1,455 authored items overall).
