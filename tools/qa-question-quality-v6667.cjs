@@ -180,7 +180,7 @@ const assert=require('node:assert/strict');
     window.openRewardStoreV6600('bag');
     const bag=document.querySelector('.reward-bag-item-v6600'),childReady=bag?.textContent.includes('Kullanıma hazır')&&!bag.querySelector('button[onclick^="useReward"]');
     const childCannotUse=api.useReward('korebe')===false&&api.bagCount(api.ensureStore().store)===1;
-    parentView();const parentButton=document.querySelector('button[onclick="useRewardV6600(\'korebe\')"]');
+    parentView();const parentButton=[...document.querySelectorAll('button[onclick^="useRewardV6600"]')].find(b=>b.getAttribute('onclick')==="useRewardV6600('korebe')");
     const parentCanUse=!!parentButton;parentButton?.click();
     const used=api.bagCount(api.ensureStore().store)===0&&api.ensureStore().store.balance===1100;
     const sushi1=api.purchase('evde-sushi'),sushi2=api.purchase('restoranda-sushi');
