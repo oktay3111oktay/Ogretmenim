@@ -121,12 +121,12 @@ function mountAnalysisTabs(){
   if(filters){const period=filters.querySelector('select');period?.remove();if(filter.course)filters.querySelectorAll('select')[1]?.remove();}
   if(metrics)metrics.hidden=true;
   for(const node of [...header.querySelectorAll('p.muted')])if(node!==subtitle)node.hidden=true;
-  const pr=document.createElement('section');pr.className='card pf-panel';pr.innerHTML=progressApi?.markup?.(filter.course)||'<p>İlerleme özeti henüz yüklenmedi.</p>';header.after(pr);
+  const pr=document.createElement('section');pr.id='analysis-progress-v6663';pr.className='card pf-panel';pr.innerHTML=progressApi?.markup?.(filter.course)||'<p>İlerleme özeti henüz yüklenmedi.</p>';header.after(pr);
   const label=document.createElement('p');label.className='muted';label.textContent='Müfredatın tamamı · tarih filtresinden bağımsız';title.after(label);
  }else if(activeTab==='overview'){
   if(metrics){const m=document.createElement('div');m.className='pf-metric';m.innerHTML='<small>Müfredat ilerlemesi · tüm dönem</small><strong>'+asPct(pc(done,total))+'</strong><small>'+done+' / '+total+' konu</small>';metrics.prepend(m);}
   const pr=document.createElement('section');pr.className='card pf-panel';pr.innerHTML='<h2>📚 Derslerin tamamlanma oranı</h2>'+rows.map(r=>'<div class="veli-progress-row"><div class="veli-progress-head"><strong>'+esc(r.icon+' '+r.name)+'</strong><b>%'+r.percent+'</b></div><div class="veli-progress-track"><span style="width:'+r.percent+'%"></span></div><small>'+r.completed+' / '+r.count+' konu</small></div>').join('');header.after(pr);
- }else if(metrics){metrics.hidden=activeTab!=='success';}
+ }else if(metrics){metrics.hidden=activeTab!=='success'&&activeTab!=='time';if(activeTab==='time')for(const m of metrics.children)m.hidden=!/Aktif test süresi|İlk çözüm \/ soru/.test(m.textContent);}
  const targets={overview:['Başarı trendi','Öğretmenimin değerlendirmesi'],progress:[],success:['Ders ve konu başarısı','Başarı trendi','Öğretmenimin değerlendirmesi'],time:['Zaman yönetimi'],focus:['Paragraf performansı','Dikkat ve odak','Öğretmenimin değerlendirmesi'],tests:['Testler']}[activeTab];
  for(const section of sections.slice(1)){const t=section.querySelector('h2')?.textContent||'';section.hidden=!targets.some(k=>t.includes(k));}
  if(activeTab==='tests')mountArchiveSummary(header);
@@ -138,17 +138,17 @@ function mountArchiveSummary(header){
  const section=document.createElement('section');section.className='card pf-panel';section.innerHTML='<h2>🗂 Öğrenme kayıt arşivi</h2><div class="pf-metrics">'+metric('Arşiv olayları',events.length)+metric('Test denemeleri',ids.size)+metric('Kesinleşmemiş / yarım kalan', [...ids].filter(id=>!ends.has(id)).length)+metric('Ders ziyaretleri',events.filter(e=>e.type==='lesson.open').length)+'</div><p class="muted">Arşiv güncellemeden itibaren ölçülen kayıtları gösterir. Mevcut eski testler aşağıdaki listede korunur. Arşiv sayıları tüm dönemdir.</p><button type="button" id="analysis-export-v6663">⬇ Ham logları indir (JSON)</button><p id="analysis-storage-v6663" class="muted"></p>';
  header.after(section);section.querySelector('button').onclick=exportLearningArchive;
  const msg=section.querySelector('#analysis-storage-v6663');msg.textContent='Arşiv: '+Math.round(JSON.stringify(state.learningArchiveV6663||{}).length/1024)+' KB. Düzenli tam yedek almanızı öneririz.';
- if(archiveError)msg.textContent+=' ⚠ '+archiveError;
+ if(archiveError)msg.textContent+=' ⚠ '+archiveError;else if(JSON.stringify(state).length>1700000)msg.textContent+=' ⚠ Cihaz depolama sınırına yaklaşılmış olabilir; tam yedek alın.';
  const unfinished=[...ids].filter(id=>!ends.has(id)).map(id=>events.find(e=>e.type==='test.open'&&e.testId===id)).filter(e=>!filter.course||e.course===filter.course);
  if(unfinished.length){const details=document.createElement('details');details.innerHTML='<summary>Yarım kalan denemeler ('+unfinished.length+')</summary>'+unfinished.map(e=>'<p>'+esc(e.at.slice(0,16).replace('T',' '))+' · '+esc(e.course||'')+' · '+esc(e.kind||'')+' · '+esc(e.topicName||'')+'</p>').join('');section.append(details);}
 }
 const analysisStyle=document.createElement('style');analysisStyle.textContent=
-'.analysis-menu-v6663{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 22px;padding:2px 2px 8px}.analysis-tile-v6663{box-sizing:border-box;width:100%;height:126px;min-height:126px;max-height:126px;border-radius:19px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:7px 4px!important;color:white!important;text-shadow:0 1px 3px #0009;background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 74%,white),var(--ac) 48%,var(--ad))!important;border:1px solid #ffffff70!important;box-shadow:0 7px 0 var(--ad),0 10px 14px #0003,inset 0 2px 2px #fff7!important;transition:transform .14s,box-shadow .14s;font-size:clamp(12px,3.5vw,16px);font-weight:850;line-height:1.18;text-align:center}.analysis-tile-v6663:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ad),0 3px 5px #0003!important}.analysis-tile-v6663[aria-selected=true]{outline:3px solid #f8dc73;outline-offset:2px}.analysis-icon-v6663{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;font-size:34px;border-radius:17px;background:linear-gradient(145deg,#ffffff86,#ffffff12);border:1px solid #ffffff66;box-shadow:0 5px 0 #0003,inset 0 2px 3px #fff7;filter:drop-shadow(0 3px 2px #0002)}.analysis-tile-v6663:focus-visible{outline:3px solid #f8dc73;outline-offset:3px}.analysis-entry-v6663{background:linear-gradient(145deg,#8b80ff,#4338ca)!important;color:white!important;box-shadow:0 4px 0 #312e81,0 7px 10px #0003}.pf-panel[hidden],.pf-metrics[hidden],.pf-panel p[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.analysis-tile-v6663{transition:none}}';document.head.append(analysisStyle);
+'.analysis-menu-v6663{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 22px;padding:2px 2px 8px}.analysis-tile-v6663{box-sizing:border-box;width:100%;height:126px;min-height:126px;max-height:126px;border-radius:19px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:7px 4px!important;color:white!important;text-shadow:0 1px 3px #0009;background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 74%,white),var(--ac) 48%,var(--ad))!important;border:1px solid #ffffff70!important;box-shadow:0 7px 0 var(--ad),0 10px 14px #0003,inset 0 2px 2px #fff7!important;transition:transform .14s,box-shadow .14s;font-size:clamp(12px,3.5vw,16px);font-weight:850;line-height:1.18;text-align:center}.analysis-tile-v6663:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ad),0 3px 5px #0003!important}.analysis-tile-v6663[aria-selected=true]{outline:3px solid #f8dc73;outline-offset:2px}.analysis-icon-v6663{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;font-size:34px;border-radius:17px;background:linear-gradient(145deg,#ffffff86,#ffffff12);border:1px solid #ffffff66;box-shadow:0 5px 0 #0003,inset 0 2px 3px #fff7;filter:drop-shadow(0 3px 2px #0002)}.analysis-tile-v6663:focus-visible{outline:3px solid #f8dc73;outline-offset:3px}.analysis-entry-v6663{background:linear-gradient(145deg,#8b80ff,#4338ca)!important;color:white!important;box-shadow:0 4px 0 #312e81,0 7px 10px #0003}.pf-panel[hidden],.pf-metrics[hidden],.pf-panel p[hidden],.pf-metric[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.analysis-tile-v6663{transition:none}}';document.head.append(analysisStyle);
 
 
 // Append-only learning event records, kept in appState for existing full backups and cloud sync.
 const ARCHIVE='learningArchiveV6663';
-let archiveError='',lastCheckpoint='',lessonVisit=null,lessonTick=0,lessonMs=0;
+let archiveError='',lastCheckpoint=new Map(),lessonVisit=null,lessonTick=0,lessonMs=0;
 const archiveClone=x=>JSON.parse(JSON.stringify(x));
 function archiveWarn(e){
  archiveError='Cihaz depolamasına kayıt yapılamadı. Tam yedek alın.';
@@ -182,8 +182,13 @@ function ensureArchiveTest(s=session){
 function checkpoint(stage){
  const s=session,testId=ensureArchiveTest(s);if(!testId)return;
  const p=get(s),detail={testId,stage,kind:s.kind,index:s.idx,selected:chosenAnswer??null,answers:s.answers||[],pending:(s.pending||[]).map(q=>questionId(q)),phase:p?.phase||'',finalizedAt:p?.finalizedAt||null,completedAt:p?.completedAt||null,overviewMs:p?.overviewMs||0,questions:p?.questions?.map(q=>({id:q.id,first:q.first,final:q.final,firstMs:q.firstMs,reviewMs:q.reviewMs,repairMs:q.repairMs,reviewVisits:q.reviewVisits,retries:q.retries,hints:q.hints,explanations:q.explanations,flag:q.flag,eligible:q.eligible}))||[],alerts:p?.alerts||[]};
- const signature=JSON.stringify(detail);if(signature===lastCheckpoint)return;lastCheckpoint=signature;
- archiveEvent('test.checkpoint',detail);
+ const previous=lastCheckpoint.get(testId);
+ if(previous&&JSON.stringify(previous)===JSON.stringify(detail))return;
+ const changes={testId,stage,encoding:previous?'delta-v1':'full-v1'};
+ for(const [k,value] of Object.entries(detail)){if(k==='questions'||k==='testId'||k==='stage')continue;if(!previous||JSON.stringify(previous[k])!==JSON.stringify(value))changes[k]=value;}
+ changes.questions=detail.questions.flatMap((q,index)=>!previous||JSON.stringify(previous.questions[index])!==JSON.stringify(q)?[{index,...q}]:[]);
+ lastCheckpoint.set(testId,archiveClone(detail));
+ archiveEvent('test.checkpoint',changes);
 }
 const archiveRecord=window.recordTestV617;
 if(typeof archiveRecord==='function')window.recordTestV617=recordTestV617=function(stage){if(session?.qs?.length){try{checkpoint(stage)}catch(e){archiveWarn(e)}}return archiveRecord.apply(this,arguments)};
@@ -204,9 +209,9 @@ function flushLesson(reason,close=false){if(!lessonVisit)return;lessonClock();ar
 const archiveLesson=window.lesson;
 window.lesson=lesson=function(i,part=0){flushLesson('navigate',true);const r=archiveLesson.apply(this,arguments);if(view==='lesson'){const card=app.querySelector('.lesson-new-card')||app.querySelector('.lesson-card')||app.querySelector('.tr-lesson-card-v6520');lessonVisit={id:id(),course,topic:Number(i),part:Number(part)||0};lessonMs=0;lessonTick=!document.hidden&&document.hasFocus()?performance.now():0;archiveEvent('lesson.open',{visitId:lessonVisit.id,course,topic:Number(i),topicName:topics[course]?.[i]?.[0]||'',part:Number(part)||0,heading:card?.querySelector('h1,h2,h3')?.textContent||'',lessonText:card?.querySelector('.lesson-body')?.textContent||card?.innerText||''});}return r};
 for(const name of ['home','openCourse','startQuiz','parentView','openMaterials']){const old=window[name];if(typeof old!=='function')continue;window[name]=function(){if(lessonVisit)flushLesson(name,true);if(name==='home'&&view==='test'&&session?.qs?.length){const testId=ensureArchiveTest();if(testId){checkpoint('pause');archiveEvent('test.pause',{testId,index:session.idx});}}return old.apply(this,arguments)};}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(lessonVisit)flushLesson('hidden');if(view==='test'&&session?.qs?.length)checkpoint('hidden');}else if(lessonVisit&&view==='lesson')lessonTick=performance.now();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(lessonVisit)flushLesson('hidden');if(view==='test'&&session?.qs?.length)checkpoint('hidden');}else if(lessonVisit&&view==='lesson'&&!lessonTick)lessonTick=performance.now();});
 window.addEventListener('blur',()=>{if(lessonVisit)flushLesson('blur')});
-window.addEventListener('focus',()=>{if(lessonVisit&&view==='lesson'&&!document.hidden)lessonTick=performance.now()});
+window.addEventListener('focus',()=>{if(lessonVisit&&view==='lesson'&&!document.hidden&&!lessonTick)lessonTick=performance.now()});
 window.addEventListener('pagehide',()=>{if(lessonVisit)flushLesson('pagehide');if(view==='test'&&session?.qs?.length)checkpoint('pagehide')});
 setInterval(()=>{if(lessonVisit){if(view!=='lesson')flushLesson('screen-change',true);else if(lessonTick)flushLesson('interval')}},30000);
 window.__DURU_LEARNING_ARCHIVE_V6663__={events:()=>Object.values(state[ARCHIVE]||{}),checkpoint,exportLearningArchive};

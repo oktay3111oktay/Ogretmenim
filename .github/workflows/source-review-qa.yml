@@ -7,6 +7,7 @@ on:
       - 'tools/qa-source-review-v6643.cjs'
       - 'tools/qa-sushi-v6649.cjs'
       - 'tools/qa-source-score-v6655.cjs'
+      - 'tools/qa-performance-v6657.cjs'
       - '.github/workflows/source-review-qa.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +28,7 @@ jobs:
       - name: Run isolated browser regression
         run: |
           python3 -m http.server 8765 --directory dist > /tmp/ogretmenim-http.log 2>&1 &
+          node tools/qa-performance-v6657.cjs
           node tools/qa-sushi-v6649.cjs
           node tools/qa-source-review-v6643.cjs
           node tools/qa-source-score-v6655.cjs
