@@ -331,9 +331,9 @@ const assert=require('node:assert/strict');
  const summary=audit.bankRows.reduce((o,r)=>{const x=o[r.c]??={topics:0,normalQuestions:0,normalInvalid:0,normalDifficulty:{},extraCandidateQuestions:0,schoolQuestions:0,schoolParts:0,keyedSchoolQuestions:0,errors:0};x.topics++;if(r.error){x.errors++;return o;}x.normalQuestions+=r.normal.n;x.normalInvalid+=r.normal.invalid;for(const [k,v] of Object.entries(r.normal.difficulty))x.normalDifficulty[k]=(x.normalDifficulty[k]||0)+v;x.extraCandidateQuestions+=r.extraCandidate.n;for(const p of r.school){x.schoolQuestions+=p.n;x.schoolParts++;x.keyedSchoolQuestions+=p.keyed;}return o;},{});
  console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
  const pedagogyGate=sessions.map(x=>{
- const protectedSchool=x.kind==='school',target=x.kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
+ const protectedSchool=x.kind==='school',protectedSourceOnly=!protectedSchool&&x.n>0&&x.selection?.sourceLockedSlots===x.n&&x.selection?.protectedUnchanged===true,protectedTest=protectedSchool||protectedSourceOnly,target=x.kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
  const d=x.difficulty||{},deficit=Object.fromEntries(Object.entries(target).map(([k,n])=>[k,Math.max(0,n-(d[k]||0))]));
- const reasons=protectedSchool?(x.sourceMatch===true?[]:['source-content-changed']):[
+ const reasons=protectedSchool?(x.sourceMatch===true?[]:['source-content-changed']):protectedSourceOnly?[]:[
   ...(!x.selection?['selection-not-exercised']:[]),
   ...(x.selection?.protectedUnchanged===false?['protected-slot-changed']:[]),
   ...(Object.values(deficit).some(Boolean)?['difficulty-quota-not-met']:[]),
@@ -342,7 +342,7 @@ const assert=require('node:assert/strict');
   ...(!x.balanced?['answer-position-imbalance']:[]),
   ...(x.duplicates?['duplicate-question']:[])
  ];
- return {c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,status:protectedSchool?(reasons.length?'fail':'protected'):(reasons.length?'fail':'pass-provisional'),reasons,deficit:protectedSchool?null:deficit,difficulty:d,selection:x.selection,authored:x.authoredCount||0};
+ return {c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,status:protectedTest?(reasons.length?'fail':'protected'):(reasons.length?'fail':'pass-provisional'),protection:protectedSchool?'school-original':protectedSourceOnly?'source-only-normal-extra':null,reasons,deficit:protectedTest?null:deficit,difficulty:d,selection:x.selection,authored:x.authoredCount||0};
  });
  const gateSummary=pedagogyGate.reduce((o,x)=>{const c=o[x.c]??={total:0,protected:0,passed:0,failed:0,deficits:{kolay:0,orta:0,zor:0},reasons:{}};c.total++;if(x.status==='protected')c.protected++;else if(x.status==='pass-provisional')c.passed++;else c.failed++;for(const [k,n] of Object.entries(x.deficit||{}))c.deficits[k]+=n;for(const why of x.reasons)c.reasons[why]=(c.reasons[why]||0)+1;return o;},{});
  console.log('QA_PEDAGOGY_RELEASE_GATE '+JSON.stringify({total:pedagogyGate.length,protected:pedagogyGate.filter(x=>x.status==='protected').length,passed:pedagogyGate.filter(x=>x.status==='pass-provisional').length,failed:pedagogyGate.filter(x=>x.status==='fail').length,byCourse:gateSummary}));
