@@ -54,7 +54,7 @@ const assert=require('node:assert/strict');
      if(kind==='school'){if(c==='Türkçe')window.startTurkishSchoolV6520(t);else window.startSchoolTestV6519(c,t,0);}else startQuiz(c,t,kind);
      const qs=session?.qs||[],counts=[0,0,0,0];let invalid=0;
      for(const q of qs){const p=q.options.indexOf(q.answer);if(p<0||p>3)invalid++;else counts[p]++;}
-     return {c,t,kind,n:qs.length,counts,invalid,actualKind:session?.kind||null,visible:!!document.querySelector('.answer'),status:qs.length?'opened':'not-opened',balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1};
+     return {c,t,kind,n:qs.length,counts,invalid,actualKind:session?.kind||null,visible:!!document.querySelector('.answer'),status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1};
     }catch(e){return {c,t,kind,status:'error',error:String(e)};}
    },{c,t:row.t,kind});sessions.push(result);
   }
@@ -70,7 +70,7 @@ const assert=require('node:assert/strict');
   await p.goto('http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
   await p.addScriptTag({content:prototype});
   const result=await p.evaluate(({scenario})=>{
-   const sample=()=>Array.from({length:10},(_,i)=>({id:'qa-mixed-'+i,c:i%2?'Türkçe':'Matematik',t:0,prompt:'Deneme '+i,answer:'doğru',options:['doğru','yanlış bir','yanlış iki','yanlış üç'],origin:'qa-original-draft'}));
+   const sample=()=>Array.from({length:10},(_,i)=>({id:'qa-mixed-'+i,c:i%2?'Türkçe':'Matematik',t:0,prompt:'Deneme '+i,answer:'doğru',options:['doğru','yanlış bir','yanlış iki','yanlış üç'],origin:'qa-original-draft',_qaGeneratedV6667:true}));
    const info=()=>{let qs=session?.qs||[],counts=[0,0,0,0];for(let q of qs){let p=q.options.indexOf(q.answer);if(p>=0)counts[p]++;}return {n:qs.length,counts,kind:session?.kind||null,courseSet:[...new Set(qs.map(q=>q.c))],visible:!!document.querySelector('.answer'),options:qs.map(q=>q.options),ids:qs.map(q=>q.id),index:session?.idx,selected:typeof chosenAnswer==='undefined'?null:chosenAnswer};};
    if(scenario==='protected-balance'){
     const keyed={...sample()[0],id:'fixed',answer:'D',options:['A','B','C','D'],privateSource:{sourceId:'qa-fixed'}};
@@ -94,7 +94,7 @@ const assert=require('node:assert/strict');
    if(scenario==='resume'){
     startQuiz('Sosyal Bilgiler',0,'normal');if(session?.qs?.length){choose(0);nextQuestion();choose(1);}
    }
-   return {scenario,...info()};
+   return {scenario,...info(),balanceAudit:window.__DURU_QA_LAST_BALANCE__||null};
   },{scenario});
   if(scenario==='resume'&&result.n){await p.reload({waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>!!window.__DURU_PERF_V6657__);const after=await p.evaluate(()=>({options:session?.qs?.map(q=>q.options),ids:session?.qs?.map(q=>q.id),index:session?.idx,selected:chosenAnswer}));result.resumeSame=JSON.stringify(result.options)===JSON.stringify(after.options)&&JSON.stringify(result.ids)===JSON.stringify(after.ids)&&result.index===after.index&&result.selected===after.selected;}
   delete result.options;delete result.ids;followup.push(result);
@@ -105,6 +105,6 @@ const assert=require('node:assert/strict');
  const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','Sessions are sampled per course/type; GTT/GDS and resume flows require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
- assert.equal(audit.bankRows.length>0,true);
+ assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');assert.ok(eligible.every(x=>x.balanceAudit.generated.balanced),'generated imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
