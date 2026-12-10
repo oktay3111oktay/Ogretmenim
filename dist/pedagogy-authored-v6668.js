@@ -27202,15 +27202,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-13-3",
     "c": "Sosyal Bilgiler",
     "t": 13,
-    "prompt": "Bir öğrenci okul kaydı sorunu için belediyeye, sokak aydınlatması için okul yönetimine başvurmuş. Hangi düzeltme gerekir?",
-    "answer": "Okul kaydı için okul yönetimi/ilgili eğitim birimi; aydınlatma için ilgili dağıtım veya yetkili aydınlatma birimi.",
+    "prompt": "Okul kaydı için belediyeye, sokak aydınlatması için okul yönetimine başvuran bir öğrenciye şu bilgiler veriliyor: kayıt işlemlerini okul veya ilgili eğitim birimi, aydınlatma arızalarını yetkili aydınlatma birimi yürütür. İki başvurunun da izlenebilir kalması için ne yapılmalıdır?",
+    "answer": "Her başvuruyu ilgili birime yönlendirip ayrı kayıt numaralarını saklamak",
     "options": [
-      "Okul kaydı elektrik birimine, aydınlatma okul kantinine.",
-      "Okul kaydı için okul yönetimi/ilgili eğitim birimi; aydınlatma için ilgili dağıtım veya yetkili aydınlatma birimi.",
-      "Başvurular yerinde olduğu için değişiklik gereksiz.",
-      "Her iki konu için kütüphane."
+      "Okul kaydını eğitim birimine aktarıp aydınlatma başvurusunu okulda tutmak",
+      "Her başvuruyu ilgili birime yönlendirip ayrı kayıt numaralarını saklamak",
+      "İki başvuruyu aydınlatma birimine aktarıp tek kayıt açmak",
+      "Aydınlatmayı yetkili birime aktarıp okul kaydını belediyede tutmak"
     ],
-    "explain": "Hizmet türü ilgili yetki alanına göre belirlenir.",
+    "explain": "Her iki hizmet ayrı görev alanındadır; ayrı kayıtlar iki başvurunun takibini sağlar.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27218,21 +27218,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-13-4",
     "c": "Sosyal Bilgiler",
     "t": 13,
-    "prompt": "Bir kurum başvurunun kendi görev alanı dışında olduğunu söylüyor. Vatandaş sorunun çözülmesini istiyor. Hangi adım daha verimli?",
-    "answer": "Yetkili kurumu ve doğru başvuru kanalını öğrenip kaydı oraya yönlendirmek.",
+    "prompt": "Bir vatandaş yol çukuru ve su şebekesi arızasını tek dilekçede yol bakım birimine bildirmiştir. Yol birimi ilk konuyu incelemeye almış, su arızası için su idaresini göstermiştir. Vatandaş hangi adımla hem gereksiz başvuruyu önler hem iki sorunun takibini sürdürür?",
+    "answer": "Yol kaydını koruyup su arızası için su idaresinde ayrı kayıt açmak",
     "options": [
-      "Yetkili kurumu ve doğru başvuru kanalını öğrenip kaydı oraya yönlendirmek.",
-      "Aynı yanlış kuruma sürekli aynı dilekçeyi yollamak.",
-      "Bütün başvuruları bırakmak.",
-      "Konu dışı kişilerin özel iletişim bilgilerini yayımlamak."
+      "İlk başvuruyu tamamen iptal edip iki sorunu su idaresine göndermek",
+      "İki sorunu da yeniden yol birimine göndermek",
+      "Yol kaydını koruyup su arızası için su idaresinde ayrı kayıt açmak",
+      "Yol kaydını kapatıp yalnız su arızasını takip etmek"
     ],
-    "explain": "Yetki doğrulaması başvurunun doğru yere ulaşmasını sağlar.",
+    "explain": "Yol kaydı doğru kurumdadır; su sorunu için ayrı yetkili başvuru gerekir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27240,7 +27241,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-14-1",
@@ -27312,15 +27314,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-14-4",
     "c": "Sosyal Bilgiler",
     "t": 14,
-    "prompt": "Bir kampanya enerji tasarrufu için ışıkları kapatıyor ancak boş sınıflarda ısıtma açık kalıyor. Hangi izleme tasarrufun iki boyutunu birlikte değerlendirir?",
-    "answer": "Elektrik ve ısıtma tüketimini ayrı ölçüp kullanım koşullarını karşılaştırmak.",
+    "prompt": "Okulda ilk ay aydınlatma 120, ısıtma 180 enerji birimi tüketmiştir. Sonraki ay aydınlatma 90, ısıtma 200 birimdir. Kullanım süresi ve hava koşulları benzerdir. Hangi yorum doğrudur?",
+    "answer": "Aydınlatmada 30 birim azalma, ısıtmada 20 birim artış; toplamda 10 birim azalma vardır.",
     "options": [
-      "Yalnız ışık sayısını artırmak.",
-      "Isıtmayı ölçmeden toplam tasarrufu kesin ilan etmek.",
-      "Sadece sınıf duvarlarının rengini izlemek.",
-      "Elektrik ve ısıtma tüketimini ayrı ölçüp kullanım koşullarını karşılaştırmak."
+      "Aydınlatmada 30 birim azalma, ısıtmada 20 birim artış; toplamda 10 birim azalma vardır.",
+      "Aydınlatmada 30 birim azalma olduğu için toplam tasarruf 30 birimdir.",
+      "Isıtma 20 birim arttığı için toplam tüketim 20 birim artmıştır.",
+      "İki tüketim değişimi aynı büyüklükte olduğundan toplam değişmemiştir."
     ],
-    "explain": "Farklı kaynak tüketimleri ayrı ölçümler gerektirir.",
+    "explain": "İlk toplam 300, ikinci toplam 290 birimdir. Isıtma artışı aydınlatma tasarrufunun bir bölümünü götürmüştür.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27328,7 +27330,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-15-1",
@@ -27422,15 +27425,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-16-1",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Bir kıyı bölgesinde turizm ve balıkçılık var, iç bölgede tahıl ve hayvancılık. Kıyıda kirlilik, içte su kıtlığı yaşanıyor. Hangi plan yerel koşullara uygundur?",
-    "answer": "Kıyıda su kirliliğini azaltmak, iç bölgede su verimli üretim yöntemleri kullanmak.",
+    "prompt": "Kıyı bölgesinde kirlilik azaltma projesi 40, balıkçı deposu 20; iç bölgede su tasarruflu sulama 35, tahıl deposu 25 bütçe birimidir. Kıyıda deniz kirliliği, içte su kıtlığı en önemli sorunlardır. Bütçe 75 birimse hangi yatırım çifti iki önceliği karşılar?",
+    "answer": "Kirlilik azaltma ve tasarruflu sulama",
     "options": [
-      "Kıyıda su kirliliğini azaltmak, iç bölgede su verimli üretim yöntemleri kullanmak.",
-      "İki bölgede de deniz balıkçılığına yatırım yapmak.",
-      "İç bölgede su kullanımını artırıp kıyıda atık boşaltmak.",
-      "Her iki bölgede tüm yerel faaliyetleri bırakmak."
+      "Kirlilik azaltma ve tahıl deposu",
+      "Balıkçı deposu ve tahıl deposu",
+      "Balıkçı deposu ve tasarruflu sulama",
+      "Kirlilik azaltma ve tasarruflu sulama"
     ],
-    "explain": "Ekonomik faaliyetler coğrafi koşullara ve risklere göre planlanır.",
+    "explain": "40+35=75; iki bölgenin öncelikli çevresel riskleri doğrudan hedeflenir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27438,21 +27441,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-16-2",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Bir bölgede verimli ovalar ve gelişmiş ulaşım, diğerinde dağlık arazi ve doğal manzaralar var. Hangi faaliyet eşleştirmesi daha uygundur?",
-    "answer": "İlkinde tarım ve ürün taşımacılığı; ikincisinde uygun doğa turizmi.",
+    "prompt": "A bölgesinde verimli ova, ürün pazarı ve gelişmiş kara yolu vardır. B bölgesinde dağ yürüyüşü rotaları, doğal manzaralar ve sınırlı tarım arazisi vardır. Yatırımın mevcut kaynaklardan yararlanması ve yeni geniş tarım alanı açmaması isteniyor. Hangi plan uygundur?",
+    "answer": "A'da ürün paketleme ve taşımacılık, B'de kontrollü doğa turizmi",
     "options": [
-      "İlkinde yalnız dağ turizmi; ikincisinde geniş ova tarımı.",
-      "İki bölgede de yalnız deniz taşımacılığı.",
-      "Coğrafya hiçbir faaliyeti etkilemez.",
-      "İlkinde tarım ve ürün taşımacılığı; ikincisinde uygun doğa turizmi."
+      "A'da dağ rotaları, B'de geniş ova tarımı",
+      "A'da ürün paketleme ve taşımacılık, B'de kontrollü doğa turizmi",
+      "A'da ürün paketleme, B'de ormanları tarım alanına dönüştürme",
+      "A'da tarımsal taşımacılık, B'de geniş tarım arazisi gerektiren tesis"
     ],
-    "explain": "Arazi ve ulaşım özellikleri ekonomik seçenekleri etkiler.",
+    "explain": "A'nın tarım ve ulaşım avantajı, B'nin doğal turizm olanakları değerlendirilir; yeni geniş arazi gerekmez.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27460,21 +27464,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-16-3",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Bir tarım ilçesinde üretim yüksek, depolama yetersiz ve ürün kaybı fazla. Hangi yatırım üretimi artırmadan da ekonomik fayda sağlayabilir?",
-    "answer": "Uygun depolama ve lojistik düzeniyle kayıpları azaltmak.",
+    "prompt": "Bir tarım ilçesinde 100 ton ürün yetişiyor, mevcut depolama nedeniyle 20 tonu satılamıyor. Yeni depo kaybı 5 tona indirecek. Üretim miktarı değişmezse satılabilir ürün nasıl değişir?",
+    "answer": "80 tondan 95 tona çıkar.",
     "options": [
-      "Ürünlerin tümünü hasat etmeden bırakmak.",
-      "Yalnız reklam afişi hazırlamak.",
-      "Uygun depolama ve lojistik düzeniyle kayıpları azaltmak.",
-      "Depolama kapasitesini daha da azaltmak."
+      "80 tondan 85 tona çıkar.",
+      "100 tondan 95 tona düşer.",
+      "80 tondan 95 tona çıkar.",
+      "80 tondan 100 tona çıkar."
     ],
-    "explain": "Ekonomik değer, üretim sonrası kayıpların azaltılmasıyla da artabilir.",
+    "explain": "Önce 100−20=80, sonra 100−5=95 ton satılabilir; üretim artmadan 15 ton kazanılır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27482,21 +27487,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-16-4",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Bir turizm merkezinde ziyaretçi artışı gelir sağlıyor fakat su tüketimi de yükseliyor. Hangi karar ekonomik ve çevresel hedefleri birlikte gözetir?",
-    "answer": "Su verimli altyapı ve ziyaretçi kapasitesi planlaması yapmak.",
+    "prompt": "Turizm merkezinin günlük su kapasitesi 100 birim, yerel halkın ihtiyacı 60 birimdir. Mevcut oteller 50 birim tüketiyor. Otellerin su kullanımını %20 azaltan bir iyileştirme uygulanırsa hangi sonuç ortaya çıkar?",
+    "answer": "Oteller 40 birim kullanır, toplam 100 olur; mevcut kapasite aşılmaz.",
     "options": [
-      "Turizm gelirinin çevreyle ilgisi olmadığını varsaymak.",
-      "Su verimli altyapı ve ziyaretçi kapasitesi planlaması yapmak.",
-      "Su tüketimini hiç ölçmeden ziyaretçi sayısını sınırsız artırmak.",
-      "Tüm su kaynaklarını yalnız otellere ayırmak."
+      "Oteller 40 birim kullanır, toplam 100 olur; mevcut kapasite aşılmaz.",
+      "Oteller 30 birim kullanır, toplam 90 olur.",
+      "Oteller 40 birim kullanır, toplam 110 olur.",
+      "Oteller 50 birim kullanır, toplam 100 olur."
     ],
-    "explain": "Ekonomik faaliyetlerin kaynak kapasitesiyle uyumlu planlanması gerekir.",
+    "explain": "50'nin %20'si 10'dur; 40+60=100. Bu plan ek kapasite bırakmadan mevcut ihtiyacı karşılar.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27504,21 +27510,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-1",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "30 öğrencinin 22'si evden çevrim içi ödeve ulaşabiliyor, 8'i ulaşamıyor. Öğretmen dijital geri bildirimi korumak istiyor. Hangi plan uygun?",
-    "answer": "Çevrim içi sistemi koruyup 8 öğrenciye eşdeğer okul erişimi veya basılı seçenek vermek.",
+    "prompt": "30 öğrencinin 8'i evden dijital ödeve erişemiyor. Okulda 4 bilgisayar, 30 dakikalık iki oturum ve öğrenci başına 30 dakika çalışma gereksinimi var. Hangi plan herkesin aynı gün dijital geri bildirim almasına imkân verir?",
+    "answer": "Dörder öğrenciyi iki oturuma ayırıp evden erişenlerin sistemini sürdürmek",
     "options": [
-      "8 öğrenciyi ödevden çıkarmak.",
-      "Yalnız interneti olanların notunu yükseltmek.",
-      "Herkesin interneti olduğunu varsaymak.",
-      "Çevrim içi sistemi koruyup 8 öğrenciye eşdeğer okul erişimi veya basılı seçenek vermek."
+      "Sekiz öğrenciyi ilk oturuma yerleştirmek",
+      "Dört öğrenciyi bir oturuma alıp kalan dördünü ertesi güne bırakmak",
+      "Sekiz öğrenciyi ikişer kişilik dört oturuma ayırmak",
+      "Dörder öğrenciyi iki oturuma ayırıp evden erişenlerin sistemini sürdürmek"
     ],
-    "explain": "Teknolojik fayda erişim eşitliğiyle dengelenmelidir.",
+    "explain": "4×2=8 öğrenci mevcut iki oturumda çalışabilir.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27526,21 +27533,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-2",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Bir belediye randevuları yalnız telefon uygulamasına taşımış. Bazı vatandaşlar akıllı telefon kullanamıyor. Hangi çözüm hem hız hem erişim sağlar?",
-    "answer": "Uygulamayı sürdürüp telefon veya yüz yüze randevu seçeneği de sağlamak.",
+    "prompt": "Bir belediye günlük 80 randevunun 60'ını uygulamayla, 20'sini diğer kanallarla karşılamak istiyor. Telefon hattı 12, yüz yüze birim 8 randevu verebiliyor. Hangi dağılım hem hedefi hem kapasiteyi karşılar?",
+    "answer": "Uygulama 60, telefon 12, yüz yüze 8",
     "options": [
-      "Bütün dijital işlemleri zorunlu olarak kaldırmak.",
-      "Akıllı telefonu olmayanları hizmetten çıkarmak.",
-      "Uygulamayı sürdürüp telefon veya yüz yüze randevu seçeneği de sağlamak.",
-      "Uygulama dışındaki her başvuruyu reddetmek."
+      "Uygulama 60, telefon 15, yüz yüze 5",
+      "Uygulama 60, telefon 12, yüz yüze 8",
+      "Uygulama 65, telefon 10, yüz yüze 5",
+      "Uygulama 55, telefon 12, yüz yüze 13"
     ],
-    "explain": "Alternatif kanallar dijital dışlanmayı azaltır.",
+    "explain": "60+12+8=80; her kanal kapasitesine ve hedef dağılıma uygundur.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27548,21 +27556,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-3",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Okulda dijital sınav sistemi hızlı puanlıyor fakat bağlantı kesildiğinde cevap kayboluyor. Hangi teknik ve eşitlikçi önlem uygundur?",
-    "answer": "Cevapların güvenli kaydını ve bağlantı sorunu yaşayanlar için eşdeğer telafiyi sağlamak.",
+    "prompt": "Dijital sınavda 10 öğrencinin bağlantısı kesildi. Altısının cevapları otomatik kaydedilmiş, dördünün son cevapları kaybolmuş. Öğretmen gereksiz tekrar yaptırmadan eşit değerlendirme istiyor. Hangi yaklaşım uygundur?",
+    "answer": "Kayıtlı cevapları koruyup kayıp cevaplar için eşdeğer süre ve telafi sağlamak",
     "options": [
-      "Yalnız interneti en hızlı olanları sınava almak.",
-      "Cevapların güvenli kaydını ve bağlantı sorunu yaşayanlar için eşdeğer telafiyi sağlamak.",
-      "Bağlantısı kesilen herkese otomatik sıfır vermek.",
-      "Kayıt sistemini tamamen kaldırmak."
+      "On öğrencinin de sınavını baştan başlatmak",
+      "Yalnız kayıtlı altı öğrenciyi değerlendirmek, diğerlerine sıfır vermek",
+      "Kayıtlı cevapları koruyup kayıp cevaplar için eşdeğer süre ve telafi sağlamak",
+      "On öğrencinin sonuçlarını aynı puanla kaydetmek"
     ],
-    "explain": "Teknolojik güvenilirlik ile eşit değerlendirme birlikte ele alınır.",
+    "explain": "Korunan cevaplar yeniden yaptırılmaz; kayıp cevaplar için eşdeğer telafi değerlendirme adaletini sağlar.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27570,21 +27579,22 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-4",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Bir öğrenci eğitim videosunu faydalı buluyor ama aynı platformda doğrulanmamış bilgiler var. Hangi yaklaşım teknolojinin yararını korur?",
-    "answer": "Videolardan yararlanırken iddiaları güvenilir kaynaklarla doğrulamak.",
+    "prompt": "Bir eğitim videosu bir gölün su seviyesinin geçen yıl %30 azaldığını söylüyor. Videonun tarihi yok. Resmî ölçüm tablosu ise geçen yıl 100 birimden 90 birime düşüş gösteriyor. Öğrenci hangi değerlendirmeyi yapmalıdır?",
+    "answer": "Videonun tarih ve kaynağını araştırmalı; verilen resmî tablo için azalışın %10 olduğunu belirtmeli",
     "options": [
-      "Videolardan yararlanırken iddiaları güvenilir kaynaklarla doğrulamak.",
-      "Platformdaki her içeriği doğru kabul etmek.",
-      "Bütün eğitim teknolojilerini bırakmak.",
-      "Yalnız çok izlenen videoları kesin doğru saymak."
+      "Videonun tarih ve kaynağını araştırmalı; verilen resmî tablo için azalışın %10 olduğunu belirtmeli",
+      "Resmî tabloyu videoya uyarlayıp %30 yazmalı",
+      "İki yüzdelik değerin ortalamasını %20 kabul etmeli",
+      "Video daha kolay anlaşıldığı için yalnız videoyu kullanmalı"
     ],
-    "explain": "Bilgi erişimi ile eleştirel değerlendirme birlikte yürütülmelidir.",
+    "explain": "100−90=10 birim, yani %10. Videonun başka dönem veya kaynağa dayanıp dayanmadığı ayrıca araştırılmalıdır.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27592,7 +27602,8 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-18-1",
@@ -27664,15 +27675,15 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-18-4",
     "c": "Sosyal Bilgiler",
     "t": 18,
-    "prompt": "İki haber aynı olayı farklı aktarıyor; biri kaynak ve tarih belirtiyor, diğeri yalnız çarpıcı bir başlık veriyor. Öğrenci paylaşmadan önce ne yapmalı?",
-    "answer": "Kaynağı, tarihi ve bağımsız güvenilir doğrulamaları incelemek.",
+    "prompt": "A haberi 2024'teki bir olayı anlatan tarihli bir belgeye bağlantı veriyor. B haberi aynı belgeyi yeni olmuş bir olay gibi sunuyor. C haberi güncel tarih taşıyor fakat kaynağı belirtmiyor. Olayın bugün gerçekleştiğini ileri sürmeden önce hangi inceleme gerekir?",
+    "answer": "Belgenin olay tarihini kontrol etmek ve güncel, bağımsız kaynaklarda yeni olayın doğrulanmasını aramak",
     "options": [
-      "Daha çok beğeni alanı hemen paylaşmak.",
-      "Çarpıcı başlığı doğru saymak.",
-      "İki haberi de kaynak göstermeden birleştirmek.",
-      "Kaynağı, tarihi ve bağımsız güvenilir doğrulamaları incelemek."
+      "Yalnız C'nin yayın tarihini kontrol etmek",
+      "A ile B aynı belgeyi verdiği için iki bağımsız kanıt saymak",
+      "B'yi daha yeni göründüğü için seçmek",
+      "Belgenin olay tarihini kontrol etmek ve güncel, bağımsız kaynaklarda yeni olayın doğrulanmasını aramak"
     ],
-    "explain": "Güvenilir bilgi için kaynak, tarih ve doğrulama önemlidir.",
+    "explain": "Yayın tarihi ile olay tarihi ayrıdır; aynı belgeyi kullanan haberler bağımsız doğrulama oluşturmaz.",
     "hint": "Verileri, hakları ve koşulları birlikte değerlendir.",
     "difficulty": "zor",
     "skillType": "reasoning",
@@ -27680,28 +27691,30 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal ilişki, veri, koşul veya kanıtı değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-0-H3",
     "c": "Sosyal Bilgiler",
     "t": 0,
-    "prompt": "Bir öğrenci okul kulübünde malzemeleri düzenlemek, evde kardeşinin ödevine destek olmakla görevlidir. İki görev aynı saate denk geldiğinde hangi yaklaşım sorumlulukların ikisini de gözetir?",
-    "answer": "Kulüp arkadaşlarıyla önceden görev değişimi planlayıp kardeşine söz verdiği zamanda destek olmak.",
+    "prompt": "Kulüp malzemelerinin 16.00'ya kadar düzenlenmesi, kardeşinin ödevine 15.30'da yardım edilmesi gerekiyor. Düzenleme 40 dakika sürüyor. Öğrenci 15.00'te başlayabiliyor; kulüp arkadaşı 15.20'de gelip kalan işi devralabilir. Hangi plan iki sorumluluğu da karşılar?",
+    "answer": "15.00'te başlayıp önceden anlaştığı arkadaşına 15.20'de kalan işi devretmek, 15.30'da kardeşine yardım etmek",
     "options": [
-      "Kulüp arkadaşlarıyla önceden görev değişimi planlayıp kardeşine söz verdiği zamanda destek olmak.",
-      "İki görevi de haber vermeden bırakmak.",
-      "Yalnız evdeki görevini yapıp kulüpteki görevin sonucunu önemsememek.",
-      "Kulüpteki görevi yerine getirip evdeki sözünü yok saymak."
+      "15.00'te başlayıp 15.40'ta bitirmek, sonra kardeşine gitmek",
+      "15.00'te başlayıp önceden anlaştığı arkadaşına 15.20'de kalan işi devretmek, 15.30'da kardeşine yardım etmek",
+      "15.30'da kardeşine yardım edip 16.00'da düzenlemeye başlamak",
+      "Kulüp arkadaşına haber vermeden 15.20'de ayrılmak"
     ],
-    "explain": "Farklı gruplardaki roller, iletişim ve planlamayla birlikte yürütülebilir.",
+    "explain": "Görev devri önceden anlaşılırsa malzemeler zamanında düzenlenir ve kardeşine verilen söz tutulur.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-0-H4",
@@ -27728,43 +27741,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-0-H5",
     "c": "Sosyal Bilgiler",
     "t": 0,
-    "prompt": "Bir projede Ece araştırma, Can sunum, Ada görsel hazırlama görevini üstleniyor. Ece işini zamanında bitiremiyor. Hangi çözüm görev paylaşımını ve ortak hedefi birlikte korur?",
-    "answer": "Ece'nin durumu önceden bildirmesi ve grubun kalan araştırmayı adil şekilde yeniden planlaması.",
+    "prompt": "Bir grup projesinde araştırma 30, görsel hazırlama 20, sunum provası 10 dakika sürüyor. Araştırmanın 15 dakikası tamamlanmış, araştırmacının 5 dakikası kalmıştır. Diğer iki öğrenci kendi görevlerinden önce 5'er dakika araştırmaya ayırabiliyor. Hangi plan bütün görevlerin tamamlanmasını sağlar?",
+    "answer": "Araştırmacının 5, diğer iki öğrencinin 5'er dakikalık katkısıyla araştırmayı bitirip görsel ve prova görevlerini sürdürmek",
     "options": [
-      "Tüm görevleri iptal edip yalnız sunum hazırlamak.",
-      "Gruptaki herkese Ece'nin görevini verip diğer işleri bırakmak.",
-      "Ece'nin durumu önceden bildirmesi ve grubun kalan araştırmayı adil şekilde yeniden planlaması.",
-      "Ece'nin görevi gizlice başka birine bırakması."
+      "Araştırmacının kalan 5 dakikasıyla araştırmayı tamamlanmış saymak",
+      "Görsel ve prova görevlerini iptal edip tüm süreyi araştırmaya ayırmak",
+      "Araştırmacının 5, diğer iki öğrencinin 5'er dakikalık katkısıyla araştırmayı bitirip görsel ve prova görevlerini sürdürmek",
+      "Araştırmayı olduğu gibi bırakıp yalnız görsel ve prova yapmak"
     ],
-    "explain": "Grup sorumluluğu aksaklıkların açık ve ortak biçimde çözülmesini gerektirir.",
+    "explain": "Kalan araştırma 15 dakikadır; 5+5+5 ile tamamlanır. Diğer görevler için gerekli süre korunur.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-1-H3",
     "c": "Sosyal Bilgiler",
     "t": 1,
-    "prompt": "Bir kültür etkinliğinde iki grubun gösterileri aynı saatte planlanmış, üçüncü grup ise ayrı mekânda sergi açacak. Her grubun diğerlerini tanıyabilmesi için hangi düzenleme uygundur?",
-    "answer": "Gösterileri farklı saatlere alıp sergiyi ortak ziyaret süresine yerleştirmek.",
+    "prompt": "Bir kültür şenliğinde iki gösteri 20'şer dakika, sergi gezisi 15 dakika sürüyor. Ortak ziyaret süresi 60 dakika ve gösteriler arasında 5 dakika hazırlık gerekiyor. Her öğrencinin üç etkinliğe de katılması için hangi plan uygundur?",
+    "answer": "20 dakika gösteri, 5 dakika hazırlık, 20 dakika gösteri, 15 dakika sergi",
     "options": [
-      "İki gösteriyi aynı anda bırakıp sergiyi kapatmak.",
-      "Yalnız en kalabalık grubun gösterisini düzenlemek.",
-      "Grupların birbirinin etkinliğine katılmasını engellemek.",
-      "Gösterileri farklı saatlere alıp sergiyi ortak ziyaret süresine yerleştirmek."
+      "20 dakika gösteri, 5 dakika hazırlık, 20 dakika gösteri, 15 dakika sergi",
+      "İki gösteriyi eş zamanlı 20 dakika, ardından 15 dakika sergi",
+      "25 dakika gösteri, 5 dakika hazırlık, 20 dakika gösteri, 15 dakika sergi",
+      "20 dakika gösteri, 5 dakika hazırlık, 20 dakika gösteri, 10 dakika sergi"
     ],
-    "explain": "Katılım ve kültürel etkileşim, erişilebilir ortak planla desteklenir.",
+    "explain": "20+5+20+15=60 dakika; etkinlikler çakışmaz ve asgari süreler karşılanır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-1-H4",
@@ -27812,43 +27827,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-2-H3",
     "c": "Sosyal Bilgiler",
     "t": 2,
-    "prompt": "Bir yardım merkezinde üç ihtiyaç belirlenmiş: bir aileye iki su paketi, diğerine bir battaniye, üçüncüsüne bir su paketi ve bir battaniye. Eldeki üç su ve iki battaniye nasıl dağıtılmalıdır?",
-    "answer": "Su ihtiyacı olanlara iki ve bir paket; battaniye ihtiyacı olanlara birer battaniye.",
+    "prompt": "Yardım merkezinde A ailesine 2 su ve 1 battaniye, B ailesine 1 su ve 2 battaniye, C ailesine 1 su gerekir. Eldeki 3 su ve 3 battaniye paketinin tamamı doğru dağıtıldığında hangi ihtiyaç açık kalır?",
+    "answer": "Bir su paketi",
     "options": [
-      "İlk aileye bütün suyu, üçüncü aileye bütün battaniyeyi vermek.",
-      "İlk iki aileye eşit malzeme verip üçüncüyü dışarıda bırakmak.",
-      "Su ihtiyacı olanlara iki ve bir paket; battaniye ihtiyacı olanlara birer battaniye.",
-      "Her aileye bir su paketi ve ilk aileye iki battaniye."
+      "Bir battaniye",
+      "İki su paketi",
+      "Bir su ve bir battaniye",
+      "Bir su paketi"
     ],
-    "explain": "Yardım ihtiyaç türü ve miktarına göre dağıtılır.",
+    "explain": "Toplam ihtiyaç 4 su ve 3 battaniyedir; elde 3 su ve 3 battaniye olduğundan yalnız bir su eksiktir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-2-H4",
     "c": "Sosyal Bilgiler",
     "t": 2,
-    "prompt": "Mahallede yardım malzemesi fazla, taşıyacak araç azdır. Yakındaki ailelere yürüyerek ulaşılabiliyor; uzaktaki ailelere ulaşım için araç gerekiyor. Hangi plan kaynakları etkili kullanır?",
-    "answer": "Yakına uygun güvenli yaya dağıtımı yapıp aracı uzak aileler için ayırmak.",
+    "prompt": "Yardım merkezinde yakın aileler için 6, uzak aileler için 12 paket hazırdır. Güvenli yaya ekibi 6 paket taşıyabiliyor; araç tek seferde 12 paket alıyor. Hangi plan tek araç seferiyle tüm yardımları ulaştırır?",
+    "answer": "Yakın ailelere yaya ekibiyle 6 paket, uzak ailelere araçla 12 paket ulaştırmak",
     "options": [
-      "İhtiyaçların uzaklığına bakmadan dağıtımı durdurmak.",
-      "Yakına uygun güvenli yaya dağıtımı yapıp aracı uzak aileler için ayırmak.",
-      "Aracı yalnız yakın aileler için kullanıp uzaktakilere yardım ulaştırmamak.",
-      "Bütün malzemeyi depoda tutmak."
+      "Aracı yakın ailelere, yaya ekibini uzak ailelere göndermek",
+      "Yakın ailelere yaya ekibiyle 6 paket, uzak ailelere araçla 12 paket ulaştırmak",
+      "Araca 6 yakın ve 6 uzak paket yükleyip diğerlerini depoda bırakmak",
+      "Yaya ekibini 12 uzak paketle görevlendirip aracı yakınlara ayırmak"
     ],
-    "explain": "Ulaşım imkânı ve ihtiyaçlar birlikte planlanır.",
+    "explain": "Yaya ekibi yakın bölgenin, araç uzak bölgenin tüm yükünü karşılar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-2-H5",
@@ -27917,43 +27934,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-3-H5",
     "c": "Sosyal Bilgiler",
     "t": 3,
-    "prompt": "Okul, kütüphanenin doğusunda ve park okulun kuzeyindedir. Parktan kütüphaneye en kısa yön tarifi nasıl yapılabilir?",
-    "answer": "Önce güneye, sonra batıya",
+    "prompt": "Okul kütüphanenin doğusunda, park okulun kuzeyindedir. Parktan kütüphaneye gidecek kişi önce okula uğramak zorundadır. Hangi yön sırası bu koşulu karşılar?",
+    "answer": "Güney, batı",
     "options": [
-      "Önce kuzeye, sonra doğuya",
-      "Önce güneye, sonra doğuya",
-      "Önce kuzeye, sonra batıya",
-      "Önce güneye, sonra batıya"
+      "Kuzey, doğu",
+      "Güney, doğu",
+      "Kuzey, batı",
+      "Güney, batı"
     ],
-    "explain": "Parktan okulun yönüne güneye, okuldan kütüphaneye batıya gidilir.",
+    "explain": "Parktan okula güney, okuldan kütüphaneye batı yönünde gidilir. Okula uğrama şartı rotayı belirler.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-4-H3",
     "c": "Sosyal Bilgiler",
     "t": 4,
-    "prompt": "Bir ilçede tarım alanı 70 hektardan 50'ye, yerleşim 20'den 40'a çıkıyor; orman 10 hektarda kalıyor. Toplam alan değişmemişse hangi yorum verilere dayanır?",
-    "answer": "Tarım alanı 20 hektar azalmış, yerleşim 20 hektar artmış, orman değişmemiştir.",
+    "prompt": "Bir ilçede toplam 100 hektar alan vardır. Tarım 70'ten 50'ye, yerleşim 20'den 40'a çıkmış, orman 10'da kalmıştır. Haritada hangi parsellerin değiştiği gösterilmemiştir. Hangi sonuç kesin olarak çıkarılabilir?",
+    "answer": "Tarım 20 hektar azalmış, yerleşim 20 hektar artmıştır; değişen parsellerin doğrudan eşleşmesi ayrıca incelenmelidir.",
     "options": [
-      "Tarım alanı 20 hektar azalmış, yerleşim 20 hektar artmış, orman değişmemiştir.",
-      "Orman alanı 20 hektar azalmıştır.",
-      "Tarım ve yerleşim birlikte 20 hektar artmıştır.",
-      "Toplam alan 40 hektar büyümüştür."
+      "Tarım 20 hektar azalmış, yerleşim 20 hektar artmıştır; değişen parsellerin doğrudan eşleşmesi ayrıca incelenmelidir.",
+      "Tarımın azaldığı her parselin konuta dönüştüğü kesinleşmiştir.",
+      "Orman alanının değişmediği için hiçbir orman parselinin değişmediği kesinleşmiştir.",
+      "Toplam alan sabit olduğundan arazi kullanımında değişim olmamıştır."
     ],
-    "explain": "Arazi türlerindeki değişimleri başlangıç ve son değerlerinden hesapla.",
+    "explain": "Alan toplamları net değişimi gösterir; tek tek parsellerin dönüşümünü kanıtlamaz.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-4-H4",
@@ -27980,22 +27999,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-4-H5",
     "c": "Sosyal Bilgiler",
     "t": 4,
-    "prompt": "Bir bölgede yağış miktarı azalırken yeni konutlar yapılması nedeniyle su tüketimi artıyor. Su kaynakları üzerindeki baskıyı değerlendirmek için hangi veriler birlikte izlenmelidir?",
-    "answer": "Yağış, su tüketimi ve kullanılabilir su miktarı",
+    "prompt": "Bir bölgede yağış azalıyor ve konut sayısı artıyor. Su deposunda önce 1000 birim su varken 700 birim kalıyor. Azalmanın yağıştan mı, tüketimden mi kaynaklandığını araştırmak için hangi veri seti gereklidir?",
+    "answer": "Aynı dönemlerde depoya giren su, tüketilen su ve depo seviyeleri",
     "options": [
-      "Yalnız yolların uzunluğu",
-      "Yalnız bir günlük hava sıcaklığı",
-      "Yağış, su tüketimi ve kullanılabilir su miktarı",
-      "Yalnız konutların dış cephe rengi"
+      "Yalnız iki dönemin konut sayısı",
+      "Yalnız son dönemin depo seviyesi",
+      "Aynı dönemlerde depoya giren su, tüketilen su ve depo seviyeleri",
+      "Yalnız yıllık ortalama sıcaklık ve yol uzunluğu"
     ],
-    "explain": "Doğal koşullar ve insan faaliyetleri birlikte kaynak kullanımını etkileyebilir.",
+    "explain": "Giriş ve çıkış miktarları ile depo seviyeleri birlikte incelenirse su dengesindeki değişim değerlendirilebilir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-5-H3",
@@ -28022,22 +28042,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-5-H4",
     "c": "Sosyal Bilgiler",
     "t": 5,
-    "prompt": "Bir okulda afet planı var fakat öğrenciler çıkış yollarını bilmiyor. Başka okulda öğrenciler yolları biliyor ancak çıkışlar eşyalarla kapalı. Hangi iyileştirme uygundur?",
-    "answer": "İlk okulda eğitim ve tatbikat, ikinci okulda güvenli çıkışların açılması ve kontrolü.",
+    "prompt": "A okulunda öğrenciler çıkış yolunu bilmiyor; B okulunda yol biliniyor fakat eşyalarla kapalı. A'da eğitim 2, çıkış düzenlemesi 4 birim; B'de eğitim 3, çıkış düzenlemesi 3 birim tutuyor. Toplam 5 birimle belirlenen iki eksiği hangi plan giderir?",
+    "answer": "A'da eğitim, B'de çıkış düzenlemesi",
     "options": [
-      "İlk okulda planın kaldırılması, ikinci okulda kapıların kapatılması.",
-      "İki okulda da hazırlık yapılmaması.",
-      "İlk okulda eğitim ve tatbikat, ikinci okulda güvenli çıkışların açılması ve kontrolü.",
-      "İki okulda yalnız yeni poster asılması."
+      "A'da eğitim, B'de çıkış düzenlemesi",
+      "A ve B'de eğitim",
+      "A'da çıkış düzenlemesi, B'de eğitim",
+      "A ve B'de çıkış düzenlemesi"
     ],
-    "explain": "Farklı hazırlık eksikliklerine uygun önlemler seçilir.",
+    "explain": "A'nın eğitim eksiği 2, B'nin fiziksel erişim eksiği 3 birimle giderilir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-5-H5",
@@ -28064,127 +28085,133 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-6-H3",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Bir haritada Türkiye'nin iki batı, dört doğu ve iki güney kara komşusu gösteriliyor. Öğrenci güney komşularını hesaba katmamış. Hangi sonuç doğrudur?",
-    "answer": "Altı yerine sekiz kara komşusu saymalıdır; Irak ve Suriye'yi de eklemelidir.",
+    "prompt": "Bir öğrencinin kara komşuları listesinde Yunanistan, Bulgaristan, Gürcistan, Ermenistan, İran ve Azerbaycan vardır. Öğretmen iki güney komşusunun eksik olduğunu, listede deniz komşusuna yer verilmemesi gerektiğini söylüyor. Hangi ekleme doğrudur?",
+    "answer": "Suriye ve Irak",
     "options": [
-      "Sekiz yerine altı saymalıdır; doğu komşularını çıkarmalıdır.",
-      "Güney komşusu olmadığı için sonuç değişmez.",
-      "Altı yerine sekiz kara komşusu saymalıdır; Irak ve Suriye'yi de eklemelidir.",
-      "Altı yerine dört saymalıdır; iki batı komşusunu çıkarmalıdır."
+      "Irak ve Lübnan",
+      "Suriye ve Irak",
+      "Suriye ve Mısır",
+      "Irak ve Ürdün"
     ],
-    "explain": "Türkiye'nin kara komşuları yön gruplarına göre toplanır.",
+    "explain": "Türkiye'nin güneydeki kara komşuları Suriye ve Irak'tır; liste sekiz ülkeye tamamlanır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-6-H4",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Bir öğrenci Türkiye'nin kara komşularını batıdan ve güneyden başlamak üzere iki gruba ayıracak. Hangi gruplama iki yönü doğru gösterir?",
-    "answer": "Batı: Yunanistan ve Bulgaristan; güney: Suriye ve Irak.",
+    "prompt": "Bir gezi çizelgesinde önce Türkiye'nin kuzeybatıdaki, sonra güneydeki kara komşusuna geçilecektir. Bulgaristan, Gürcistan, Irak ve İran seçenekleri arasından hangi sıra bu iki konumla uyumludur?",
+    "answer": "Bulgaristan, Irak",
     "options": [
-      "Batı: Gürcistan ve Irak; güney: Yunanistan ve İran.",
-      "Batı: Yunanistan ve Bulgaristan; güney: Suriye ve Irak.",
-      "Batı: Suriye ve Irak; güney: Yunanistan ve Bulgaristan.",
-      "Batı: İran ve Ermenistan; güney: Gürcistan ve Bulgaristan."
+      "Gürcistan, Irak",
+      "Bulgaristan, İran",
+      "Irak, Bulgaristan",
+      "Bulgaristan, Irak"
     ],
-    "explain": "Komşu ülkelerin coğrafi konumları ayrı ayrı kontrol edilir.",
+    "explain": "Bulgaristan kuzeybatıda, Irak güneydoğu/güney sınırındadır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-6-H5",
     "c": "Sosyal Bilgiler",
     "t": 6,
-    "prompt": "Türkiye ile kara sınırı bulunan Azerbaycan'ın Nahçıvan bölgesi haritada ayrıca gösteriliyor. Öğrenci yalnız ana Azerbaycan toprağına bakarak bu ülkeyi listeden çıkarıyor. Hangi düzeltme gerekir?",
-    "answer": "Nahçıvan üzerinden Türkiye ile Azerbaycan arasında kara sınırı bulunduğunu dikkate almak.",
+    "prompt": "Bir haritada Azerbaycan'ın ana toprağı Türkiye'ye değmiyor fakat Azerbaycan'a bağlı Nahçıvan'ın Türkiye ile kara sınırı gösteriliyor. Öğrenci ülke listesinden Azerbaycan'ı çıkarırsa hangi iki hata ortaya çıkar?",
+    "answer": "Ortak kara sınırını göz ardı eder ve ülke sayısını bir eksik bulur.",
     "options": [
-      "Nahçıvan üzerinden Türkiye ile Azerbaycan arasında kara sınırı bulunduğunu dikkate almak.",
-      "Azerbaycan'ı deniz komşusu sayıp kara listesinden çıkarmak.",
-      "Nahçıvan'ı ayrı bağımsız ülke sayıp iki kez eklemek.",
-      "Türkiye'nin bütün doğu sınırlarını listeden çıkarmak."
+      "Ortak kara sınırını göz ardı eder ve ülke sayısını bir eksik bulur.",
+      "Nahçıvan'ı iki kez sayar ve ülke sayısını bir fazla bulur.",
+      "Deniz sınırını kara sınırı sayar ve sayı değişmez.",
+      "Azerbaycan'ı doğru çıkarır fakat İran'ı eklemeyi unutur."
     ],
-    "explain": "Nahçıvan, Azerbaycan'a bağlı bir özerk bölgedir; ülke bir kez sayılır.",
+    "explain": "Bir ülkenin bağlı bölgesi üzerinden ortak sınırı da kara komşuluğu sayılır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-H3",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir tarihî eserde su sızıntısı taşları aşındırıyor; ziyaretçiler koruma uyarılarını fark etmiyor. Hangi plan iki farklı zarar nedenini azaltır?",
-    "answer": "Uzmanların su sızıntısını gidermesi ve anlaşılır ziyaretçi uyarılarının yerleştirilmesi.",
+    "prompt": "Tarihî eserde yağmur suyu sızıntısı ve ziyaretçilerin uyarıları görmemesi sorunları vardır. Kalıcı sızıntı onarımı 45, geçici örtü 20, girişte görünür uyarı 10, yeni tanıtım afişi 15 birimdir. Bütçe 55 birim. Hangi plan iki belirlenen sorunu doğrudan çözer?",
+    "answer": "Kalıcı onarım ve görünür uyarı",
     "options": [
-      "Sızıntıya müdahale etmeyip sadece fotoğraf çekmek.",
-      "Uzmanların su sızıntısını gidermesi ve anlaşılır ziyaretçi uyarılarının yerleştirilmesi.",
-      "Yalnız ziyaretçi sayısını artırmak.",
-      "Taşlara iz bırakacak boya sürüp uyarıları kaldırmak."
+      "Geçici örtü ve tanıtım afişi",
+      "Kalıcı onarım ve tanıtım afişi",
+      "Kalıcı onarım ve görünür uyarı",
+      "Geçici örtü ve görünür uyarı"
     ],
-    "explain": "Fiziksel koruma ve ziyaretçi bilinci farklı önlemler gerektirir.",
+    "explain": "45+10=55; kalıcı onarım ve görünür uyarı iki ayrı sorunu hedefler.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-H4",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir müze eseri için okul sunumu hazırlanıyor. Öğrenciler eserin tarihini anlatırken korunmasını da desteklemek istiyor. Hangi çalışma iki amacı sağlar?",
-    "answer": "Güvenilir kaynaklardan bilgi toplayıp izin verilen görsellerle eserin korunma kurallarını açıklamak.",
+    "prompt": "Bir müze sunumu için üç kaynak vardır: müzenin eser kataloğu, kaynağı belirsiz bir blog ve izinli eser fotoğrafı. Sunumda hem doğrulanabilir tarih bilgisi hem görsel tanıtım isteniyor. Hangi seçim iki hedefe uygundur?",
+    "answer": "Katalogdaki tarih bilgisi ve izinli fotoğraf; koruma kurallarını da açıklamak",
     "options": [
-      "Güvenilir kaynaklardan bilgi toplayıp izin verilen görsellerle eserin korunma kurallarını açıklamak.",
-      "Eseri izinsiz yerinden alıp sınıfa getirmek.",
-      "Tarihini araştırmadan söylentiler yaymak.",
-      "Koruma kurallarını yok sayıp esere dokunmak."
+      "Yalnız blogdaki tarih ve izinsiz yeni fotoğraf",
+      "Katalogdaki tarih bilgisi ve izinli fotoğraf; koruma kurallarını da açıklamak",
+      "Yalnız izinli fotoğrafla kesin tarih ileri sürmek",
+      "Blogdaki tarihi katalogla karşılaştırmadan kullanmak ve fotoğrafı çıkarmak"
     ],
-    "explain": "Doğru tanıtım ve zarar vermeme ilkesi birlikte uygulanır.",
+    "explain": "Katalog tarih bilgisini, izinli görsel tanıtımı destekler; koruma kuralları zarar vermemeyi sağlar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-7-H5",
     "c": "Sosyal Bilgiler",
     "t": 7,
-    "prompt": "Bir tarihî yapı onarıldığında özgün görünümün korunması ve ziyaretçi güvenliği isteniyor. Hangi yöntem uygundur?",
-    "answer": "Uzman incelemesine dayalı, özgün yapıya saygılı güvenli onarım ve kontrollü ziyaret.",
+    "prompt": "Uzman raporunda tarihî yapının özgün taşlarının korunabileceği, bir bölümünün ise güvenli olmadığı belirtilmiştir. Ziyaretçilerin yapıyı görmesi de isteniyor. Hangi plan rapora uygun biçimde özgünlük ve güvenliği birleştirir?",
+    "answer": "Özgün taşları koruyan uzman onarımı yapmak, riskli bölümü güvenli hale gelene kadar kapatıp güvenli bölümde kontrollü ziyaret sağlamak",
     "options": [
-      "Özgün duvarları rastgele yeni malzemeyle değiştirmek.",
-      "Herhangi bir inceleme yapmadan ziyaretçi alanını genişletmek.",
-      "Yapıyı korumak adına mevcut hasarı hiç değerlendirmemek.",
-      "Uzman incelemesine dayalı, özgün yapıya saygılı güvenli onarım ve kontrollü ziyaret."
+      "Özgün taşları değiştirmeden bütün bölümleri hemen açmak",
+      "Güvenli bölümle birlikte bütün özgün taşları yenilemek",
+      "Riskli bölümü kapatıp güvenli bölümü de gerekçesiz kalıcı kapatmak",
+      "Özgün taşları koruyan uzman onarımı yapmak, riskli bölümü güvenli hale gelene kadar kapatıp güvenli bölümde kontrollü ziyaret sağlamak"
     ],
-    "explain": "Koruma kararları uzmanlık, özgünlük ve güvenlik ölçütlerine dayanır.",
+    "explain": "Uzman onarımı özgünlüğü korur; geçici erişim kısıtı mevcut güvenlik riskine yönelir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-8-H3",
@@ -28211,22 +28238,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-8-H4",
     "c": "Sosyal Bilgiler",
     "t": 8,
-    "prompt": "Bir yerleşimde sulama kanalları ve kalıcı yapılar keşfediliyor. Öğrenci yalnız göçebe avcılığın bulunduğunu ileri sürüyor. Hangi bulgular bu iddiayı sorgulamaya yardımcı olur?",
-    "answer": "Sulama ve kalıcı yapıların birlikte bulunması; tarımsal üretim ve yerleşik yaşam olasılığını artırır.",
+    "prompt": "Bir yerleşimde sulama kanalları ve kalıcı yapılar bulunmuş; ancak tahıl kalıntısı henüz tespit edilmemiştir. Yalnız göçebe avcılıkla geçinildiği iddiasını sınamak için hangi çalışma en uygundur?",
+    "answer": "Kalıcı yapıların ve kanalların işlevini araştırıp bitki kalıntıları ile tarım aracı izlerini incelemek",
     "options": [
-      "Sadece kazı ekibinin kullandığı araçlar.",
-      "Bulguların sergilendiği müzenin büyüklüğü.",
-      "Kalıcı yapılar olduğu için tarımın kesinlikle hiç yapılmaması.",
-      "Sulama ve kalıcı yapıların birlikte bulunması; tarımsal üretim ve yerleşik yaşam olasılığını artırır."
+      "Kalıcı yapıların ve kanalların işlevini araştırıp bitki kalıntıları ile tarım aracı izlerini incelemek",
+      "Yalnız kalıcı yapıları sayıp tüm halkın tarım yaptığını ilan etmek",
+      "Tahıl bulunmadığı için sulama kanallarını yok saymak",
+      "Kanalların varlığını avcılığın kesin kanıtı saymak"
     ],
-    "explain": "Sulama yapıları ve kalıcı evler birlikte yerleşik üretim hakkında ipucu verir.",
+    "explain": "Birden fazla bulgunun işlevi ve bağımsız üretim kanıtları iddiayı sınamaya yardımcı olur.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-8-H5",
@@ -28274,22 +28302,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-9-H4",
     "c": "Sosyal Bilgiler",
     "t": 9,
-    "prompt": "Bir müzede Mezopotamya'dan yazılı hesap tabletleri, Anadolu'dan ticari belgeler sergileniyor. Bunların ortak kullanım amacı ne olabilir?",
-    "answer": "Bilgiyi ve ekonomik işlemleri kayıt altına almak.",
+    "prompt": "Mezopotamya'daki bir tablette 20 çuval tahıl teslimi, Anadolu'daki bir belgede 10 çuval tahıl borcunun geri ödeme tarihi yazıyor. Bu iki belge hangi ortak ihtiyaca kanıt oluşturur?",
+    "answer": "Mal teslimi ve ekonomik yükümlülüklerin yazılı olarak izlenmesine",
     "options": [
-      "Ticaret işlemlerini hiçbir iz bırakmadan yürütmek.",
-      "Sadece savaş araçları üretmek.",
-      "Bilgiyi ve ekonomik işlemleri kayıt altına almak.",
-      "Yalnız tarım arazilerini fiziksel olarak büyütmek."
+      "İki bölgede aynı miktarda üretim yapıldığını belirlemeye",
+      "İki bölgede aynı dilin kullanıldığını kanıtlamaya",
+      "Mal teslimi ve ekonomik yükümlülüklerin yazılı olarak izlenmesine",
+      "İki bölgenin aynı yöneticiye bağlı olduğunu göstermeye"
     ],
-    "explain": "Yazılı kayıtlar farklı bölgelerde yönetim ve ticaret açısından işlev görebilir.",
+    "explain": "Miktar ve ödeme tarihi farklı ekonomik işlemlerin kayda alınmasını sağlar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-9-H5",
@@ -28358,22 +28387,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-10-H5",
     "c": "Sosyal Bilgiler",
     "t": 10,
-    "prompt": "Bir kurulda oylar açıkça sayılıyor fakat bir adayın konuşma süresi diğerlerinden daha uzun tutuluyor. Seçimi daha adil yapmak için hangi düzeltme gerekir?",
-    "answer": "Şeffaf sayımı koruyup adaylara eşit açıklama fırsatı sağlamak.",
+    "prompt": "Üç adayın konuşma süreleri 2, 4 ve 6 dakikadır. Toplam 12 dakika değişmeyecek, açık sayım korunacak ve adaylara eşit fırsat sağlanacaktır. Hangi düzen uygundur?",
+    "answer": "4, 4 ve 4 dakika; açık sayım",
     "options": [
-      "Şeffaf sayımı koruyup adaylara eşit açıklama fırsatı sağlamak.",
-      "Oy sayımını gizleyip eşitsiz konuşma süresini korumak.",
-      "Yalnız en uzun konuşan adayın oylarını saymak.",
-      "Bütün adayların görüş belirtmesini engellemek."
+      "2, 5 ve 5 dakika; açık sayım",
+      "4, 4 ve 4 dakika; açık sayım",
+      "4, 4 ve 4 dakika; sayım sonuçlarını gizlemek",
+      "3, 4 ve 5 dakika; açık sayım"
     ],
-    "explain": "Şeffaflık ve eşit fırsat farklı demokratik ölçütlerdir.",
+    "explain": "Her adaya 12÷3=4 dakika verilir; açık sayım korunur.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-11-H3",
@@ -28421,43 +28451,45 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-11-H5",
     "c": "Sosyal Bilgiler",
     "t": 11,
-    "prompt": "Bir mahalleli belediyeye arızalı aydınlatmayı bildiriyor, başvuru kaydını saklıyor ve yanıt gelince çözüm durumunu kontrol ediyor. Bu davranışların ortak amacı nedir?",
-    "answer": "Sorunu yetkili kanaldan bildirmek ve çözümün gerçekleşmesini izlemek.",
+    "prompt": "Bir vatandaş arızalı aydınlatma için 10 Mayıs'ta başvuru yapmış, 12 Mayıs'ta arızanın giderildiği yanıtını almıştır. 13 Mayıs'ta lamba hâlâ çalışmıyor. Hangi takip adımı sorunun gerçekten çözülmesini en iyi destekler?",
+    "answer": "Eski başvuru numarasıyla gerçekleşen durumu bildirip yeniden inceleme istemek",
     "options": [
-      "Arızalı elektrik sistemine kendi başına müdahale etmek.",
-      "Kurumların yetkilerini tamamen ortadan kaldırmak.",
-      "Sadece şikâyet sayısını artırmak.",
-      "Sorunu yetkili kanaldan bildirmek ve çözümün gerçekleşmesini izlemek."
+      "Eski başvuru numarasıyla gerçekleşen durumu bildirip yeniden inceleme istemek",
+      "Yanıt geldiği için lambanın çalıştığını kabul etmek",
+      "İlk kaydı silip yalnız arızanın fotoğrafını kendi telefonunda saklamak",
+      "Sorunun çözülmediğini belirtmeden yeni ve ilgisiz bir başvuru açmak"
     ],
-    "explain": "Başvuru ve takip, sorumlu vatandaş katılımının birbirini tamamlayan aşamalarıdır.",
+    "explain": "Kayıt numarası ve yerinde gözlem, bildirilen sonuçla gerçek durum arasındaki farkın incelenmesini sağlar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-12-H3",
     "c": "Sosyal Bilgiler",
     "t": 12,
-    "prompt": "Kütüphanede 15 kitap, 15 öğrenci var. Üç öğrenci ikişer kitap almak istiyor. Herkesin okuma hakkını koruyan başlangıç düzeni hangisidir?",
-    "answer": "Önce herkesin bir kitap almasını sağlamak; iade ve boşta kalan kitaplara göre ek ödünç vermek.",
+    "prompt": "Kütüphanede 15 kitap ve 15 öğrenci vardır. Üç öğrenci ek kitap istiyor. İlk gün herkesin bir kitap alması, üçüncü gün ise 3 kitabın iade edilmesi planlanıyor. Hangi düzen hem eşit erişimi hem ek kitap isteğini karşılar?",
+    "answer": "İlk gün herkese bir kitap, üçüncü gün dönen üç kitabı ek isteyenlere vermek",
     "options": [
-      "Önce herkesin bir kitap almasını sağlamak; iade ve boşta kalan kitaplara göre ek ödünç vermek.",
-      "İlk üç öğrenciye ikişer kitap verip bazı öğrencileri dışarıda bırakmak.",
-      "Kitapların hepsini yalnız öğretmene ayırmak.",
-      "İade kuralını kaldırarak her öğrenciye sınırsız kitap vermek."
+      "İlk gün üç öğrenciye ikişer kitap, kalanlara dokuz kitap",
+      "İlk gün üç kitabı ayırıp on iki öğrenciye kitap vermek",
+      "İlk gün herkese bir kitap, üçüncü gün dönen üç kitabı ek isteyenlere vermek",
+      "İlk gün herkese bir kitap, üçüncü gün iadeleri kullanıma açmamak"
     ],
-    "explain": "Eşit erişim ve sorumlu kullanım birlikte gözetilir.",
+    "explain": "İlk gün eşit erişim, üçüncü gün iade edilen kitaplarla ek ihtiyaç sağlanır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-12-H4",
@@ -28484,22 +28516,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-12-H5",
     "c": "Sosyal Bilgiler",
     "t": 12,
-    "prompt": "Okulun ortak bilgisayarını kullanan bir öğrenci dosyalarını saklıyor, sonraki kullanıcının hesabını kapatıyor ve bilgisayarı zamanında teslim ediyor. Hangi iki ilke uygulanmıştır?",
-    "answer": "Kendi eğitim hakkından yararlanma ve ortak kaynağı sorumlu kullanma.",
+    "prompt": "Ortak bilgisayarın kullanım süresi 30 dakikadır. Bir öğrenci 25 dakikada işini bitirmiştir; sonraki öğrenci 5 dakika erken gelmiştir. İlk öğrencinin dosyasını güvenle saklaması ve kendi hesabından çıkması 3 dakika sürer. Hangi davranış iki öğrencinin hakkını ve hesap güvenliğini korur?",
+    "answer": "Üç dakikada dosyayı saklayıp kendi hesabından çıkmak ve kalan sürede bilgisayarı devretmek",
     "options": [
-      "Yalnız bilgisayarı sahiplenme ve süreyi uzatma.",
-      "Ortak kaynağı kullanırken kuralları önemsememe.",
-      "Kendi eğitim hakkından yararlanma ve ortak kaynağı sorumlu kullanma.",
-      "Başkalarının kaynak kullanımını engelleme ve kişisel üstünlük."
+      "Dosyayı saklamadan bilgisayarı hemen devretmek",
+      "Üç dakikada dosyayı saklayıp kendi hesabından çıkmak ve kalan sürede bilgisayarı devretmek",
+      "Sonraki öğrencinin hesabına girip dosyayı orada saklamak",
+      "Kendi hesabını açık bırakıp bilgisayarı 30 dakikadan sonra teslim etmek"
     ],
-    "explain": "Ortak kaynaklar haklara erişim ve sorumluluk gerektirir.",
+    "explain": "İlk öğrenci çalışmasını korur, kendi hesabından çıkar ve 30 dakika sınırını aşmadan devreder.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-13-H3",
@@ -28568,64 +28601,67 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-14-H3",
     "c": "Sosyal Bilgiler",
     "t": 14,
-    "prompt": "Bir okul haftada 800 litre su tüketiyor. Kaçak onarımı 100 litre, yeni kullanım alışkanlıkları 60 litre tasarruf sağlıyor. Yüzde kaç tasarruf yapılmış ve %25 hedefi için ne kadar daha gereklidir?",
-    "answer": "%20; 40 litre",
+    "prompt": "Bir okulun haftalık su hedefi 600 litredir. İlk hafta 800 litre kullanılmıştır. İkinci hafta kaçak onarımıyla 100, davranış değişikliğiyle 60 litre azaltım sağlanmıştır. Hedefe ulaşmak için kalan tüketimin ne kadar azaltılması gerekir ve ilk haftaya göre toplam hedef tasarruf oranı nedir?",
+    "answer": "40 litre; %25",
     "options": [
-      "%20; 160 litre",
-      "%16; 200 litre",
-      "%20; 40 litre",
-      "%25; 40 litre"
+      "40 litre; %25",
+      "40 litre; %20",
+      "160 litre; %25",
+      "200 litre; %20"
     ],
-    "explain": "160/800=%20; %25 hedefi 200 litre, fark 40 litre.",
+    "explain": "İkinci hafta 640 litre, hedef 600 litredir; 40 litre daha gerekir. İlk haftaya göre hedef azalış 200/800=%25'tir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-14-H4",
     "c": "Sosyal Bilgiler",
     "t": 14,
-    "prompt": "Bir okulda ışıklar açık unutuluyor ve gereksiz kâğıt basılıyor. Hem enerji hem malzeme tasarrufu için hangi plan uygundur?",
-    "answer": "Gereksiz ışıkları kapatıp gerektiğinde çift taraflı baskı yapmak ve tüketimi izlemek.",
+    "prompt": "Okulun bir haftada 200 sayfa tek taraflı baskısı ve 100 saat gereksiz aydınlatması vardır. Çift taraflı baskıyla aynı içeriği 100 yaprağa basmak, gereksiz aydınlatmayı 40 saate indirmek mümkündür. Hangi plan iki kaynağı da azaltır ve azalışları doğru gösterir?",
+    "answer": "Çift taraflı baskı ve 40 saat aydınlatma; 100 yaprak ve 60 saat tasarruf",
     "options": [
-      "Işıkları kapatıp gereksiz baskıları iki katına çıkarmak.",
-      "Gereksiz ışıkları kapatıp gerektiğinde çift taraflı baskı yapmak ve tüketimi izlemek.",
-      "Işıkları açık bırakıp kâğıt kullanımını artırmak.",
-      "Yalnız kâğıt sayısını ölçüp tüm ışıkları açık bırakmak."
+      "Tek taraflı baskıyı koruyup ışıkları 40 saate indirmek; 100 yaprak ve 60 saat tasarruf",
+      "Çift taraflı baskı yapıp ışıkları değiştirmemek; 100 yaprak ve 60 saat tasarruf",
+      "Çift taraflı baskı ve 40 saat aydınlatma; 50 yaprak ve 40 saat tasarruf",
+      "Çift taraflı baskı ve 40 saat aydınlatma; 100 yaprak ve 60 saat tasarruf"
     ],
-    "explain": "İki kaynak için ayrı önlemler ve izleme gerekir.",
+    "explain": "200−100=100 yaprak, 100−40=60 saat azalış sağlanır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-14-H5",
     "c": "Sosyal Bilgiler",
     "t": 14,
-    "prompt": "Bir sınıfın önceki hafta elektrik tüketimi 100 birim, bu hafta 80 birim. Ancak bu hafta iki gün okul kapalıydı. Tasarruf önleminin etkisini değerlendirmek için ne yapılmalıdır?",
-    "answer": "Benzer okul günü sayısına sahip dönemleri veya günlük ortalamaları karşılaştırmak.",
+    "prompt": "Bir sınıf beş okul gününde 100 birim, sonraki hafta üç okul gününde 80 birim elektrik tüketmiştir. Günlük ortalama kullanıma göre hangi değerlendirme doğrudur?",
+    "answer": "Günlük tüketim 20 birimden yaklaşık 26,7 birime çıkmıştır; toplam azalması tek başına tasarrufu kanıtlamaz.",
     "options": [
-      "Benzer okul günü sayısına sahip dönemleri veya günlük ortalamaları karşılaştırmak.",
-      "20 birim farkı kesin olarak yalnız tasarruf önlemine bağlamak.",
-      "Daha az gün kullanılmasını daha fazla tüketim olarak yorumlamak.",
-      "Tüketim verisini hiç dikkate almamak."
+      "Günlük tüketim 20 birimden 16 birime düşmüştür.",
+      "Günlük tüketim 20 birimden yaklaşık 26,7 birime çıkmıştır; toplam azalması tek başına tasarrufu kanıtlamaz.",
+      "Her iki hafta günlük tüketim 20 birimdir.",
+      "İkinci hafta günlük tüketim 80 birimdir."
     ],
-    "explain": "Kullanım süresi değiştiğinde doğrudan toplam karşılaştırması yanıltıcı olabilir.",
+    "explain": "100/5=20, 80/3 yaklaşık 26,7; toplam ile günlük ortalama farklı sonuç verir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-15-H3",
@@ -28694,22 +28730,23 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-16-H3",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Kıyı bölgesinde balıkçılık ve turizm, iç bölgede tahıl üretimi gelişmiştir. Kıyıda deniz kirliliği, iç bölgede su kıtlığı artıyorsa hangi ekonomik destek planı uygundur?",
-    "answer": "Kıyıda deniz kirliliğini azaltma, iç bölgede verimli sulama ve tarımsal destek.",
+    "prompt": "Kıyı bölgesinde atık su iyileştirmesi 30, balıkçı ekipmanı 20; iç bölgede verimli sulama 40, tahıl deposu 25 birimdir. Deniz kirliliği ve su kıtlığını doğrudan azaltmak için 70 birim bütçeyle hangi plan seçilmelidir?",
+    "answer": "Atık su iyileştirmesi ve verimli sulama",
     "options": [
-      "Kıyıda deniz kirliliğini azaltma, iç bölgede verimli sulama ve tarımsal destek.",
-      "Her iki bölgede yalnız balıkçılık limanı yapmak.",
-      "Kıyıda tahıl sulamasını artırıp iç bölgede deniz temizliği yapmak.",
-      "Coğrafi koşulları dikkate almadan her iki üretim türünü durdurmak."
+      "Balıkçı ekipmanı ve tahıl deposu",
+      "Atık su iyileştirmesi ve tahıl deposu",
+      "Atık su iyileştirmesi ve verimli sulama",
+      "Balıkçı ekipmanı ve verimli sulama"
     ],
-    "explain": "Ekonomik faaliyetler yerel kaynak ve çevre koşullarıyla ilişkilidir.",
+    "explain": "30+40=70; iki çevresel sorunun kaynağına yönelik yatırım yapılır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-16-H4",
@@ -28736,106 +28773,111 @@ window.__DURU_PEDAGOGY_AUTHORED_V6668__=[
     "id": "PED-V6670-SOS-16-H5",
     "c": "Sosyal Bilgiler",
     "t": 16,
-    "prompt": "Bir tarım bölgesinde ürün miktarı iyi fakat depolama yetersiz olduğu için kayıp yaşanıyor. Taşıma da pahalı. Hangi plan iki ekonomik sorunu azaltmaya yöneliktir?",
-    "answer": "Uygun depolama ve ortak taşıma planlaması geliştirmek.",
+    "prompt": "Bir tarım bölgesinde depolama kaybı 20 ton, ayrı araçlarla taşıma maliyeti 1200 TL'dir. Yeni depo kaybı 8 tona, ortak taşıma maliyeti 900 TL'ye indirebilir. İki önlemin etkisi hangisidir?",
+    "answer": "12 ton daha fazla ürün korunur, taşıma maliyeti 300 TL azalır.",
     "options": [
-      "Üretimi artırıp depolama ve taşıma sorunlarını yok saymak.",
-      "Mevcut depoları kaldırıp tek tek daha pahalı sevkiyat yapmak.",
-      "Uygun depolama ve ortak taşıma planlaması geliştirmek.",
-      "Ürünleri daha uzun süre açıkta bırakmak."
+      "12 ton daha fazla ürün korunur, taşıma maliyeti 300 TL azalır.",
+      "8 ton daha fazla ürün korunur, maliyet 300 TL artar.",
+      "20 ton daha fazla ürün korunur, maliyet 900 TL azalır.",
+      "12 ton daha fazla ürün korunur, taşıma maliyeti değişmez."
     ],
-    "explain": "Üretim kadar saklama ve dağıtım da ekonomik verimliliği etkiler.",
+    "explain": "20−8=12 ton, 1200−900=300 TL. Depolama ve taşıma ayrı fayda sağlar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-H3",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Okulun dijital duyuru sistemine 25 öğrenciden 20'si evden erişebiliyor, beşi erişemiyor. Hangi düzenleme hızlı duyuruyu ve eşit erişimi birlikte korur?",
-    "answer": "Dijital sistemi sürdürüp erişemeyenlere okulda veya basılı biçimde eşdeğer bilgi sağlamak.",
+    "prompt": "Okulun 25 öğrencisinden 20'si evde dijital duyuruyu okuyabiliyor. Diğer beş öğrencinin üçü okulda bilgisayar kullanabiliyor, ikisi yalnız basılı duyuru alabiliyor. Hangi plan herkesin bilgiye erişmesini sağlar ve basılı kopya sayısını en aza indirir?",
+    "answer": "Evden 20, okulda 3 öğrenciye dijital erişim; kalan 2 öğrenciye basılı duyuru",
     "options": [
-      "Yalnız çevrim içi erişimi olanlara bilgi vermek.",
-      "Dijital sistemi kaldırıp hiçbir duyuru yapmamak.",
-      "Erişemeyen öğrencileri okul etkinliklerinden çıkarmak.",
-      "Dijital sistemi sürdürüp erişemeyenlere okulda veya basılı biçimde eşdeğer bilgi sağlamak."
+      "Yalnız evden erişenlere dijital duyuru",
+      "Evden erişemeyen beş kişiye basılı duyuru; okul bilgisayarını kullanmamak",
+      "Okul bilgisayarını üç kişiye açıp iki kişiyi dışarıda bırakmak",
+      "Evden 20, okulda 3 öğrenciye dijital erişim; kalan 2 öğrenciye basılı duyuru"
     ],
-    "explain": "Teknolojinin yararı korunurken erişim engelleri azaltılabilir.",
+    "explain": "20+3+2=25 kişi; basılı duyuru yalnız başka erişimi olmayan iki öğrenciye gerekir.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-H4",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Bir belediye otobüs saatlerini uygulamada yayımlıyor. Bazı kişiler akıllı telefon kullanamıyor, bazı duraklarda internet zayıf. Hangi iyileştirme iki engeli azaltır?",
-    "answer": "Duraklarda güncel basılı saat bilgisi ve telefonla bilgi alma seçeneği sunmak.",
+    "prompt": "Bir otobüs hattında uygulama bilgisi güncel, fakat bazı duraklarda internet yok. Bazı yolcular akıllı telefon kullanamıyor ve telefon hattına da erişemiyor. Her durakta internet olmadan okunabilecek bilgi ve uzaktan bilgi alma seçeneği isteniyor. Hangi plan uygundur?",
+    "answer": "Duraklara güncel basılı saat çizelgesi koymak ve telefonla bilgi hattını sürdürmek",
     "options": [
-      "Duraklardaki saat bilgilerini kaldırmak.",
-      "İnternet bağlantısı olmayan kişilere ulaşım hizmetini kapatmak.",
-      "Duraklarda güncel basılı saat bilgisi ve telefonla bilgi alma seçeneği sunmak.",
-      "Uygulamayı yalnız daha yeni telefonlara açmak."
+      "Yalnız uygulamanın tasarımını yenilemek",
+      "Duraklara güncel basılı saat çizelgesi koymak ve telefonla bilgi hattını sürdürmek",
+      "Yalnız internet bağlantılı QR kodu asmak",
+      "Telefon hattını sürdürüp duraklardaki tüm çizelgeleri kaldırmak"
     ],
-    "explain": "Alternatif bilgi kanalları erişilebilirliği artırır.",
+    "explain": "Basılı çizelge bağlantısız erişim, telefon hattı uzaktan erişim sağlar.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-17-H5",
     "c": "Sosyal Bilgiler",
     "t": 17,
-    "prompt": "Bir sınıf çevrim içi ödevle hızlı geri bildirim alıyor fakat bazı öğrenciler ekrana uzun süre bakıyor. Hangi plan teknoloji yararını ve sağlıklı kullanımı birlikte gözetir?",
-    "answer": "Kısa çevrim içi geri bildirim ile ekran dışı çalışma ve uygun molaları birleştirmek.",
+    "prompt": "Öğretmen 40 dakikalık ödevde en az 20 dakika kâğıt üzerinde çalışma, en fazla 15 dakika ekran kullanımı ve 5 dakika mola istiyor. Hangi plan bu üç koşulu karşılar?",
+    "answer": "15 dakika ekran, 20 dakika kâğıt, 5 dakika mola",
     "options": [
-      "Ekran süresini dikkate almadan ödevleri iki katına çıkarmak.",
-      "Kısa çevrim içi geri bildirim ile ekran dışı çalışma ve uygun molaları birleştirmek.",
-      "Bütün öğrenmeyi sürekli ekran başında yapmak.",
-      "Geri bildirimi tamamen kaldırmak."
+      "20 dakika ekran, 15 dakika kâğıt, 5 dakika mola",
+      "15 dakika ekran, 25 dakika kâğıt, mola yok",
+      "15 dakika ekran, 20 dakika kâğıt, 5 dakika mola",
+      "10 dakika ekran, 15 dakika kâğıt, 15 dakika mola"
     ],
-    "explain": "Teknoloji kullanımı amaca uygun ve dengeli planlanabilir.",
+    "explain": "Toplam 40 dakikadır; ekran, kâğıt ve mola sınırları karşılanır.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-18-H3",
     "c": "Sosyal Bilgiler",
     "t": 18,
-    "prompt": "Bir mesaj okul logosunu kullanıyor ve şifre ile doğrulama kodu istiyor. Gönderici adresi alışılmış okul adresinden farklı. Hangi adım kimlik ve hesap güvenliğini birlikte korur?",
-    "answer": "Mesajdaki bağlantıyı açmamak, bilgileri paylaşmamak ve bilinen okul kanalından doğrulamak.",
+    "prompt": "Okul logosu taşıyan iki mesajdan biri şifre ve doğrulama kodu istiyor, diğeri bilinen okul portalından duyuruya bakılmasını söylüyor. İlk mesajın adresi farklı. Hangi işlem iki mesajı değerlendirirken hesap güvenliğini korur?",
+    "answer": "Hiçbir gizli bilgi paylaşmadan bilinen okul portalını doğrudan açıp duyuruyu kontrol etmek ve şüpheli mesajı bildirmek",
     "options": [
-      "Bağlantıyı arkadaşlarına ileterek onların denemesini istemek.",
-      "Yalnız kodu paylaşmak, şifreyi saklamak.",
-      "Mesajdaki bağlantıyı açmamak, bilgileri paylaşmamak ve bilinen okul kanalından doğrulamak.",
-      "Logoyu gördüğü için şifre ve kodu hemen paylaşmak."
+      "İlk mesajın kod isteğini karşılayıp ikinci mesajı silmek",
+      "İki mesajdaki bağlantıları açıp hangisinin çalıştığına bakmak",
+      "Logolar aynı olduğu için ikisini de gerçek saymak",
+      "Hiçbir gizli bilgi paylaşmadan bilinen okul portalını doğrudan açıp duyuruyu kontrol etmek ve şüpheli mesajı bildirmek"
     ],
-    "explain": "Logo tek başına güvenilirlik kanıtı değildir; doğrulama bağımsız kanaldan yapılır.",
+    "explain": "Bağımsız resmî kanaldan doğrulama yapılır; şifre ve kod paylaşılmaz.",
     "hint": "Verilen koşulları, kanıtları ve olası sonuçları birlikte değerlendir.",
     "difficulty": "zor",
     "skill": "multi-step-reasoning",
     "origin": "pedagogy-authored",
     "_qaGeneratedV6667": true,
     "difficultyStatus": "author-reviewed-provisional",
-    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme"
+    "difficultyBasis": "Birden fazla toplumsal, tarihsel, coğrafi veya ekonomik koşulu değerlendirme",
+    "qualitativeReview": "2026-12-10: revised stem and distractors"
   },
   {
     "id": "PED-V6670-SOS-18-H4",
