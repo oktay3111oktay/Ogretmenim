@@ -11,6 +11,24 @@ const assert=require('node:assert/strict');
  await page.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,badges:[],collection:{},materials:{},done:{},history:{},scores:{},mistakes:{},unlockAllV651:true,migrations:{mathOfficialV67:true}}));});
  await page.goto('http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});
  await page.waitForFunction(()=>window.__DURU_CORE_V6570__&&window.__DURU_LANGUAGE_V6550_TEST__&&window.__DURU_RELIGION_V6560__&&window.__DURU_PERF_V6657__,undefined,{timeout:60000});
+ const pedagogy=await page.evaluate(()=>{
+ const p=window.__DURU_PEDAGOGY_V6668__,quality=window.__DURU_QUESTION_QUALITY_DRAFT__;
+ if(!p||!quality)throw Error('pedagogy module unavailable');
+ const ids=new Set(),invalid=[],unmapped=[],topicsByCourse={},protectedRows=[];
+ for(const q of p.authored){
+  if(ids.has(q.id)||!quality.valid(q)||!q.explain||!['kolay','orta','zor'].includes(q.difficulty))invalid.push(q.id);
+  ids.add(q.id);
+  if(!Number.isInteger(q.t)||q.t<0||q.t>=(topics[q.c]?.length||0))unmapped.push(q.id);
+  (topicsByCourse[q.c]??=new Set()).add(q.t);
+ }
+ const locked={id:'qa-locked',c:'Fen Bilimleri',t:0,prompt:'Korumalı soru',options:['A','B','C','D'],answer:'C',fixedAnswerKey:true,difficulty:'zor'};
+ const unchanged=JSON.stringify(p.classify(locked))===JSON.stringify(locked);
+ const recall={id:'qa-recall',c:'Fen Bilimleri',t:0,prompt:'“Su” açıklaması hangi kavram veya örnekle eşleşir?',options:['Su','Toprak','Hava','Taş'],answer:'Su',difficulty:'zor',_qaGeneratedV6667:true};
+ const lowered=p.classify(recall).difficulty==='kolay';
+ return {authored:p.authored.length,coverage:Object.fromEntries(Object.entries(topicsByCourse).map(([c,v])=>[c,v.size])),invalid,unmapped,unchanged,lowered};
+ });
+ console.log('QA_PEDAGOGY_AUTHORED '+JSON.stringify(pedagogy));
+ assert.ok(pedagogy.authored>=195&&Object.keys(pedagogy.coverage).length===8&&pedagogy.invalid.length===0&&pedagogy.unmapped.length===0&&pedagogy.unchanged&&pedagogy.lowered,'authored coverage or protected classification regression');
  const audit=await page.evaluate(()=>{
   const courses=['Matematik','Türkçe','Fen Bilimleri','Sosyal Bilgiler','Almanca','İngilizce','Din Kültürü','Peygamberimizin Hayatı'];
   const core=window.__DURU_CORE_V6570__,lang=window.__DURU_LANGUAGE_V6550_TEST__,rel=window.__DURU_RELIGION_V6560__,tr=window.__DURU_TURKISH_V6520_TEST__,v651=window.__DURU_V651_TEST__;
@@ -99,7 +117,8 @@ const assert=require('node:assert/strict');
      const sourceMatch=expected?JSON.stringify(qs.map(snapshot))===JSON.stringify(expected.map(snapshot)):null;
      const eligibleCount=window.__DURU_QA_LAST_BALANCE__?.eligibleCount??0;
      const visible=!!document.querySelector('.answer');
-     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
+     const difficulty=qs.reduce((o,q)=>{const d=q.difficulty||'etiketsiz';o[d]=(o[d]||0)+1;return o;},{}), authoredCount=qs.filter(q=>q.origin==='pedagogy-authored').length,reviewRequired=qs.filter(q=>q.difficultyStatus==='individual-review-required').length;
+     const result={c,t,kind,part,n:qs.length,counts,invalid,duplicates,wrongTopic,difficulty,authoredCount,reviewRequired,actualKind:session?.kind||null,visible,status:qs.length?'opened':'not-opened',balanceAudit:window.__DURU_QA_LAST_BALANCE__||null,balanced:qs.length>0&&Math.max(...counts)-Math.min(...counts)<=1,eligibleCount,sourceMatch};
      if(qs.length&&visible){const q=qs[0],pos=q.options.indexOf(q.answer);document.querySelectorAll('.answer')[pos]?.click();result.clickAccepted=chosenAnswer===q.answer&&!document.getElementById('next')?.disabled;}
      // Complete every real session through its visible answer, review, and submit controls.
      // Keep the original question payload unchanged and verify score and archived result.
@@ -310,7 +329,7 @@ const assert=require('node:assert/strict');
  }
  const summary=audit.bankRows.reduce((o,r)=>{const x=o[r.c]??={topics:0,normalQuestions:0,normalInvalid:0,normalDifficulty:{},extraCandidateQuestions:0,schoolQuestions:0,schoolParts:0,keyedSchoolQuestions:0,errors:0};x.topics++;if(r.error){x.errors++;return o;}x.normalQuestions+=r.normal.n;x.normalInvalid+=r.normal.invalid;for(const [k,v] of Object.entries(r.normal.difficulty))x.normalDifficulty[k]=(x.normalDifficulty[k]||0)+v;x.extraCandidateQuestions+=r.extraCandidate.n;for(const p of r.school){x.schoolQuestions+=p.n;x.schoolParts++;x.keyedSchoolQuestions+=p.keyed;}return o;},{});
  console.log('QA_FOLLOWUP_JSON '+JSON.stringify({summary,followup}));
- const report={audit,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and every correct answer submitted through review and completion controls. Incorrect-answer repair and alternate selection paths require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
+ const report={audit,pedagogy,sessions,followup,summary,errors,dialogs,limitations:['Extra candidate inspection is not a proof of every final extra session.','All normal/extra topics and available school parts opened and every correct answer submitted through review and completion controls. Incorrect-answer repair and alternate selection paths require separate cases.','Question difficulty and source-page accuracy require human review.','No real student data used.']};
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>{if(!a||!a.optimalTarget)return false;return a.total.invalid===0&&a.total.counts.reduce((n,x)=>n+x*x,0)===a.optimalTarget.reduce((n,x)=>n+x*x,0);};assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'nonoptimal full session distribution');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
@@ -355,6 +374,9 @@ const assert=require('node:assert/strict');
  const findings=sessions.filter(x=>x.status!=='opened'||!x.visible||!x.clickAccepted||x.invalid||x.wrongTopic||x.actualKind!==x.kind||(x.kind==='school'&&x.sourceMatch!==true)||(x.kind!=='school'&&x.eligibleCount===x.n&&!x.balanced));
  console.log('QA_ALL_TOPICS_SUMMARY '+JSON.stringify({expectedCount,attempted:sessions.length,opened:sessions.filter(x=>x.status==='opened').length,findings,imbalanced:sessions.filter(x=>!x.balanced).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,counts:x.counts,eligibleCount:x.eligibleCount})),duplicates:sessions.filter(x=>x.duplicates).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,duplicates:x.duplicates}))}));
  assert.equal(findings.length,0,'all-topic findings require review');
+ const generatedSessions=sessions.filter(x=>x.kind!=='school');
+ const pedagogySummary=generatedSessions.reduce((o,x)=>{const p=o[x.c]??={sessions:0,withAuthored:0,authored:0,reviewRequired:0,difficulty:{},quotaMet:0};p.sessions++;p.withAuthored+=Number(x.authoredCount>0);p.authored+=x.authoredCount||0;p.reviewRequired+=x.reviewRequired||0;for(const [k,v] of Object.entries(x.difficulty||{}))p.difficulty[k]=(p.difficulty[k]||0)+v;const d=x.difficulty||{};p.quotaMet+=Number(d.kolay===(x.kind==='extra'?2:3)&&d.orta===4&&d.zor===(x.kind==='extra'?4:3));return o;},{});
+ console.log('QA_PEDAGOGY_SESSION_SUMMARY '+JSON.stringify(pedagogySummary));
  const endToEndFailures=sessions.filter(x=>!x.full||x.full.error||x.full.initial!==x.n||x.full.pending!==0||x.full.final!==x.n||x.full.net!==x.n||!x.full.complete||!x.full.saved||x.full.kind!==x.kind).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,n:x.n,full:x.full}));
  console.log('QA_ALL_TOPICS_COMPLETION '+JSON.stringify({attempted:sessions.length,completed:sessions.length-endToEndFailures.length,failures:endToEndFailures}));
  assert.equal(endToEndFailures.length,0,'full test completion regression');
