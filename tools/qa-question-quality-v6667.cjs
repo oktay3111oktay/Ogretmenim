@@ -92,7 +92,7 @@ const assert=require('node:assert/strict');
      for(const q of qs){
       const pos=q.options?.indexOf(q.answer)??-1;
       if(!q.prompt||q.options?.length!==4||new Set(q.options).size!==4||q.options.filter(o=>o===q.answer).length!==1||pos<0)invalid++;else counts[pos]++;
-      const key=String(q.prompt).normalize('NFKC').trim()+'|'+(q.visualUrl||'');
+      const key=String(q.prompt).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')+'|'+(q.visualUrl||'');
       if(seen.has(key))duplicates++;seen.add(key);
       if(q.c!==c||Number(q.t)!==t)wrongTopic++;
      }
@@ -176,6 +176,7 @@ const assert=require('node:assert/strict');
  const findings=sessions.filter(x=>x.status!=='opened'||!x.visible||!x.clickAccepted||x.invalid||x.wrongTopic||x.actualKind!==x.kind||(x.kind==='school'&&x.sourceMatch!==true)||(x.kind!=='school'&&x.eligibleCount===x.n&&!x.balanced));
  console.log('QA_ALL_TOPICS_SUMMARY '+JSON.stringify({expectedCount,attempted:sessions.length,opened:sessions.filter(x=>x.status==='opened').length,findings,imbalanced:sessions.filter(x=>!x.balanced).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,counts:x.counts,eligibleCount:x.eligibleCount})),duplicates:sessions.filter(x=>x.duplicates).map(x=>({c:x.c,t:x.t,kind:x.kind,part:x.part,duplicates:x.duplicates}))}));
  assert.equal(findings.length,0,'all-topic findings require review');
+ assert.ok(sessions.filter(x=>x.kind==='extra'&&x.c==='Fen Bilimleri').every(x=>!x.duplicates),'duplicate science extra questions');
  for(const entry of sessions){
   if(entry.status==='no-source'&&entry.kind==='school')continue;
   assert.ok(entry.status==='opened'&&entry.n>0&&entry.visible,'session not opened: '+entry.c+'/'+entry.kind);
