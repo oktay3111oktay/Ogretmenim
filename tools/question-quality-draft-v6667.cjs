@@ -11,7 +11,10 @@
     if(q.options.every(x=>/^[A-D][.)]?$/i.test(normalize(x))))return true;
     if(q.answerKeyUploaded||q.fixedAnswerKey||q.originalSourceQuestion||q.externalAnswerKey||q.optionOrderLocked)return true;
     if(q.privateSource||q.schoolSource||q.sourceType==='school'||q.visualUrl||q.sourceLabel)return true;
-    if(q.options.some(x=>/\b(?:[A-D]\s*(?:ve|veya|ile|şıkkı|şık[k]?ı|seçeneği)|(?:yukarıdaki|aşağıdaki)\s+(?:şıklar|seçenekler)|hepsi|hiçbiri)\b/i.test(normalize(x))))return true;
+    const statements=/\bI[.)\s]/.test(q.prompt)&&/\bII[.)\s]/.test(q.prompt);
+    const statementOptions=q.options.every(x=>/^(?:I ve II|Yalnız I|Yalnız II|Hiçbiri|I ve II de yanlış|Her ikisi|İkisi de yanlış)$/i.test(normalize(x)));
+    if(q.options.some(x=>/\b(?:[A-D]\s*(?:ve|veya|ile|şıkkı|şık[k]?ı|seçeneği)|(?:yukarıdaki|aşağıdaki)\s+(?:şıklar|seçenekler))\b/i.test(normalize(x))))return true;
+    if(!(statements&&statementOptions)&&q.options.some(x=>/^(?:hepsi|hiçbiri|tümü|yukarıdakilerin hepsi|yukarıdakilerin hiçbiri)$/i.test(normalize(x))))return true;
     return false;
   }
   function distribution(rows){
