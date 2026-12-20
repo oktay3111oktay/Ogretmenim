@@ -1,4 +1,4 @@
-/* V6.66.9 — Balance app-authored options only; original PDF keys remain unchanged. */
+/* V6.67.0 — Balance app-authored options only; original PDF keys remain unchanged. */
 (function(root){
   'use strict';
   const normalize=x=>String(x??'').normalize('NFKC').trim();
@@ -10,7 +10,15 @@
   function authoredSourcePractice(q){
     if(!q)return false;
     const id=String(q.id||'');
-    return (q.origin==='school-source-original'&&/^TR-SCHOOL-V6570-/.test(id))||
+    // The 511 base file explicitly converts open-ended tasks into four-option questions;
+    // the 511X additions explicitly construct options from learning outcomes.
+    // The two legacy Turkish reading sources (EKÇ 1 pages 7–8, EKÇ 2 pages 6–7)
+    // were visually checked: these 20 item IDs refer to prose/poetry, not a printed MCQ key.
+    const sid=q.privateSource?.sourceId||q.sourceId||'';
+    const legacyReading=(/^SCHOOL-TR-NEW-0-[0-9]$/.test(id)&&sid==='turkish_eck_1')||
+      (/^SCHOOL-TR-NEW-13-[0-9]$/.test(id)&&sid==='turkish_eck_2');
+    const dinAdapted=q.din511Source===true&&/^DIN-511(?:X)?-[0-3]-\d+$/.test(id);
+    return legacyReading||dinAdapted||(q.origin==='school-source-original'&&/^TR-SCHOOL-V6570-/.test(id))||
       (q.origin==='school-topic-original'&&/^SCHOOL-V6570-(?:MAT|FEN)-/.test(id))||
       (q.sourceKind==='source-adapted'&&/^(?:T6520-S-|SCHOOL-(?:MATH|FEN)-)/.test(id))||
       (q.sourceKind==='source-question-adapted'&&/^SCHOOL-MATH-/.test(id));
@@ -18,9 +26,10 @@
   function protectedQuestion(q,{allowAuthoredSource=false}={}){
     if(!q||!Array.isArray(q.options))return true;
     if(q.options.every(x=>/^[A-D][.)]?$/i.test(normalize(x))))return true;
-    if(q.answerKeyUploaded||q.fixedAnswerKey||q.originalSourceQuestion||q.externalAnswerKey||q.optionOrderLocked||q.din511Source||q.deepPageVerifiedV6653||q.sourceKind==='source-exact')return true;
+    if(q.answerKeyUploaded||q.fixedAnswerKey||q.originalSourceQuestion||q.externalAnswerKey||q.optionOrderLocked||q.deepPageVerifiedV6653||q.sourceKind==='source-exact')return true;
     const adapted=allowAuthoredSource&&authoredSourcePractice(q);
-    if(q.sourceId&&!(adapted&&q.sourceId===q.privateSource?.sourceId))return true;
+    if(q.din511Source&&!adapted)return true;
+    if(q.sourceId&&!(adapted&&(q.sourceId===q.privateSource?.sourceId||(!q.privateSource&&/^SCHOOL-TR-NEW-(?:0|13)-[0-9]$/.test(String(q.id||''))))))return true;
     if(!adapted&&(q.privateSource||q.schoolSource||q.sourceType==='school'||q.visualUrl||q.sourceLabel||q.kind==='school'))return true;
     if(/(?<![\p{L}\p{N}_])[A-D](?:[.)’']?\s*)(?:şıkkı|şık[k]?ı|seçeneği)(?![\p{L}\p{N}_])/iu.test(q.prompt))return true;
     const statements=/\bI[.)\s]/.test(q.prompt)&&/\bII[.)\s]/.test(q.prompt);
