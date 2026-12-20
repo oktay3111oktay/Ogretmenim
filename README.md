@@ -8,7 +8,7 @@ Bu depo yalnızca mobil web yayını içindir. Öğrenci verileri bu depoda tutu
 
 - Soru sayısı değiştirilmez. Uygulamanın güvenle tanımlanabilen, kendi oluşturduğu çoktan seçmeli sorularında A/B/C/D doğru cevap adetleri arasındaki fark en fazla bir olur; sıra ve fazla pay alan şıklar rastgele seçilir.
 - Orijinal PDF soru ve cevap anahtarları, seçenek sırasına bağlı sorular veya kaynağı kesin belirlenemeyen sorular aynen korunur. Karma testlerde yalnız üretilmiş soruların kendi içinde denge aranır.
-- PDF'yi referans gösteren ancak seçenekleri uygulama tarafından oluşturulmuş alıştırmalar, doğrulanmış kaynak türü ve kimlikle ayrılır. 511 EBA/MEBİ açık uçlu kaynaklarından üretilen 80 Din sorusu ve iki görsel olarak doğrulanmış Türkçe okuma metninden üretilen 20 soru bu kapsamdadır.
+- PDF'yi referans gösteren ancak seçenekleri uygulama tarafından oluşturulmuş alıştırmalar, doğrulanmış kaynak türü ve kimlikle ayrılır. 511 EBA/MEBİ açık uçlu kaynaklarından üretilen 80 Din sorusu ve iki görsel olarak doğrulanmış Türkçe okuma metninden üretilen 20 soru bu kapsamdadır. Yeni yüklenen belgelerden kaynak inceleme modülünün otomatik ürettiği ve kural doğrulamasından geçen yapay sorular da dengelenir; doğrudan aktarılmış cevap anahtarları korunur.
 - Mevcut öğrenci kayıtları, soru sayısı, puanlama, rozetler ve ödüller değiştirilmez. Aktif kayıtlı oturum yeniden düzenlenmez.
 - QA: 464 oturumluk denetimde üretilmiş ve korumalı alt kümeler ayrı kontrol edilir. Güncel sonuçlar GitHub Actions kayıtlarından doğrulanmalıdır.
 - V6.66.8 genel kaynak/ödül regresyonunda Sushi sıra durumu hatası açık kalmıştır; bu sürüm onun düzeltmesi değildir.

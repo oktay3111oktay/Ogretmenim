@@ -96,6 +96,11 @@ const assert=require('node:assert/strict');
  assert.equal(proto.canBalance({...dinGenerated,fixedAnswerKey:true}),false);
  assert.equal(proto.canBalance({...dinGenerated,id:'DIN-ORIGINAL-1'}),false);
  assert.equal(proto.canBalance(reading),true);
+ const uploaded={...safeWords,id:'upload-q0',source:'uploaded',rule:'checked-arithmetic',sourceRef:{sourceApproved:true,verification:'rule-checked',file:'school.pdf',page:1}};
+ assert.equal(proto.canBalance(uploaded),true);
+ assert.equal(proto.canBalance({...uploaded,fixedAnswerKey:true}),false);
+ assert.equal(proto.canBalance({...uploaded,rule:'answer-key-import'}),false);
+ assert.equal(proto.canBalance({...uploaded,sourceRef:{sourceApproved:true}}),false);
  assert.equal(proto.canBalance({...reading,privateSource:{sourceId:'turkish_deep_eck'}}),false);
  assert.equal(proto.canBalance({...reading,externalAnswerKey:true}),false);
  assert.equal(proto.canBalance(actualPDF),false);
@@ -202,7 +207,7 @@ const assert=require('node:assert/strict');
   console.log('QA_TOPIC '+JSON.stringify({course:row.c,topic:row.t,title:row.title,results:results.map(({balanceAudit,...x})=>x)}));
  }
  const followup=[];
- const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity'];
+ const extraCases=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity','uploaded-generated'];
  for(const scenario of extraCases){
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try{
@@ -313,6 +318,13 @@ const assert=require('node:assert/strict');
     const allCleared=Object.keys(a.performanceV6657).length===0&&Object.keys(a.learningArchiveV6663).length===0&&Object.keys(a.turkishV6520.completed).length===0&&Object.keys(a.turkishV6520.schoolDone).length===0&&Object.keys(a.languageBankV6550.attempts).length===0&&Object.keys(a.languageBankV6550.speaking).length===0&&Object.keys(a.religionBankV6560.attempts).length===0&&Object.keys(a.coreBankAttemptsV6570).length===0&&!a.dailyStudyV6519.active&&!Object.keys(a.dailyStudyV6519.segments).length&&reward.balance===0&&!Object.keys(reward.inventory).length&&!reward.sushiQueue.length&&reward.recoveryV6630.targetBalance===0&&a.unlockAllV651===false;
     return {scenario,allCleared,staleBlocked:filtered.length===0&&safe(replayed)&&safe(merged)&&safe(reverse),nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
    }
+   if(scenario==='uploaded-generated'){
+    const uploaded={c:'Sosyal Bilgiler',t:0,id:'qa-upload-q0',prompt:'QA: Kaynakta açıklanan kavram hangisidir?',answer:'QA doğru',options:['QA doğru','QA yanlış 1','QA yanlış 2','QA yanlış 3'],source:'uploaded',rule:'explicit-definition',sourceRef:{file:'qa.pdf',page:1,verification:'rule-checked',sourceApproved:true}};
+    state.materials['Sosyal Bilgiler|0']=[{id:'qa-upload',name:'qa.pdf',approvedQuestionsV6640:[uploaded]}];
+    startQuiz('Sosyal Bilgiler',0,'normal');
+    const qs=session?.qs||[],row=qs.find(q=>q.id===uploaded.id),audit=window.__DURU_QA_LAST_BALANCE__;
+    return {scenario,n:qs.length,inserted:!!row,correctPreserved:row?.answer===uploaded.answer,optionsPreserved:JSON.stringify(row?.options?.slice().sort())===JSON.stringify(uploaded.options.slice().sort()),balanceAudit:audit,eligible:!!row&&window.__DURU_QUESTION_QUALITY_DRAFT__.canBalance(row)};
+   }
    if(scenario==='protected-balance'){
     const keyed={...sample()[0],id:'fixed',answer:'D',options:['A','B','C','D'],privateSource:{sourceId:'qa-fixed'}};
     const rows=[...sample(),keyed],out=window.__DURU_QUESTION_QUALITY_DRAFT__.prepare(rows,{isGenerated:q=>q.origin==='qa-original-draft'});
@@ -408,7 +420,7 @@ const assert=require('node:assert/strict');
  fs.writeFileSync('question-quality-browser-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({title:audit.title,topics:audit.bankRows.length,bankErrors:audit.bankRows.filter(x=>x.error),sessions,errors,dialogs},null,2));
  assert.equal(audit.bankRows.length>0,true); const eligible=sessions.filter(x=>x.balanceAudit?.eligibleCount>0);assert.ok(eligible.length>=8,'too few generated sessions tested');const optimal=a=>!!a&&a.generated?.balanced===true&&a.generated.counts.reduce((n,x)=>n+x,0)===a.eligibleCount&&a.protectedUnchanged===true&&a.total.invalid===0;assert.ok(eligible.every(x=>optimal(x.balanceAudit)),'generated subset imbalance');assert.ok(followup.find(x=>x.scenario==='resume')?.resumeSame,'resume regression');assert.ok(followup.find(x=>x.scenario==='protected-balance')?.protectedUnchanged,'fixed-key regression');assert.ok(followup.filter(x=>['wrong-gtt','daily-wrong'].includes(x.scenario)).every(x=>x.replayMatches===true),'wrong replay substituted questions');// Release gate: fail closed when a real session or replay is missing or unbalanced.
- const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity'];
+ const allFollowups=['mixed-gtt','wrong-gtt','daily-wrong','resume','protected-balance','gds-finish','wrong-gtt-finish','daily-scoped','reward-bag','reset-audit','backup-integrity','uploaded-generated'];
  for(const name of allFollowups){
   const entry=followup.find(x=>x.scenario===name);
   assert.ok(entry&&!entry.error,'missing or failed scenario: '+name);
@@ -422,6 +434,8 @@ const assert=require('node:assert/strict');
    assert.ok(Math.max(...entry.counts)-Math.min(...entry.counts)<=1,'visible session imbalance: '+name);
   if(name==='mixed-gtt')assert.ok(entry.courseSet.length>=2,'mixed GTT lost course coverage');
  }
+ const upload=followup.find(x=>x.scenario==='uploaded-generated');
+ assert.ok(upload.n===10&&upload.inserted&&upload.correctPreserved&&upload.optionsPreserved&&upload.eligible&&upload.balanceAudit.eligibleCount===10&&optimal(upload.balanceAudit),'uploaded generated question not balanced in real test');
  const gds=followup.find(x=>x.scenario==='gds-finish');
  const wg=followup.find(x=>x.scenario==='wrong-gtt-finish');
  const dg=followup.find(x=>x.scenario==='daily-scoped');

@@ -18,7 +18,10 @@
     const legacyReading=(/^SCHOOL-TR-NEW-0-[0-9]$/.test(id)&&sid==='turkish_eck_1')||
       (/^SCHOOL-TR-NEW-13-[0-9]$/.test(id)&&sid==='turkish_eck_2');
     const dinAdapted=q.din511Source===true&&/^DIN-511(?:X)?-[0-3]-\d+$/.test(id);
-    return legacyReading||dinAdapted||(q.origin==='school-source-original'&&/^TR-SCHOOL-V6570-/.test(id))||
+    // Uploaded documents can also produce new questions through the rule-based library generator.
+    // The producer sets all three fields; merely importing a PDF or answer key never qualifies.
+    const uploadedAdapted=q.source==='uploaded'&&q.sourceRef?.sourceApproved===true&&q.sourceRef?.verification==='rule-checked'&&/^(?:geometry-text|checked-arithmetic|checked-angle|explicit-definition)$/.test(String(q.rule||''));
+    return legacyReading||dinAdapted||uploadedAdapted||(q.origin==='school-source-original'&&/^TR-SCHOOL-V6570-/.test(id))||
       (q.origin==='school-topic-original'&&/^SCHOOL-V6570-(?:MAT|FEN)-/.test(id))||
       (q.sourceKind==='source-adapted'&&/^(?:T6520-S-|SCHOOL-(?:MATH|FEN)-)/.test(id))||
       (q.sourceKind==='source-question-adapted'&&/^SCHOOL-MATH-/.test(id));
@@ -28,7 +31,7 @@
     if(q.options.every(x=>/^[A-D][.)]?$/i.test(normalize(x))))return true;
     if(q.answerKeyUploaded||q.fixedAnswerKey||q.originalSourceQuestion||q.externalAnswerKey||q.optionOrderLocked||q.deepPageVerifiedV6653||q.sourceKind==='source-exact')return true;
     const adapted=allowAuthoredSource&&authoredSourcePractice(q);
-    if(q.din511Source&&!adapted)return true;
+    if((q.din511Source||q.source==='uploaded')&&!adapted)return true;
     if(q.sourceId&&!(adapted&&(q.sourceId===q.privateSource?.sourceId||(!q.privateSource&&/^SCHOOL-TR-NEW-(?:0|13)-[0-9]$/.test(String(q.id||''))))))return true;
     if(!adapted&&(q.privateSource||q.schoolSource||q.sourceType==='school'||q.visualUrl||q.sourceLabel||q.kind==='school'))return true;
     if(/(?<![\p{L}\p{N}_])[A-D](?:[.)’']?\s*)(?:şıkkı|şık[k]?ı|seçeneği)(?![\p{L}\p{N}_])/iu.test(q.prompt))return true;
