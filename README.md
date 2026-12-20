@@ -1,10 +1,14 @@
-# Öğretmenim V6.67.0
+# Öğretmenim V6.67.1
 
 Mobil ve tablet web uygulaması: https://oktay3111oktay.github.io/Ogretmenim/
 
 Bu depo yalnızca mobil web yayını içindir. Öğrenci verileri bu depoda tutulmaz; yetkilendirilmiş Supabase hesabında saklanır.
 
-## V6.67.0 — 20 Aralık 2026
+## V6.67.1 — 20 Aralık 2026
+
+- Kontrollü öğrenme sıfırlaması: testler, tamamlanan konular, analiz ve ödül çantası temizlenir; ana yıldız puanı, ödül puanı bakiyesi, Sushi kumbarası, rozetler, koleksiyon ve kaynaklar aynen korunur. Kullanılmış ödül geçmişi ve hak edilmiş bonus kayıtları korunur. İşlem yalnızca oturum açmış cihazda kullanıcının onayı ve tam yedekle yürütülür; kod yayını tek başına hiçbir öğrenci kaydını sıfırlamaz.
+
+## V6.67.0 — Şık dengesi
 
 - Soru sayısı değiştirilmez. Uygulamanın güvenle tanımlanabilen, kendi oluşturduğu çoktan seçmeli sorularında A/B/C/D doğru cevap adetleri arasındaki fark en fazla bir olur; sıra ve fazla pay alan şıklar rastgele seçilir.
 - Orijinal PDF soru ve cevap anahtarları, seçenek sırasına bağlı sorular veya kaynağı kesin belirlenemeyen sorular aynen korunur. Karma testlerde yalnız üretilmiş soruların kendi içinde denge aranır.
