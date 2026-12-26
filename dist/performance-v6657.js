@@ -226,7 +226,7 @@ window.addEventListener('blur',()=>{if(lessonVisit)flushLesson('blur')});
 window.addEventListener('focus',()=>{if(lessonVisit&&view==='lesson'&&!document.hidden&&!lessonTick)lessonTick=performance.now()});
 window.addEventListener('pagehide',()=>{if(lessonVisit)flushLesson('pagehide');if(view==='test'&&session?.qs?.length)checkpoint('pagehide')});
 setInterval(()=>{if(lessonVisit){if(view!=='lesson')flushLesson('screen-change',true);else if(lessonTick)flushLesson('interval')}},30000);
-window.__DURU_LEARNING_ARCHIVE_V6663__={events:()=>Object.values(state[ARCHIVE]||{}),checkpoint,exportLearningArchive};
+window.__DURU_LEARNING_ARCHIVE_V6663__={events:()=>Object.values(state[ARCHIVE]||{}),checkpoint,exportLearningArchive,discardActive(){lessonVisit=null;lessonTick=0;lessonMs=0;lastCheckpoint.clear();}};
 
 window.__DURU_PERF_V6657__={intercept,net,words,band,threshold,stat,get,data,openPanel,art};
 mountHome();

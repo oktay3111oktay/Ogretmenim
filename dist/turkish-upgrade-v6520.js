@@ -76,19 +76,21 @@
   const indexById = new Map(curriculum.map((x, i) => [x.id, i]));
   topics[COURSE] = curriculum.map(x => [x.title, x.pages?.[0]?.body || '', x.group]);
 
-  state.turkishV6520 = state.turkishV6520 && typeof state.turkishV6520 === 'object' ? state.turkishV6520 : {};
-  const progress = state.turkishV6520;
-  progress.completed = progress.completed && typeof progress.completed === 'object' ? progress.completed : {};
-  progress.history = progress.history && typeof progress.history === 'object' ? progress.history : {};
-  progress.started = progress.started && typeof progress.started === 'object' ? progress.started : {};
-  progress.schoolDone = progress.schoolDone && typeof progress.schoolDone === 'object' ? progress.schoolDone : {};
-  progress.schoolNext = progress.schoolNext && typeof progress.schoolNext === 'object' ? progress.schoolNext : {};
-  progress.normalNextV6570 = progress.normalNextV6570 && typeof progress.normalNextV6570 === 'object' ? progress.normalNextV6570 : {};
-  progress.version = DATA.version;
+  // Always resolve the current state object: cloud sync replaces global state.
+  // Retaining the initial nested object keeps obsolete done/school flags alive.
+  function progress() {
+    const p = state.turkishV6520 && typeof state.turkishV6520 === 'object' && !Array.isArray(state.turkishV6520) ? state.turkishV6520 : (state.turkishV6520 = {});
+    for (const field of ['completed','history','started','schoolDone','schoolNext','normalNextV6570','deepSchoolDoneV6653','deepSchoolNextV6653']) {
+      if (!p[field] || typeof p[field] !== 'object' || Array.isArray(p[field])) p[field] = {};
+    }
+    p.version = DATA.version;
+    return p;
+  }
+  progress();
 
   function item(index) { return curriculum[Number(index)] || null; }
   function topicId(index) { return item(index)?.id || `missing-${index}`; }
-  function isDone(index) { return !!progress.completed[topicId(index)]; }
+  function isDone(index) { return !!progress().completed[topicId(index)]; }
   const isDeepTopicV6653=index=>item(index)?.group==='İELEV Derin Öğrenme';
   function legacyPartsV6653(rows){
     if (!rows.length) return [];
@@ -105,10 +107,10 @@
     return [...groups.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   }
   function bookDoneV6653(index,part){
-    const id=topicId(index),done=progress.schoolDone[id]||{};
+    const id=topicId(index),done=progress().schoolDone[id]||{};
     if(!isDeepTopicV6653(index))return !!done[part];
     const selected=schoolParts(index)[part]||[],start=selected[0]?.deepStartV6653;
-    if(progress.deepSchoolDoneV6653?.[id]?.[start])return true;
+    if(progress().deepSchoolDoneV6653?.[id]?.[start])return true;
     // Old ten-question groups remain intact. Map only fully covered original tests.
     const legacyRows=schoolRowsV6653(index);
     const removedAt=legacyRows.findIndex(q=>q.deepStartV6653===201&&q.deepNumberV6653===5);
@@ -121,8 +123,8 @@
   function schoolNextIndexV6653(index){
     const parts=schoolParts(index),id=topicId(index);
     if(!parts.length)return 0;
-    if(!isDeepTopicV6653(index))return Number(progress.schoolNext[id]||0)%parts.length;
-    const saved=progress.deepSchoolNextV6653?.[id];
+    if(!isDeepTopicV6653(index))return Number(progress().schoolNext[id]||0)%parts.length;
+    const saved=progress().deepSchoolNextV6653?.[id];
     if(Number.isInteger(saved))return saved%parts.length;
     const first=parts.findIndex((_,n)=>!bookDoneV6653(index,n));return first<0?0:first;
   }
@@ -145,7 +147,7 @@
   }
   function markStarted(index) {
     const id = topicId(index);
-    if (!progress.started[id]) { progress.started[id] = new Date().toISOString(); persist(); }
+    if (!progress().started[id]) { progress().started[id] = new Date().toISOString(); persist(); }
   }
 
   const doneBefore = window.done;
@@ -155,7 +157,7 @@
   const oldAccessible = window.topicAccessibleV651;
   window.topicAccessibleV651 = function(c, i) { return c === COURSE ? accessible(i) : oldAccessible(c, i); };
 
-  const status = index => isDone(index) && !schoolComplete(index) ? '🏫 Okul Testi bekliyor' : fullyDone(index) ? '✅ Konu tamamlandı' : !accessible(index) ? '🔒 Kilitli' : progress.started[topicId(index)] ? '📚 Çalışılıyor' : '📖 Öğrenmeye hazır';
+  const status = index => isDone(index) && !schoolComplete(index) ? '🏫 Okul Testi bekliyor' : fullyDone(index) ? '✅ Konu tamamlandı' : !accessible(index) ? '🔒 Kilitli' : progress().started[topicId(index)] ? '📚 Çalışılıyor' : '📖 Öğrenmeye hazır';
   const schoolLabel = index => {
     const parts = schoolParts(index); if (!parts.length) return '';
     const next = schoolNextIndexV6653(index);
@@ -218,9 +220,9 @@
       const school = prepare(topicData.schoolQuestions || [], index);
       rows = [...school.slice(10, 20), ...rows].slice(0, 10);
     } else {
-      const id = topicId(index), offset = (Number(progress.normalNextV6570[id] || 0) * 10) % Math.max(1, rows.length);
+      const id = topicId(index), offset = (Number(progress().normalNextV6570[id] || 0) * 10) % Math.max(1, rows.length);
       rows = [...rows.slice(offset), ...rows.slice(0, offset)].slice(0, 10);
-      progress.normalNextV6570[id] = Number(progress.normalNextV6570[id] || 0) + 1;
+      progress().normalNextV6570[id] = Number(progress().normalNextV6570[id] || 0) + 1;
     }
     const ped=window.__DURU_PEDAGOGY_V6668__; if(ped)rows=ped.select(c,index,kind,rows,prepare(topicData.topicQuestions||[],index));
     if (rows.length < 5) return alert('Bu test için en az 5 doğrulanmış soru bulunamadı.');
@@ -294,21 +296,21 @@
     state.completedSchoolTestsV6519 = oldSchool;
     const date = new Date().toISOString(), id = meta.topicId;
     if (meta.kind === 'normal') {
-      progress.completed[id] = progress.completed[id] || date;
-      progress.history[id] = progress.history[id] || [];
-      progress.history[id].push({ date, score: Math.round((s.initial || 0) / Math.max(1, s.qs.length) * 100) });
+      progress().completed[id] = progress().completed[id] || date;
+      progress().history[id] = progress().history[id] || [];
+      progress().history[id].push({ date, score: Math.round((s.initial || 0) / Math.max(1, s.qs.length) * 100) });
     }
     if (meta.kind === 'school') {
       if(meta.deepGroupingV6653&&Number.isInteger(meta.deepStartV6653)){
-        progress.deepSchoolDoneV6653=progress.deepSchoolDoneV6653||{};
-        progress.deepSchoolDoneV6653[id]=progress.deepSchoolDoneV6653[id]||{};
-        progress.deepSchoolDoneV6653[id][meta.deepStartV6653]=date;
-        progress.deepSchoolNextV6653=progress.deepSchoolNextV6653||{};
-        progress.deepSchoolNextV6653[id]=(Number(meta.schoolIndex)+1)%Number(meta.schoolCount||1);
+        progress().deepSchoolDoneV6653=progress().deepSchoolDoneV6653||{};
+        progress().deepSchoolDoneV6653[id]=progress().deepSchoolDoneV6653[id]||{};
+        progress().deepSchoolDoneV6653[id][meta.deepStartV6653]=date;
+        progress().deepSchoolNextV6653=progress().deepSchoolNextV6653||{};
+        progress().deepSchoolNextV6653[id]=(Number(meta.schoolIndex)+1)%Number(meta.schoolCount||1);
       }else{
-        progress.schoolDone[id] = progress.schoolDone[id] || {};
-        progress.schoolDone[id][meta.schoolIndex] = date;
-        progress.schoolNext[id] = (Number(meta.schoolIndex) + 1) % Number(meta.schoolCount || 1);
+        progress().schoolDone[id] = progress().schoolDone[id] || {};
+        progress().schoolDone[id][meta.schoolIndex] = date;
+        progress().schoolNext[id] = (Number(meta.schoolIndex) + 1) % Number(meta.schoolCount || 1);
       }
     }
     persist(); return result;

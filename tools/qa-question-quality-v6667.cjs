@@ -319,6 +319,18 @@ const assert=require('node:assert/strict');
     const allCleared=Object.keys(a.performanceV6657).length===0&&Object.keys(a.learningArchiveV6663).length===0&&Object.keys(a.turkishV6520.completed).length===0&&Object.keys(a.turkishV6520.schoolDone).length===0&&Object.keys(a.languageBankV6550.attempts).length===0&&Object.keys(a.languageBankV6550.speaking).length===0&&Object.keys(a.religionBankV6560.attempts).length===0&&Object.keys(a.coreBankAttemptsV6570).length===0&&!a.dailyStudyV6519.active&&!Object.keys(a.dailyStudyV6519.segments).length&&bagEmpty(reward)&&a.blindMansBuffRewardsV6530.rights===0&&!Object.keys(a.blindMansBuffRewardsV6530.completions).length&&!Object.keys(a.blindMansBuffRewardsV6530.testLimits).length&&a.unlockAllV651===false;
     const walletPreserved=reward.balance===100.25&&reward.sushiAdventureV6649.saved===42.5&&reward.sushiAdventureV6649.rate===25&&reward.recoveryV6630.targetBalance===100.25&&reward.recoveryV6630.added===0;
     const rewardHistoryPreserved=JSON.stringify(reward.transactions)===JSON.stringify(input.appState.blindMansBuffRewardsV6530.rewardStoreV6600.transactions)&&reward.sushiQueue.length===1&&reward.sushiQueue[0].id==='qa-used'&&reward.sushiAdventureV6649.claims.a.points===5&&reward.sushiAdventureV6649.firstUsed['evde-sushi']===true&&reward.sushiAdventureV6649.firstUsed['restoranda-sushi']===true;
+    // Regression: real runtime references, all lesson completion flags and gates
+    // must respond immediately when a synced reset replaces state.
+    const tr=window.__DURU_TURKISH_V6520_TEST__;
+    const live=JSON.parse(JSON.stringify(state));
+    state.done=Object.fromEntries(Object.entries(topics).flatMap(([c,list])=>list.map((_,i)=>[c+'|'+i,stamp])));
+    state.turkishV6520.completed=Object.fromEntries(tr.curriculum.map(x=>[x.id,stamp]));
+    state.unlockAllV651=true;
+    const wasDone=tr.isDone(0)&&done('Sosyal Bilgiler',0);
+    const runtimeReset=api.resetLearningSnapshot({schemaVersion:1,appState:state,aux:{}});
+    api.applySnapshotLocally(runtimeReset,false);
+    const runtimeLocked=wasDone&&!state.unlockAllV651&&Object.entries(topics).every(([c,list])=>list.every((_,i)=>!done(c,i)&&window.topicAccessibleV651(c,i)===(c==='Türkçe'?tr.groupPosition(i).position===0:c==='Peygamberimizin Hayatı'?false:i===0)));
+    state=live;
     // Exercise actual reward store initialization after the reset, including recovery guard.
     state=JSON.parse(JSON.stringify(a));const reopened=window.__DURU_REWARD_STORE_V6600_TEST__.ensureStore(false).store;
     const reopenPreserved=reopened.balance===100.25&&reopened.sushiAdventureV6649.saved===42.5&&bagEmpty(reopened);
@@ -327,7 +339,7 @@ const assert=require('node:assert/strict');
     const legacyInput={appState:{blindMansBuffRewardsV6530:{daily:{credit:145},rights:3}}};
     const legacy=api.resetLearningSnapshot(legacyInput).appState.blindMansBuffRewardsV6530.rewardStoreV6600;
     const legacyPreserved=legacy.balance===45&&bagEmpty(legacy)&&legacy.migratedLegacyRights===true;
-    return {scenario,allCleared,walletPreserved,rewardHistoryPreserved,reopenPreserved,repeatSafe,legacyPreserved,balance:reward.balance,saved:reward.sushiAdventureV6649.saved,bagEmpty:bagEmpty(reward),staleBlocked:filtered.length===0&&safe(replayed)&&safe(merged)&&safe(reverse),nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
+    return {scenario,runtimeLocked,allCleared,walletPreserved,rewardHistoryPreserved,reopenPreserved,repeatSafe,legacyPreserved,balance:reward.balance,saved:reward.sushiAdventureV6649.saved,bagEmpty:bagEmpty(reward),staleBlocked:filtered.length===0&&safe(replayed)&&safe(merged)&&safe(reverse),nonMutating:JSON.stringify(input)===before,pointsPreserved:a.points===321,badgesPreserved:a.badges[0]==='first'&&a.badgeDesigns.first.title==='QA',collectionPreserved:a.collection.x===1,materialsPreserved:a.materials.x==='source',basicReset:Object.keys(a.done).length===0&&Object.keys(a.scores).length===0&&a.wrongQuestionLogV651.length===0&&!out.aux.activeTest&&out.aux.testRecovery.length===0,oldProgress,pathCoverage};
    }
    if(scenario==='uploaded-generated'){
     const uploaded={c:'Sosyal Bilgiler',t:0,id:'qa-upload-q0',prompt:'QA: Kaynakta açıklanan kavram hangisidir?',answer:'QA doğru',options:['QA doğru','QA yanlış 1','QA yanlış 2','QA yanlış 3'],source:'uploaded',rule:'explicit-definition',sourceRef:{file:'qa.pdf',page:1,verification:'rule-checked',sourceApproved:true}};
@@ -463,7 +475,7 @@ const assert=require('node:assert/strict');
  assert.deepEqual(reward.afterReload,{balance:reward.balance,inventory:reward.inventory,queue:reward.queue,txn:reward.txn},'reward persistence');
  assert.ok(reset.nonMutating&&reset.pointsPreserved&&reset.badgesPreserved&&reset.collectionPreserved&&reset.materialsPreserved&&reset.basicReset,'basic reset snapshot regression');
  assert.equal(reset.oldProgress.length,0,'reset leaves newer learning/reward fields behind');
- assert.ok(reset.allCleared&&reset.staleBlocked&&reset.walletPreserved&&reset.rewardHistoryPreserved&&reset.reopenPreserved&&reset.repeatSafe&&reset.legacyPreserved&&reset.bagEmpty,'reset scope, reward balance or stale cross-device replay regression');
+ assert.ok(reset.runtimeLocked&&reset.allCleared&&reset.staleBlocked&&reset.walletPreserved&&reset.rewardHistoryPreserved&&reset.reopenPreserved&&reset.repeatSafe&&reset.legacyPreserved&&reset.bagEmpty,'reset scope, reward balance or stale cross-device replay regression');
  const backup=followup.find(x=>x.scenario==='backup-integrity');
  console.log('QA_BACKUP_INTEGRITY '+JSON.stringify(backup));
  assert.ok(backup.valid&&backup.exact&&backup.badHash&&backup.badSize&&backup.badDuplicate&&backup.badState&&backup.sourceKept,'backup byte integrity and validation');

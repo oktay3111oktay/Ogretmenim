@@ -1,8 +1,13 @@
-# Öğretmenim V6.67.1
+# Öğretmenim V6.67.2
 
 Mobil ve tablet web uygulaması: https://oktay3111oktay.github.io/Ogretmenim/
 
 Bu depo yalnızca mobil web yayını içindir. Öğrenci verileri bu depoda tutulmaz; yetkilendirilmiş Supabase hesabında saklanır.
+
+## V6.67.2 — 26 Aralık 2026
+
+- Türkçe ilerleme ekranı artık buluttan değiştirilen güncel öğrenci kaydını kullanır. Yeni sıfırlama kimliği geldiğinde eski açık test/konu oturumu atılır, ana ekran yenilenir ve eski cihaz kuyruklarının sıfırlanan ilerlemeyi geri yazması önlenir.
+- Tüm dersler için kontrollü sıfırlama sırasında eşitleme işlemleri sıraya alınır ve bulut kaydı tekrar okunarak sıfırlama doğrulanır. Puan bakiyeleri, rozetler, koleksiyon, materyaller ve dünya korunur. Gerçek hesap sıfırlaması yalnızca kullanıcı onayıyla bağlı cihazda yapılır; sürüm güncellemesi tek başına veri silmez.
 
 ## V6.67.1 — 20 Aralık 2026
 
