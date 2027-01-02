@@ -55,7 +55,8 @@ assert.equal(await page.evaluate(()=>window.__DURU_DAILY_V6519_TEST__.dailyWrong
 await page.locator('#pf-open').click();
 assert.equal(await page.locator('.pf-panel h1').innerText(),'📊 Analiz Merkezi');
 const tiles=page.locator('.analysis-tile-v6663');
-assert.equal(await tiles.count(),6);
+assert.equal(await tiles.count(),7);
+assert.equal(await page.locator('#source-coverage-v6673').innerText(),'📚 Kaynak Kapsamı');
 const sizes=await tiles.evaluateAll(nodes=>nodes.map(n=>[n.offsetWidth,n.offsetHeight]));
 assert.ok(sizes.every(s=>s[0]===sizes[0][0]&&s[1]===sizes[0][1]));
 await page.getByRole('tab',{name:/Ders İlerlemesi/}).click();
