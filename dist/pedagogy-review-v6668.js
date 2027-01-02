@@ -125,6 +125,18 @@ const tr=root.__DURU_TURKISH_V6520_TEST__;
 for(const [t,topic] of (tr?.curriculum||[]).entries()){
  const generated=(topic.topicQuestions||[]).map(q=>sourceLocked(q)||quality.protectedQuestion(q)?q:{...q,c:'Türkçe',t,_qaGeneratedV6667:true});
  topic.topicQuestions=enrich('Türkçe',t,generated);
+ topic.schoolQuestions=(topic.schoolQuestions||[]).map(q=>classify({...q,c:'Türkçe',t}));
+}
+// All school-bank entry points use the same rubric, while keeping source answer/order intact.
+for(const api of [root.__DURU_V649_TEST__,root.__DURU_DIN_511_TEST__,root.__DURU_RELIGION_SCHOOL_V6560__]){
+ if(!api||typeof api.school!=='function')continue;
+ const prior=api.school;
+ api.school=function(c,t){return (prior.apply(this,arguments)||[]).map(q=>classify({...q,c:q.c||c,t:Number.isInteger(q.t)?q.t:Number(t)}));};
+}
+const poolApi=root.__DURU_V651_TEST__;
+if(poolApi&&typeof poolApi.candidatePool==='function'){
+ const priorPool=poolApi.candidatePool;
+ poolApi.candidatePool=function(c,t){return (priorPool.apply(this,arguments)||[]).map(q=>classify({...q,c:q.c||c,t:Number.isInteger(q.t)?q.t:Number(t)}));};
 }
 const priorMake=makeQuestion;
 root.makeQuestion=makeQuestion=function(){return classify(priorMake.apply(this,arguments));};
