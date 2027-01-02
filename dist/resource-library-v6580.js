@@ -494,7 +494,7 @@ window.makeQuestion=makeQuestion=function(c,t,n){
 };
 const priorSession=startSession;
 window.startSession=startSession=function(qs,kind,keys){
- if(!Array.isArray(qs)||!['normal','extra','general'].includes(kind)||savedTestV617()||state.pendingSession)return priorSession.apply(this,arguments);
+ if(window.__DURU_STAGED_V6673__||!Array.isArray(qs)||!['normal','extra','general'].includes(kind)||savedTestV617()||state.pendingSession)return priorSession.apply(this,arguments);
  const list=qs.slice();
  // Keep test lengths and existing progression; insert one approved source question per eligible topic.
  for(const k of keys||[]){

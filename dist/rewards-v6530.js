@@ -67,6 +67,9 @@
     const fallback = `${first.sourceCourseId || first.c || course || 'Test'}|${Number(first.sourceTopicId ?? first.t ?? topic ?? 0)}`;
     const source = keys.length ? keys.join(',') : fallback;
     if (kind === 'school') return `school|${source}|${integer(s._schoolTestIndexV6519)}`;
+    // V6.67.3: stages 2/3 are independent mandatory tests, not replays of Test 1.
+    const stage=integer(first._topicStageV6673);
+    if (kind === 'normal' && (stage===2 || stage===3)) return `${kind}|${source}|test${stage}`;
     if (kind === 'normal' || kind === 'extra') return `${kind}|${source}`;
     const fingerprint = hash((s.qs || []).map(questionId).sort().join('||') || source);
     if (s._wrongOnlyV651) return `wrong-gtt|${String(s._wrongScopeV651 || 'GTT Genel')}|${fingerprint}`;
@@ -81,6 +84,9 @@
     const fallback = `${first.sourceCourseId || first.c || course || 'Test'}|${Number(first.sourceTopicId ?? first.t ?? topic ?? 0)}`;
     const source = keys.length ? keys.join(',') : fallback;
     if (kind === 'school') return `school|${source}|${integer(s._schoolTestIndexV6519)}`;
+    // V6.67.3: stages 2/3 are independent mandatory tests, not replays of Test 1.
+    const stage=integer(first._topicStageV6673);
+    if (kind === 'normal' && (stage===2 || stage===3)) return `${kind}|${source}|test${stage}`;
     if (kind === 'normal' || kind === 'extra') return `${kind}|${source}`;
     if (s._wrongOnlyV651) return `wrong-gtt|${String(s._wrongScopeV651 || first.sourceCourseId || first.c || course || 'GTT Genel')}`;
     return `${kind}|${source}`;

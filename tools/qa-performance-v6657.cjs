@@ -39,7 +39,7 @@ assert.equal(await page.locator('#analysis-parent-v6663').count(),0);
 assert.equal(await page.locator('.teacher-parent-card button').filter({hasText:'Analiz Merkezi'}).count(),0);
 await page.evaluate(()=>home());
 assert.equal(await page.locator('#pf-open').count(),1);
-assert.equal(await page.locator('#home-release-v6664').innerText(),'V6.67.5');
+assert.equal(await page.locator('#home-release-v6664').innerText(),'V6.67.6');
 assert.ok(await page.locator('.home-visible-release-v6666').isVisible());
 assert.equal(await page.locator('button[onclick="parentView()"]').filter({hasText:'👪'}).count(),1);
 await page.evaluate(()=>{const d=window.__DURU_DAILY_V6519_TEST__;d.ensureToday(true).active=true;for(const c of ['Türkçe','Matematik']){const q={id:'daily-'+c,c,t:0,prompt:'Günlük örnek '+c,options:['A','B','C','D'],answer:'A'};d.recordAnswer(q,'A','test');d.recordAnswer(q,'B','test')}d.ensureToday(true).active=false;persist();home()});
