@@ -1,4 +1,4 @@
-/* V6.67.6: staged topic practice, adaptive targets and source/learning coverage. */
+/* V6.67.7: staged topic practice, adaptive targets and source/learning coverage. */
 (function(root){
 'use strict';
 const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -223,6 +223,8 @@ root.startSession=startSession=function(qs,kind,keys){
  return priorSession.call(this,qs,kind,keys)
 };
 const style=document.createElement('style');style.textContent=`
+/* The lesson list starts with the topic/group, not a source-bank introduction. Keep lesson content, pending-test notices, and navigation untouched. */
+#app .course-screen > .course-summary,#app .teacher-lang-wrap > .language-overview-v6550,#app .rel-block > .religion-overview-v6560,#app .rel-block > .rel-note,#app .fen-section:has(> .fen-item) > .fen-note{display:none!important}
 .stage-v6673,.stage-track-v6673,.stage-status-v6673,.stage-extra-v6673,.stage-learn-v6673{grid-column:1/-1;flex-basis:100%;width:100%}.stage-old-button-v6673{display:none!important}.stage-v6673{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:6px 0}.stage-v6673 button{min-width:0;padding:9px 3px;display:grid;justify-items:center;gap:3px;font-size:14px;min-height:56px}.stage-v6673 button small{font-size:11px;font-weight:600;white-space:nowrap}.stage-v6673 button.stage-ok{background:#d7f4e3;color:#17613e}.dark .stage-v6673 button.stage-ok{background:#356b53;color:white}.stage-track-v6673{height:5px;background:#9aa8c244;border-radius:5px;overflow:hidden;margin:5px 0}.stage-track-v6673 i{display:block;background:#39b67a;height:100%}.stage-extra-v6673{width:100%;margin:4px 0}.stage-status-v6673{display:flex;justify-content:space-between;gap:4px;font-size:12px;align-items:center;margin:7px 0}.stage-status-v6673 span:last-child{white-space:nowrap}.stage-summary-v6673{font-size:13px;margin:4px 0}.stage-v6673 button.stage-current{background:#8065ef;color:white}
 `;document.head.append(style);
 function decorate(c){
@@ -267,8 +269,8 @@ function renderCoverage(){
 }
 const obs=new MutationObserver(()=>{if(view==='performance')renderCoverage()});obs.observe(app,{childList:true,subtree:true});
 root.__DURU_STAGED_V6673__={...core,result,count,stageOpen,plan,start,stageOf,sourceRows,injectGeneral,decorate,extraAllowance,actual};
-if(typeof document.title==='string')document.title=document.title.replace(/V\d+\.\d+\.\d+/i,'V6.67.6');
-const headerRelease=document.getElementById?.('home-release-v6664');if(headerRelease)headerRelease.textContent='V6.67.6';
-const homeRelease=document.querySelector('.home-visible-release-v6666');if(homeRelease)homeRelease.textContent='Öğretmenim · V6.67.6';
+if(typeof document.title==='string')document.title=document.title.replace(/V\d+\.\d+\.\d+/i,'V6.67.7');
+const headerRelease=document.getElementById?.('home-release-v6664');if(headerRelease)headerRelease.textContent='V6.67.7';
+const homeRelease=document.querySelector('.home-visible-release-v6666');if(homeRelease)homeRelease.textContent='Öğretmenim · V6.67.7';
 if(view==='course')decorate(course);
 })(typeof window==='object'?window:globalThis);
