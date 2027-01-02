@@ -153,7 +153,7 @@ root.startSession=startSession=function(qs,kind,keys){
  return priorSession.call(this,qs,kind,keys)
 };
 const style=document.createElement('style');style.textContent=`
-.stage-v6673{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:6px 0}.stage-v6673 button{min-width:0;padding:9px 3px;display:grid;justify-items:center;gap:3px;font-size:14px;min-height:56px}.stage-v6673 button small{font-size:11px;font-weight:600;white-space:nowrap}.stage-v6673 button.stage-ok{background:#d7f4e3;color:#17613e}.dark .stage-v6673 button.stage-ok{background:#356b53;color:white}.stage-track-v6673{height:5px;background:#9aa8c244;border-radius:5px;overflow:hidden;margin:5px 0}.stage-track-v6673 i{display:block;background:#39b67a;height:100%}.stage-extra-v6673{width:100%;margin:4px 0}.stage-status-v6673{display:flex;justify-content:space-between;gap:4px;font-size:12px;align-items:center;margin:7px 0}.stage-status-v6673 span:last-child{white-space:nowrap}.stage-summary-v6673{font-size:13px;margin:4px 0}.stage-v6673 button.stage-current{background:#8065ef;color:white}
+.stage-v6673,.stage-track-v6673,.stage-status-v6673,.stage-extra-v6673,.stage-learn-v6673{grid-column:1/-1;flex-basis:100%;width:100%}.stage-old-button-v6673{display:none!important}.stage-v6673{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:6px 0}.stage-v6673 button{min-width:0;padding:9px 3px;display:grid;justify-items:center;gap:3px;font-size:14px;min-height:56px}.stage-v6673 button small{font-size:11px;font-weight:600;white-space:nowrap}.stage-v6673 button.stage-ok{background:#d7f4e3;color:#17613e}.dark .stage-v6673 button.stage-ok{background:#356b53;color:white}.stage-track-v6673{height:5px;background:#9aa8c244;border-radius:5px;overflow:hidden;margin:5px 0}.stage-track-v6673 i{display:block;background:#39b67a;height:100%}.stage-extra-v6673{width:100%;margin:4px 0}.stage-status-v6673{display:flex;justify-content:space-between;gap:4px;font-size:12px;align-items:center;margin:7px 0}.stage-status-v6673 span:last-child{white-space:nowrap}.stage-summary-v6673{font-size:13px;margin:4px 0}.stage-v6673 button.stage-current{background:#8065ef;color:white}
 `;document.head.append(style);
 function decorate(c){
  if(view!=='course'||course!==c)return;
@@ -162,9 +162,9 @@ function decorate(c){
   const learn=[...card.querySelectorAll('button')].find(b=>/Konuyu öğren|Tekrar çalış/i.test(b.textContent));if(!learn)continue;
   const match=String(learn.getAttribute('onclick')||'').match(/lesson\s*\(\s*(\d+)/);let t=match?Number(match[1]):Number(learn.dataset.topicIndex);
   if(!Number.isInteger(t))continue;
-  const host=learn.parentElement;if(!host)continue;
+  const host=learn.parentElement;if(!host)continue;learn.classList.add('stage-learn-v6673');
   card.querySelectorAll('.stage-v6673,.stage-track-v6673,.stage-status-v6673,.stage-extra-v6673').forEach(el=>el.remove());
-  for(const b of [...card.querySelectorAll('button')])if(/Konu testi|Ekstra test/i.test(b.textContent)&&b!==learn&&!b.classList.contains('duru-school-test'))b.hidden=true;
+  for(const b of [...card.querySelectorAll('button')])if(/Konu testi|Ekstra test/i.test(b.textContent)&&b!==learn&&!b.classList.contains('duru-school-test')){b.hidden=true;b.classList.add('stage-old-button-v6673')};
   const total=count(c,t),locked=!accessible(c,t);
   const status=document.createElement('div');status.className='stage-status-v6673';status.innerHTML='<span>'+ (locked?'🔒 Kilitli':done(c,t)&&schoolDone(c,t)?'✅ Konu tamamlandı':total===3?'🏫 Okul testi bekliyor':total?'📚 Konu çalışılıyor':'📖 Öğrenmeye hazır')+'</span><span>'+total+'/3 test</span>';
   const track=document.createElement('div');track.className='stage-track-v6673';track.setAttribute('role','progressbar');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','3');track.setAttribute('aria-valuenow',String(total));track.innerHTML='<i style="width:'+total/3*100+'%"></i>';
