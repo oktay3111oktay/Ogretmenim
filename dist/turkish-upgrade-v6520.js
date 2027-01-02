@@ -295,7 +295,7 @@
     if (oldHistory.length) state.history[legacyKey] = oldHistory; else delete state.history[legacyKey];
     state.completedSchoolTestsV6519 = oldSchool;
     const date = new Date().toISOString(), id = meta.topicId;
-    if (meta.kind === 'normal') {
+    if (meta.kind === 'normal' && (!s.qs?.[0]?._topicStageV6673 || s.qs[0]._topicStageV6673===3)) {
       progress().completed[id] = progress().completed[id] || date;
       progress().history[id] = progress().history[id] || [];
       progress().history[id].push({ date, score: Math.round((s.initial || 0) / Math.max(1, s.qs.length) * 100) });
