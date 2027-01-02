@@ -41,40 +41,19 @@ function reviewedTurkish(q){
  return letter==='K'?'kolay':letter==='O'?'orta':null;
 }
 function classify(q){
- if(!eligible(q))return q;
- if(q.origin==='pedagogy-authored')return q;
- const trReviewed=reviewedTurkish(q);
- if(trReviewed)return {...q,difficulty:trReviewed,difficultyStatus:'author-reviewed-provisional',difficultyBasis:trReviewed==='kolay'?'Doğrudan bilgi veya tek kavram tanıma':'Dil kuralını uygulama veya metin bağlamını yorumlama'};
- if(q.difficultyStatus==='rule-reviewed-provisional'||q.difficultyStatus==='individual-review-required')return q;
- const p=norm(q.prompt),s=q.skillType||q.skill||'';
- let level=null,basis='';
- const set=(l,b)=>{level=l;basis=b};
- if(['Almanca','İngilizce'].includes(q.c)){
-  if(['vocabulary','listening'].includes(s))set('kolay','Tek sözcük veya ifade tanıma');
-  else if(['functional-language','sentence-building','reading','contextual-use','grammar-correction','listening-dialogue'].includes(s))set('orta','Dil bilgisini veya bağlamı uygulama; çok aşamalı analiz kanıtlanmadı');
- }else if(['Din Kültürü','Peygamberimizin Hayatı'].includes(q.c)){
-  if(['knowledge','evidence-match'].includes(s))set('kolay','Tek bilgi veya bilgi-cevap eşleştirmesi');
-  else if(s==='misconception-correction'&&/doğru cevabı hangisidir/.test(p))set('kolay','Aynı bilginin tekrar sorulması');
-  else if(['daily-life-application','reasoning','misconception-correction','multi-statement','source-reading','outcome-inference'].includes(s))set('orta','Uygulama veya sınırlı çıkarım; üst düzey analiz ayrıca incelenmeli');
- }else if(['Fen Bilimleri','Sosyal Bilgiler'].includes(q.c)){
-  if(/açıklaması hangi kavram veya örnekle eşleşir|hangi kavrama aittir|hangi kavramın tanımıdır|ne anlama gelir|tanımı hangisidir/.test(p)||s==='source-reading'&&!String(q.prompt).includes('\n'))set('kolay','Doğrudan tanım ve kavram eşleştirmesi');
-  else if(s==='multi-statement')set('orta','İki kısa bilgiyi ayrı ayrı denetleme');
-  else if(s==='knowledge'&&/nedir\?|hangisidir\?|ne denir\?|neye denir\?/.test(p))set('kolay','Doğrudan bilgi tanıma');
- }else if(q.c==='Türkçe'&&s==='answer-question-match')set('orta','Cevap ile soru bağlamını eşleştirme');
- const legacy=q.difficulty||null;
- return {...q,legacyDifficulty:legacy,difficulty:level||'etiketsiz',difficultyStatus:level?'rule-reviewed-provisional':'individual-review-required',difficultyBasis:basis||'Kural temelli sınıflandırma yeterli değil; bireysel inceleme gerekli'};
+ return root.__DURU_DIFFICULTY_V6674__.classify(q,reviewedTurkish(q));
 }
 function enrich(c,t,rows){
  const list=(rows||[]).map(classify);
  const seen=new Set(list.map(key));
  for(const q of authored.filter(q=>q.c===c&&q.t===Number(t))){
-  if(!seen.has(key(q))){seen.add(key(q));list.push({...q,options:q.options.slice()})}
+  if(!seen.has(key(q))){seen.add(key(q));list.push(classify({...q,options:q.options.slice()}))}
  }
  return list;
 }
 function select(c,t,kind,rows,pool,used=[]){
  if(!['normal','extra'].includes(kind))return rows;
- let result=rows.map(classify);
+ let result=rows.map(q=>locked(q)?q:classify(q));
  const preferred=kind==='extra'?{kolay:2,orta:4,zor:4}:{kolay:3,orta:4,zor:3};
  const count=()=>result.reduce((o,q)=>{if(q.difficulty in o)o[q.difficulty]++;return o;},{kolay:0,orta:0,zor:0});
  // Extra practice may draw unseen generated questions from the same topic's normal bank.
@@ -147,5 +126,7 @@ for(const [t,topic] of (tr?.curriculum||[]).entries()){
  const generated=(topic.topicQuestions||[]).map(q=>sourceLocked(q)||quality.protectedQuestion(q)?q:{...q,c:'Türkçe',t,_qaGeneratedV6667:true});
  topic.topicQuestions=enrich('Türkçe',t,generated);
 }
-root.__DURU_PEDAGOGY_V6668__={classify,enrich,select,eligible,authored,version:'V6.66.8'};
+const priorMake=makeQuestion;
+root.makeQuestion=makeQuestion=function(){return classify(priorMake.apply(this,arguments));};
+root.__DURU_PEDAGOGY_V6668__={classify,enrich,select,eligible,authored,version:'V6.67.4'};
 })(window);
