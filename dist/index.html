@@ -502,7 +502,7 @@ function showExplanation(){
 }
 function persistPendingRepair(){if(session?.kind==='normal'){state.pendingSession={session,course,topic};persist()}}
 function repairChoose(i){let s=session,q=s.pending[0],chosen=q.options[i];if(chosen===q.answer&&!q.saw){s.pending.shift();s.repair++;state.points+=s.kind==='extra'?1:1;persist();if(s.kind==='normal'){state.pendingSession={session:s,course,topic};persist()}if(s.pending.length)repairQuestion();else finishSession()}else if(chosen===q.answer&&q.saw){let next=makeQuestion(q.c,q.t,Math.floor(Math.random()*100000));s.pending[0]={...next,chosen:'Öğrenme amaçlı yeni soru'};repairQuestion()}else{let next=makeQuestion(q.c,q.t,Math.floor(Math.random()*100000));s.pending[0]={...next,chosen};repairQuestion()}}
-function finishSession(){let s=session;if(s.pending.length){repairQuestion();return}if(s.kind==='normal')delete state.pendingSession;if(s.kind==='general'){s.keys.forEach(k=>state.generalPassed[k]=new Date().toISOString())}let date=new Date().toISOString();if(s.kind==='normal'){let k=s.keys[0];state.done[k]=date;state.history[k]=state.history[k]||[];state.history[k].push({date,score:Math.round(s.initial/s.qs.length*100)});}s.qs.forEach((q,i)=>{if(s.answers[i]!==q.answer){let k=key(q.c,q.t);state.mistakes[k]=state.mistakes[k]||[];state.mistakes[k].push({c:q.c,t:q.t,prompt:q.prompt});state.mistakes[k]=state.mistakes[k].slice(-40)}});const badgeBeforeFinish=new Set(state.badges);if(s.repair)badge('repair','Hata avcısı');checkBadges();const newBadgeEarned=state.badges.find(id=>!badgeBeforeFinish.has(id));let idx=Math.floor(Math.random()*prizes.length),p=prizes[idx],name=p[1];state.collection[name]=true;state.homeReaction=state.collection[name]&&Object.keys(state.collection).length%5===0?'surprise':'completed';persist();app.innerHTML=`<div class="completion-screen">${compactResultTop()}<div class="card completion-card" style="text-align:center">${avatarMarkup(11)}<h1>🎉 %100 Tamamlandı!</h1><p>İlk deneme: %${Math.round(s.initial/s.qs.length*100)} • Düzeltme: ${s.repair} soru</p><div class="prize">${p[0]}</div><h2>🎁 ${esc(name)}</h2><p>Yeni sürprizin albümüne eklendi!</p>${newBadgeEarned?`<div class="success" style="margin:12px 0"><strong>🏅 Yeni bir rozet kazandın!</strong><p>Hemen kendi rozetini tasarlayabilirsin. Başka bir başarı beklemene gerek yok.</p><button class="primary" onclick="badgeStudio('${newBadgeEarned}')">🎨 Rozetimi şimdi tasarla</button></div>`:''}<button class="primary" onclick="${s.kind==='general'?'openCourse(course)':s.kind==='repeat'?'repeats()':'openCourse(course)'}">Devam et</button></div></div>`}
+function finishSession(){let s=session;if(s.pending.length){repairQuestion();return}if(s.kind==='normal')delete state.pendingSession;if(s.kind==='general'){s.keys.forEach(k=>state.generalPassed[k]=new Date().toISOString())}let date=new Date().toISOString();if(s.kind==='normal'&&(!s.qs?.[0]?._topicStageV6673||s.qs[0]._topicStageV6673===3)){let k=s.keys[0];state.done[k]=date;state.history[k]=state.history[k]||[];state.history[k].push({date,score:Math.round(s.initial/s.qs.length*100)});}s.qs.forEach((q,i)=>{if(s.answers[i]!==q.answer){let k=key(q.c,q.t);state.mistakes[k]=state.mistakes[k]||[];state.mistakes[k].push({c:q.c,t:q.t,prompt:q.prompt});state.mistakes[k]=state.mistakes[k].slice(-40)}});const badgeBeforeFinish=new Set(state.badges);if(s.repair)badge('repair','Hata avcısı');checkBadges();const newBadgeEarned=state.badges.find(id=>!badgeBeforeFinish.has(id));let idx=Math.floor(Math.random()*prizes.length),p=prizes[idx],name=p[1];state.collection[name]=true;state.homeReaction=state.collection[name]&&Object.keys(state.collection).length%5===0?'surprise':'completed';persist();app.innerHTML=`<div class="completion-screen">${compactResultTop()}<div class="card completion-card" style="text-align:center">${avatarMarkup(11)}<h1>🎉 %100 Tamamlandı!</h1><p>İlk deneme: %${Math.round(s.initial/s.qs.length*100)} • Düzeltme: ${s.repair} soru</p><div class="prize">${p[0]}</div><h2>🎁 ${esc(name)}</h2><p>Yeni sürprizin albümüne eklendi!</p>${newBadgeEarned?`<div class="success" style="margin:12px 0"><strong>🏅 Yeni bir rozet kazandın!</strong><p>Hemen kendi rozetini tasarlayabilirsin. Başka bir başarı beklemene gerek yok.</p><button class="primary" onclick="badgeStudio('${newBadgeEarned}')">🎨 Rozetimi şimdi tasarla</button></div>`:''}<button class="primary" onclick="${s.kind==='general'?'openCourse(course)':s.kind==='repeat'?'repeats()':'openCourse(course)'}">Devam et</button></div></div>`}
 function collection(){app.innerHTML=`${nav()}<h1>🎁 Sürpriz Albümü</h1><p>${Object.keys(state.collection).length}/100 keşif • Yaygın, nadir ve efsanevi sürprizler</p><div class="grid">${prizes.map((p,i)=>`<div class="prizecard"><div class="big">${state.collection[p[1]]?p[0]:'❔'}</div><b>${state.collection[p[1]]?esc(p[1]):'Gizemli sürpriz'}</b><div class="tag">${i%10===0?'Efsanevi':i%4===0?'Nadir':'Yaygın'}</div></div>`).join('')}</div>`}
 /* V6.27 — Each earned achievement is an immediately redeemable design slot. */
 const BADGE_RULE_LABELS={first:'İlk tamamlanan konu',five:'5 konu tamamlandı',seven:'7 çalışma günü',repair:'Hata avcısı'};
@@ -5162,13 +5162,14 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
     'performanceV6657', 'learningArchiveV6663', 'performanceCoachHistoryV6657',
     'turkishV6520', 'languageBankV6550', 'religionBankV6560',
     'coreBankAttemptsV6570', 'dailyStudyV6519', 'dailyWrongCursorV6666',
-    'blindMansBuffRewardsV6530', 'unlockAllV651', 'learningProgressReset'
+    'stagedResultsV6673', 'stagedSeenV6673', 'sourceCoverageV6673', 'stagedExtraScoreV6673', 'blindMansBuffRewardsV6530', 'unlockAllV651', 'learningProgressReset'
   ]);
   const LEARNING_PROGRESS_AUX = new Set(['activeTest', 'testRecovery', 'lastScreen', 'route', 'gtt']);
 
   function clearLearningAppState(appState, marker) {
     const clean = clone(appState || {});
     clean.done = {};
+    clean.stagedResultsV6673={};clean.stagedSeenV6673={};clean.sourceCoverageV6673={};clean.stagedExtraScoreV6673={};
     clean.scores = {};
     clean.mistakes = {};
     clean.history = {};
@@ -5295,6 +5296,7 @@ const ENGLISH_MEB_PAGES={"L:27":"assets/fc4f0443e913b37e46fe7946.jpg","L:30":"as
         return clone(l);
       });
     }
+    for(const f of ['stagedResultsV6673','stagedSeenV6673','sourceCoverageV6673','stagedExtraScoreV6673']) merged[f]=mergeMaps(remote[f],local[f],(a,b)=>typeof a==='boolean'||typeof b==='boolean'?!!a||!!b:String(b?.completedAt||b?.at||'')>=String(a?.completedAt||a?.at||'')?clone(b):clone(a));
     merged.learningArchiveV6663=Object.assign({},remote.learningArchiveV6663||{},local.learningArchiveV6663||{});
     merged.performanceV6657=mergeMaps(remote.performanceV6657,local.performanceV6657,(a,b)=>String(b?.updatedAt||'')>=String(a?.updatedAt||'')?clone(b):clone(a));
     merged.scores = mergeMaps(remote.scores, local.scores, (r, l) => Math.max(Number(r) || 0, Number(l) || 0));
@@ -7060,3 +7062,5 @@ window.badgeMakeSVG=function drawBadge(d,editable=false){
 <script src="./question-quality-preview-v6667.js?v=20261220-6670"></script>
 <script src="./pedagogy-authored-v6668.js?v=20261210-6668"></script>
 <script src="./pedagogy-review-v6668.js?v=20261210-6668"></script>
+
+<script src="./staged-tests-v6673.js?v=20270102-6673"></script>
