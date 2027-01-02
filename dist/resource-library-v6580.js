@@ -373,7 +373,8 @@ function autoPrepare(x,pages){
  for(const q of qs){
   if(existing.has(norm(q.prompt))){duplicates++;continue}
   existing.add(norm(q.prompt));const options=q.options.slice(),shift=approved.length%4;options.push(...options.splice(0,shift));
-  approved.push({...q,options,id:x.id+'-q'+approved.length,source:'uploaded',sourceRef:{file:x.originalName||x.name,page:q.page,verification:'rule-checked',verifiedByUser:false}});
+  const draftQuestion={...q,c:x.c,t:x.i,options,id:x.id+'-q'+approved.length,source:'uploaded',sourceRef:{file:x.originalName||x.name,page:q.page,verification:'rule-checked',verifiedByUser:false}};
+  approved.push(window.__DURU_PEDAGOGY_V6668__?.classify(draftQuestion)||draftQuestion);
  }
  x.autoInfo={mapped,duplicates,newCount:approved.length,visualUnverified:x.visual>0};
  if(mapped&&x.fileHash&&x.total>0&&x.read===x.total&&!duplicateCheck(x)&&approved.length){
@@ -430,10 +431,12 @@ function publishSource(x){
  if(!prepared.ok)return alert(prepared.message);
  const existing=new Set(actualBank(courseName,t).map(q=>norm(q.prompt)));
  for(const item of state.materials[k]||[])if(item!==old)for(const q of item.approvedQuestionsV6640||[])existing.add(norm(q.prompt));
- const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t,sourceRef:{...q.sourceRef,sourceApproved:true}}));
+ const gradeSource=q=>window.__DURU_PEDAGOGY_V6668__?.classify(q)||q;
+ const fresh=approved.filter(q=>!existing.has(norm(q.prompt))).map(q=>({...q,c:courseName,t,sourceCourseId:courseName,sourceTopicId:t,sourceRef:{...q.sourceRef,sourceApproved:true}})).map(gradeSource);
  if(!fresh.length)return alert('Yeni ve farklı soru kalmadı. Kaynak incelemesinden yeniden analiz et.');
+ if(fresh.some(q=>q.difficultyRubric!=='V6.67.4'||!['kolay','orta','zor'].includes(q.difficulty)))return alert('Zorluk seviyesi belirlenemeyen soru var. Kaynağı yeniden inceleyerek onaylayın.');
  const {readyV6642,...meta}=x;
- const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:old?.text||'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:[...(old?.approvedQuestionsV6640||[]),...fresh].filter((q,i,a)=>a.findIndex(v=>norm(v.prompt)===norm(q.prompt))===i),reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
+ const item={...meta,name:prepared.name,originalName:prepared.originalName||x.name,family:prepared.family,lessonPart:part,text:old?.text||'',status:'Onaylandı ve konuya eklendi',approvedQuestionsV6640:[...(old?.approvedQuestionsV6640||[]),...fresh].map(gradeSource).filter((q,i,a)=>a.findIndex(v=>norm(v.prompt)===norm(q.prompt))===i),reviewV6640:{total:x.total,read:x.read,visual:x.visual,count:x.count,duplicates:duplicates+approved.length-fresh.length}};
  const previous=state.materials,prevPending=pending().slice();
  state.materials={...previous};if(old)state.materials[x.legacyKey]=(previous[x.legacyKey]||[]).filter(a=>a!==old);
  state.materials[k]=[...(state.materials[k]||[]),item];pending().splice(pending().indexOf(x),1);
@@ -475,7 +478,7 @@ async function review(x){
  }catch(e){alert(e.message)}
 }
 const baseQuestions=v622AllQuestions;
-function sourceBank(c,t){return (state.materials[key(c,t)]||[]).flatMap(x=>(x.approvedQuestionsV6640||[]).map(q=>({...q,c,t,sourceCourseId:c,sourceTopicId:t})));}
+function sourceBank(c,t){return (state.materials[key(c,t)]||[]).flatMap(x=>(x.approvedQuestionsV6640||[]).map(q=>({...q,c,t,sourceCourseId:c,sourceTopicId:t})).map(q=>window.__DURU_PEDAGOGY_V6668__?.classify(q)||q));}
 function actualBank(c,t){const lang=window.__DURU_LANGUAGE_V6550_TEST__,rel=window.__DURU_RELIGION_V6560__,core=window.__DURU_CORE_V6570__,tr=window.__DURU_TURKISH_V6520_TEST__;if(['Almanca','İngilizce'].includes(c)&&lang?.bank)return lang.bank(c,t);if(['Din Kültürü','Peygamberimizin Hayatı'].includes(c)&&rel?.bank)return rel.bank(c,t);if(['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c)&&core?.normalBank)return core.normalBank(c,t);if(c==='Türkçe'&&tr?.item)return tr.item(t)?.topicQuestions||[];return baseQuestions(c,t);}
 function questionPool(c,t){return [...actualBank(c,t),...sourceBank(c,t)];}
 v622AllQuestions=function(c,t){
