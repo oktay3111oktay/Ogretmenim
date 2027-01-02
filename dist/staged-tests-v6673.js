@@ -20,10 +20,13 @@ function select(rows,used,quota,priority=()=>0){
  const seen=new Set(),fresh=[];
  for(const q of rows){const f=fingerprint(q);if(!valid(q)||!f||seen.has(f)||used.has(f)||used.has(oldId(q))||used.has(q.id))continue;seen.add(f);fresh.push(q)}
  fresh.sort((a,b)=>priority(b)-priority(a));
- const selected=[],picked=new Set(),counts=[0,0,0];
- const take=q=>{selected.push(clone(q));picked.add(fingerprint(q));const i=levels.indexOf(q.difficulty);if(i>=0)counts[i]++};
- // New approved sources have priority, but only where the requested difficulty fits.
- for(const q of fresh){const i=levels.indexOf(q.difficulty);if(priority(q)>0&&i>=0&&counts[i]<quota[i]&&selected.length<10)take(q)}
+ const selected=[],picked=new Set(),counts=[0,0,0],sources=new Set();
+ const take=q=>{selected.push(clone(q));picked.add(fingerprint(q));if(q._source6673)sources.add(q._source6673);const i=levels.indexOf(q.difficulty);if(i>=0)counts[i]++};
+ // Give each uncovered source a slot before drawing additional questions from any one source.
+ for(const q of fresh){const i=levels.indexOf(q.difficulty);if(priority(q)>1&&q._source6673&&!sources.has(q._source6673)&&i>=0&&counts[i]<quota[i]&&selected.length<10)take(q)}
+ // Unknown or unavailable difficulty never silently excludes an uncovered source.
+ for(const q of fresh){if(priority(q)>1&&q._source6673&&!sources.has(q._source6673)&&selected.length<10)take(q)}
+ for(const q of fresh){const i=levels.indexOf(q.difficulty);if(priority(q)>0&&!picked.has(fingerprint(q))&&i>=0&&counts[i]<quota[i]&&selected.length<10)take(q)}
  for(let i=0;i<3;i++)for(const q of fresh){if(counts[i]>=quota[i]||selected.length>=10)break;if(q.difficulty===levels[i]&&!picked.has(fingerprint(q)))take(q)}
  // Prefer a genuine question over mislabelling difficulty. Deficits are returned for QA.
  for(const q of fresh){if(selected.length===10)break;if(!picked.has(fingerprint(q)))take(q)}
@@ -50,7 +53,7 @@ function score(c,t,n){return n===4?(extraStats()[k(c,t)]?.score??result(c,t,3)?.
 function sourceRows(c,t){
  return (state.materials?.[k(c,t)]||[]).flatMap((item,i)=>{
   const sid=String(item.fileHash||item.blobId||item.id||item.name||i);
-  return (item.approvedQuestionsV6640||[]).map(q=>({...q,c,t,_source6673:k(c,t)+'|'+sid,_sourceName6673:item.name||'Kaynak'}))
+  return (item.approvedQuestionsV6640||[]).map(q=>({...q,c,t,sourceCourseId:c,sourceTopicId:t,_source6673:k(c,t)+'|'+sid,_sourceName6673:item.name||'Kaynak'}))
  });
 }
 function modeFor(stage){return stage===4?'extra':'test'+stage}
@@ -92,7 +95,7 @@ function plan(c,t,stage){
 function remember(s,mode){
  for(const q of s.qs||[]){
   if(!topics[q.c]?.[q.t])continue;
-  const key=k(q.c,q.t);seen()[key+'|'+fingerprint(q)]=true;
+  const key=k(q.c,q.t);if(mode!=='gtt'&&mode!=='gds')seen()[key+'|'+fingerprint(q)]=true;
   if(q._source6673)coverage()[covKey(q,mode)]={source:q._source6673,course:q.c,topic:q.t,mode,at:new Date().toISOString()};
  }
 }
@@ -137,7 +140,11 @@ function injectGeneral(qs,keys,mode){
  const list=qs.map(clone),active=new Set(list.map(fingerprint));
  const queue=[];
  for(const key of keys||[]){const at=String(key).lastIndexOf('|'),c=key.slice(0,at),t=Number(key.slice(at+1));if(!done(c,t)||!schoolDone(c,t))continue;
-  for(const q of sourceRows(c,t))if(valid(q)&&needed(q,mode)&&!active.has(fingerprint(q)))queue.push(q)
+  for(const q of sourceRows(c,t))if(valid(q)&&needed(q,mode)){
+   const exact=list.findIndex(x=>x.c===q.c&&Number(x.t)===Number(q.t)&&fingerprint(x)===fingerprint(q)&&x.answer===q.answer&&!original(x));
+   if(exact>=0){list[exact]={...list[exact],_source6673:q._source6673,_sourceName6673:q._sourceName6673};continue}
+   if(!active.has(fingerprint(q)))queue.push(q);
+  }
  }
  const replaced=new Set(),usedSources=new Set();
  for(const q of queue){
@@ -197,5 +204,8 @@ function renderCoverage(){
 }
 const obs=new MutationObserver(()=>{if(view==='performance')renderCoverage()});obs.observe(app,{childList:true,subtree:true});
 root.__DURU_STAGED_V6673__={...core,result,count,stageOpen,plan,start,stageOf,sourceRows,injectGeneral,decorate};
+if(typeof document.title==='string')document.title=document.title.replace(/V\d+\.\d+\.\d+/i,'V6.67.3');
+const headerRelease=document.getElementById?.('home-release-v6664');if(headerRelease)headerRelease.textContent='V6.67.3';
+const homeRelease=document.querySelector('.home-visible-release-v6666');if(homeRelease)homeRelease.textContent='Öğretmenim · V6.67.3';
 if(view==='course')decorate(course);
 })(typeof window==='object'?window:globalThis);
