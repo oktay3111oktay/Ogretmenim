@@ -4,6 +4,22 @@ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,
 await page.addInitScript(()=>{window.__DURU_SYNC_TEST_MODE__=true;localStorage.setItem('duru_teacher_reset_v6_5',JSON.stringify({points:321,badges:[],collection:{},materials:{},migrations:{mathOfficialV67:true}}));});
 await page.goto(process.env.QA_URL||'http://localhost:8765',{waitUntil:'domcontentloaded',timeout:120000});
 await page.waitForFunction(()=>!!window.__DURU_PERF_V6657__);
+await page.waitForFunction(()=>!!window.__DURU_DIFFICULTY_V6674__&&!!window.__DURU_PEDAGOGY_V6668__);
+const coverage=await page.evaluate(()=>{
+ const R=window.__DURU_DIFFICULTY_V6674__,bad=[],deep=new Set(),pages=new Set();let total=0;
+ const add=(rows)=>{for(const q of rows||[]){total++;if(q.difficultyRubric!==R.version||R.criteria[q.difficultyCriterion]?.[0]!==q.difficulty)bad.push(q.id||q.prompt);if(String(q.id||'').startsWith('DEEP-')){deep.add(q.id);if(q.difficultyReviewedPage)pages.add(q.difficultyReviewedPage);if(q.difficultyReviewedPage!==Number(String(q.visualUrl||'').match(/p-(\d+)\.webp$/)?.[1]))bad.push(q.id+' source page');}}};
+ for(const c of Object.keys(topics))for(let t=0;t<topics[c].length;t++){
+  add(window.__DURU_V651_TEST__?.candidatePool?.(c,t));
+  if(['Matematik','Fen Bilimleri','Sosyal Bilgiler'].includes(c))add(window.__DURU_CORE_V6570__?.normalBank?.(c,t));
+  if(['Almanca','İngilizce'].includes(c))add(window.__DURU_LANGUAGE_V6550_TEST__?.bank?.(c,t));
+  if(['Din Kültürü','Peygamberimizin Hayatı'].includes(c))add(window.__DURU_RELIGION_V6560__?.bank?.(c,t));
+  if(c==='Türkçe'){const tr=window.__DURU_TURKISH_V6520_TEST__?.item?.(t);add(tr?.topicQuestions);add(tr?.schoolQuestions);}
+  add(window.__DURU_V649_TEST__?.school?.(c,t));add(window.__DURU_DIN_511_TEST__?.school?.(c,t));
+ }
+ return {total,bad:bad.slice(0,20),ungraded:bad.length,deep:deep.size,pages:pages.size};
+});
+assert.ok(coverage.total>=10000);assert.equal(coverage.ungraded,0,JSON.stringify(coverage));assert.ok(coverage.deep>=640);assert.ok(coverage.pages>=164);console.log('All difficulty banks',coverage);
+
 const out=await page.evaluate(()=>{const api=window.__DURU_PERF_V6657__;const c='Türkçe',t=0;course=c;topic=t;const qs=Array.from({length:10},(_,i)=>({id:'perf-qa-'+i,c,t,prompt:'Deneme sorusu '+i,options:['A','B','C','D'],answer:'A'}));startSession(qs,'school',[c+'|'+t]);const before=state.points;for(let i=0;i<10;i++){const q=session.qs[session.idx];choose(q.options.indexOf(i<7?q.answer:q.options.find(x=>x!==q.answer)));nextQuestion()}const p=session._performanceV6657;return {before,after:state.points,phase:p.phase,first:p.questions.filter(x=>x.first===x.answer).length,review:!!document.querySelector('.pf-review'),net:[api.net(18,20),api.net(17,20),api.net(0,20)],cached:JSON.parse(localStorage.getItem('duru_teacher_active_test_v617')).session._performanceV6657.phase}});
 assert.equal(out.before,321);assert.equal(out.after,321);assert.equal(out.phase,'review');assert.equal(out.first,7);assert.equal(out.review,true);assert.equal(out.cached,'review');assert.deepEqual(out.net,[18,14,0]);
 await page.evaluate(()=>{perfReviewQuestionV6657(7);choose(session.qs[7].options.indexOf(session.qs[7].answer));perfReviewListV6657();});
@@ -23,7 +39,7 @@ assert.equal(await page.locator('#analysis-parent-v6663').count(),0);
 assert.equal(await page.locator('.teacher-parent-card button').filter({hasText:'Analiz Merkezi'}).count(),0);
 await page.evaluate(()=>home());
 assert.equal(await page.locator('#pf-open').count(),1);
-assert.equal(await page.locator('#home-release-v6664').innerText(),'V6.67.4');
+assert.equal(await page.locator('#home-release-v6664').innerText(),'V6.67.5');
 assert.ok(await page.locator('.home-visible-release-v6666').isVisible());
 assert.equal(await page.locator('button[onclick="parentView()"]').filter({hasText:'👪'}).count(),1);
 await page.evaluate(()=>{const d=window.__DURU_DAILY_V6519_TEST__;d.ensureToday(true).active=true;for(const c of ['Türkçe','Matematik']){const q={id:'daily-'+c,c,t:0,prompt:'Günlük örnek '+c,options:['A','B','C','D'],answer:'A'};d.recordAnswer(q,'A','test');d.recordAnswer(q,'B','test')}d.ensureToday(true).active=false;persist();home()});
